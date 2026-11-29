@@ -698,3 +698,46 @@ html[data-theme="light"]{color-scheme:only light}
 .carousel-arrow{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:1.05rem;line-height:1;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .carousel-arrow:hover,.carousel-arrow:focus-visible{color:var(--mint);border-color:var(--mint);background:var(--surface-2)}
 @media(max-width:680px){.carousel-navigation{gap:5px;padding:9px 0 2px}.carousel-arrow{width:38px;height:38px}.carousel-navigation .carousel-dots{padding:0;gap:1px}.carousel-dot{width:25px}}
+/* Project overview and full repository lists. */
+.story-page[data-page="projects"]>.story-page-scroll{top:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+.deck-ready .story-page[data-page="projects"] .story-page-content{height:auto;min-height:100%;column-count:auto;column-width:auto;padding-bottom:30px}
+.deck-ready #projects.project-catalog{padding-top:28px;padding-bottom:30px}
+.project-overview[hidden],.repository-list[hidden],.catalog-back[hidden]{display:none!important}
+.project-catalog>.section-heading{margin-bottom:22px}
+.project-catalog .featured-carousel{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin-bottom:24px}
+.project-catalog .featured-carousel .carousel-bar{margin:0 0 12px}
+.project-catalog .featured-carousel .carousel-bar p{margin:0;color:var(--mint);font-size:.72rem;letter-spacing:.12em}
+.project-catalog .featured-carousel.carousel-cube .project-viewport{margin-inline:15%}
+.project-catalog .featured-carousel.carousel-single .project-art{height:210px}
+.project-catalog .featured-carousel .project-body{padding:18px;display:block}
+.project-catalog .featured-carousel .project-body h4{font-size:1.1rem}
+.project-catalog .featured-carousel .project-body p{font-size:.84rem;line-height:1.65;margin-bottom:16px}
+.project-gateways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.project-gateway{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;padding:25px 40px 25px 24px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,var(--surface),var(--bg-2));color:var(--text);cursor:pointer}
+.project-gateway:hover,.project-gateway:focus-visible{border-color:var(--mint)}
+.gateway-kicker{color:var(--mint);font-family:monospace;font-size:.7rem;letter-spacing:.1em}.project-gateway strong{font-size:1.25rem}.gateway-note{color:var(--muted);font-size:.78rem}.gateway-arrow{position:absolute;right:22px;top:45%;color:var(--mint);font-size:1.4rem}
+.project-catalog .documents-section{margin-bottom:28px}
+.deck-ready .project-catalog .resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.deck-ready .project-catalog .resource-card{display:flex;flex-direction:column;margin:0;overflow:hidden}
+.deck-ready .project-catalog .resource-content{display:flex;flex-direction:column;flex:1}
+.project-catalog .project-skills{margin-top:0}
+.catalog-back{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--mint);padding:8px 14px;cursor:pointer;margin-bottom:20px;font-weight:700}
+.deck-ready #projects .repository-list{padding:0;border:0;background:transparent;box-shadow:none}
+.repository-list .project-category-heading{padding-bottom:18px!important;margin-bottom:0!important}
+.repository-list .project-category-heading .eyebrow{display:none!important}
+.repository-row{padding:26px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.repository-body time{display:block;color:var(--faint);font: .72rem monospace;margin-bottom:8px}
+.repository-body h4{font-size:1.15rem;margin:0 0 12px;color:var(--mint)}
+.repository-body p{font-size:.93rem;line-height:1.75;color:var(--muted);margin:0 0 14px;max-width:90ch;overflow-wrap:anywhere}
+.repository-body a{color:var(--mint)}.repository-body a:hover{text-decoration:underline}.repository-body .project-link-group{margin:0}
+.repository-status{font-size:.72rem!important;color:var(--violet)!important;font-weight:700}
+.catalog-teaching{margin-top:32px}.catalog-teaching .current-item{padding-left:0;grid-template-columns:24px 1fr}
+@media(max-width:680px){
+ .deck-ready #projects.project-catalog{padding-top:18px}
+ .project-catalog .featured-carousel{padding:12px;margin-bottom:18px}
+ .project-catalog .featured-carousel.carousel-cube .project-viewport{margin-inline:10%}
+ .project-catalog .featured-carousel.carousel-single .project-art{height:160px}
+ .project-gateways{gap:10px;margin-bottom:20px}.project-gateway{padding:18px 24px 18px 14px;gap:9px}.project-gateway strong{font-size:1rem}.gateway-note{font-size:.7rem}.gateway-arrow{right:10px;font-size:1rem}.gateway-kicker{font-size:.6rem}
+ .deck-ready .project-catalog .resource-grid{grid-template-columns:1fr}
+ .repository-body p{font-size:.88rem}.repository-row{padding:22px 0}
+}

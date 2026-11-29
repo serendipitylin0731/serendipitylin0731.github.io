@@ -194,7 +194,7 @@
     const width = page.scroller.clientWidth;
     if (!width) return;
     page.scroller.style.setProperty('--deck-page-width', `${width}px`);
-    if (mobileLayout()) {
+    if (mobileLayout() || page.id === 'projects') {
       page.readCount = 1;
       page.readIndex = 0;
       if (reset) page.scroller.scrollTo({ left: 0, top: 0, behavior: 'auto' });
@@ -321,7 +321,7 @@
   }
 
   function handleWheel(event) {
-    if (mobileLayout()) return;
+    if (mobileLayout() || pages[current].id === 'projects') return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || !event.deltaY) return;
     initialAnchorPending = false;
     event.preventDefault();
@@ -371,7 +371,7 @@
     const dy = event.changedTouches[0].clientY - touch.y;
     const locked = touch.locked;
     touch = null;
-    if (mobileLayout()) {
+    if (mobileLayout() || pages[current].id === 'projects') {
       if (!locked && !moving && Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.35) showPage(current + (dx < 0 ? 1 : -1), { history: 'replace' });
     } else if (!moving && Math.abs(dy) > 75 && Math.abs(dy) > Math.abs(dx) * 1.35) advance(dy < 0 ? 1 : -1);
   }
@@ -397,7 +397,7 @@
     page.panel.classList.toggle('is-active', index === current);
     setAvailable(page, index === current);
     page.scroller.addEventListener('scroll', () => {
-      if (mobileLayout()) {
+      if (mobileLayout() || page.id === 'projects') {
         if (index === current) updateLabels();
         return;
       }
@@ -408,7 +408,7 @@
       if (index === current) updateLabels();
     }, { passive: true });
     page.scroller.addEventListener('focusin', event => {
-      if (mobileLayout() || event.target === page.scroller) return;
+      if (mobileLayout() || page.id === 'projects' || event.target === page.scroller) return;
       const target = event.target.closest('.timeline-frame') || event.target;
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (index !== current || !page.scroller.contains(document.activeElement)) return;
@@ -496,7 +496,7 @@
     const target = event.target;
     if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
     const isControl = target && target.closest && target.closest('button, a, summary');
-    if (mobileLayout() && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(event.key)) return;
+    if ((mobileLayout() || pages[current].id === 'projects') && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(event.key)) return;
     let direction = 0;
     if (event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey && !isControl)) direction = 1;
     else if (event.key === 'PageUp' || (event.key === ' ' && event.shiftKey && !isControl)) direction = -1;

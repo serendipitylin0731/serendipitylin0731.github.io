@@ -447,68 +447,85 @@
   }
   function setupProjectViews() {
     const section = document.getElementById('projects');
+    section.classList.add('project-catalog');
     const categories = [...section.querySelectorAll(':scope > .project-category')];
     const current = section.querySelector(':scope > .current-projects');
     const resources = section.querySelector(':scope > .documents-section');
     const skills = section.querySelector(':scope > #skills');
-    if (categories.length !== 2 || !current || !resources || !skills) return;
-
-    const views = [
-      { id: 'current', zh: '近期项目', en: 'Current', panel: current },
-      { id: 'extensions', zh: 'VS Code 插件', en: 'Extensions', panel: categories[0], bar: categories[0].querySelector('.carousel-bar') },
-      { id: 'software', zh: '软件', en: 'Software', panel: categories[1], bar: categories[1].querySelector('.carousel-bar') },
-      { id: 'resources', zh: '资料分享', en: 'Resources', panel: resources },
-      { id: 'skills', zh: '技术与工具', en: 'Tools', panel: skills }
-    ];
-    const tabs = document.createElement('div');
-    tabs.className = 'project-tabs';
-    tabs.setAttribute('role', 'tablist');
-    section.querySelector(':scope > .section-heading').after(tabs);
-
-    let selected = 0;
-    const buttons = views.map((view, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'project-tab';
-      button.id = `project-tab-${view.id}`;
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-controls', view.id === 'skills' ? 'skills' : `project-view-${view.id}`);
-      button.innerHTML = `<span class="project-tab-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="project-tab-label"><span data-lang="zh">${view.zh}</span><span data-lang="en">${view.en}</span></span>`;
-      if (view.id !== 'skills') view.panel.id = `project-view-${view.id}`;
-      view.panel.classList.add('project-view');
-      view.panel.setAttribute('role', 'tabpanel');
-      view.panel.setAttribute('aria-labelledby', button.id);
-      tabs.append(button);
-      return button;
+    const cards = categories.flatMap(category => [...category.querySelectorAll('.project-card')]);
+    const overview = document.createElement('div');
+    overview.className = 'project-overview';
+    const featured = document.createElement('div');
+    featured.className = 'project-carousel featured-carousel';
+    featured.dataset.labelZh = '代表项目轮播';
+    featured.dataset.labelEn = 'Featured projects carousel';
+    featured.innerHTML = '<div class="carousel-bar"><p><span data-lang="zh">精选 / FEATURED</span><span data-lang="en">SELECTED / FEATURED</span></p></div><div class="project-viewport" tabindex="0"><div class="project-track"></div></div>';
+    ['redoc', 'rail', 'cp-tester', 'markdown'].forEach(asset => {
+      const card = cards.find(card => card.querySelector(`[data-asset="${asset}"]`));
+      if (card) { const clone = card.cloneNode(true); clone.querySelector('.project-number')?.remove(); featured.querySelector('.project-track').append(clone); }
     });
-    function activate(index, focus = false) {
-      if (index < 0 || index >= views.length) return;
-      const changed = index !== selected;
-      selected = index;
-      views.forEach((view, i) => {
-        view.panel.hidden = i !== selected;
-        if (view.bar) view.bar.hidden = i !== selected;
-        buttons[i].setAttribute('aria-selected', i === selected ? 'true' : 'false');
-        buttons[i].tabIndex = i === selected ? 0 : -1;
-      });
-      if (changed) document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } }));
-      if (focus) buttons[selected].focus({ preventScroll: true });
+    const gateways = document.createElement('div');
+    gateways.className = 'project-gateways';
+    overview.append(featured, gateways, resources, skills);
+    section.querySelector(':scope > .section-heading').after(overview);
+    const back = document.createElement('button');
+    back.type = 'button'; back.className = 'catalog-back';
+    back.innerHTML = '<span data-lang="zh">← 项目总览</span><span data-lang="en">← All projects</span>';
+    section.insertBefore(back, overview);
+    function notify() { document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } })); }
+    function open(index) {
+      overview.hidden = index !== null;
+      back.hidden = index === null;
+      categories.forEach((category, i) => category.hidden = i !== index);
+      notify();
     }
-    buttons.forEach((button, index) => button.addEventListener('click', () => activate(index)));
-    tabs.addEventListener('keydown', event => {
-      let index = selected;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') index = (selected + 1) % views.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') index = (selected + views.length - 1) % views.length;
-      else if (event.key === 'Home') index = 0;
-      else if (event.key === 'End') index = views.length - 1;
-      else return;
-      event.preventDefault();
-      activate(index, true);
+    back.addEventListener('click', () => { open(null); section.querySelector('.project-gateway').focus({ preventScroll: true }); });
+    categories.forEach((category, index) => {
+      category.classList.add('repository-list');
+      category.id = `project-view-${index === 0 ? 'extensions' : 'software'}`;
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'project-gateway';
+      button.id = `project-tab-${index === 0 ? 'extensions' : 'software'}`;
+      button.innerHTML = `<span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">完整项目列表 · 按创建时间倒序</span><span data-lang="en">Full list · Newest first</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
+      button.addEventListener('click', () => open(index)); gateways.append(button);
+      const list = document.createElement('div'); list.className = 'repository-rows';
+      let entries = [...category.querySelectorAll('.project-card')];
+      if (index === 1) {
+        [...current.querySelectorAll('.current-item')].slice(2).forEach((item, i) => {
+          const row = document.createElement('article'); row.className = 'project-card';
+          row.dataset.created = i === 0 ? '2026-11-12' : '2026-10-15';
+          row.innerHTML = `<div class="project-body"><h4>${i === 0 ? '拾字 / Shizi' : '知页 · 课程助教 / Zhiye'}</h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
+          const body = row.querySelector('.project-body');
+          [...item.querySelectorAll(':scope > p')].forEach(p => body.append(p.cloneNode(true)));
+          entries.push(row);
+        });
+      }
+      entries.sort((a,b) => (b.dataset.created || '').localeCompare(a.dataset.created || ''));
+      category.querySelector('.project-category-count').textContent = `${String(entries.length).padStart(2, '0')} PROJECTS`;
+      entries.forEach(card => {
+        card.className = 'repository-row';
+        card.querySelector('.project-art')?.remove(); card.querySelector('.project-number')?.remove();
+        const body = card.querySelector('.project-body'); body.className = 'repository-body';
+        const stamp = document.createElement('time'); stamp.dateTime = card.dataset.created; stamp.textContent = card.dataset.created;
+        body.prepend(stamp); list.append(card);
+      });
+      category.querySelector('.project-carousel').remove(); category.append(list);
+      if(index === 1) {
+        const teaching = document.createElement('div'); teaching.className = 'catalog-teaching';
+        teaching.innerHTML = '<h3><span data-lang="zh">教学与定制开发</span><span data-lang="en">Teaching & custom development</span></h3>';
+        [...current.querySelectorAll('.current-item')].slice(0,2).forEach(item => teaching.append(item.cloneNode(true)));
+        category.append(teaching);
+      }
     });
-    const labelTabs = () => tabs.setAttribute('aria-label', currentLang() === 'en' ? 'Project categories' : '项目分类');
-    new MutationObserver(labelTabs).observe(root, { attributes: true, attributeFilter: ['lang'] });
-    labelTabs();
-    activate(location.hash === '#skills' ? views.findIndex(view => view.id === 'skills') : 0);
+    current.remove();
+    function shortcut(id, target) {
+      const button = document.createElement('button'); button.id = `project-tab-${id}`; button.type = 'button'; button.hidden = true;
+      button.addEventListener('click', () => { open(null); requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))); });
+      section.append(button);
+    }
+    shortcut('current', overview); shortcut('resources', resources); shortcut('skills', skills);
+    resources.id = 'project-resources';
+    open(null);
   }
   function setupBeyondViews() {
     const section = document.getElementById('beyond');
@@ -630,5 +647,5 @@
   systemLight.addEventListener('change', () => { if (mobileTheme.matches) syncAutomaticTheme(); });
   document.getElementById('year').textContent = new Date().getFullYear();
   const redrawAmbient = setupAmbientBackground();
-  updateMeta(); restartTyping(); document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel); setupProjectViews(); setupBeyondViews(); setupRecommendations();
+  setupProjectViews(); updateMeta(); restartTyping(); document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel); setupBeyondViews(); setupRecommendations();
 })();
