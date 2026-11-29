@@ -22,6 +22,7 @@ THEMES = {
 ACCENTS = {
     "codex": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "snap-solve": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
+    "redoc": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "qqspeed": (("#5de4c7", "#59d4e7"), ("#167c74", "#147e96")),
     "markdown": (("#a78bfa", "#59d4e7"), ("#7555b9", "#147e96")),
     "shit-code": (("#f2bc65", "#a78bfa"), ("#a45e19", "#7555b9")),
@@ -280,7 +281,26 @@ def scene_snap_solve(p, a, b):
     ])
 
 
+def scene_redoc(p, a, b):
+    return "\n".join([
+        text(72, 121, "MATERIALS / SOURCE-LINKED NOTES", p["muted"], 10, 700, spacing=1),
+        rect(72, 137, 199, 138, p["sub"], stroke=p["stroke"]),
+        text(91, 160, "COURSE MATERIAL", p["muted"], 9, 700),
+        rect(92, 174, 160, 69, p["panel"], stroke=p["stroke"]),
+        bars(105, 188, [126, 111, 90], p["stroke"], gap=16, height=5),
+        rect(104, 205, 80, 8, a, rx=3, opacity=".45"),
+        text(294, 214, "→", a, 24, 800, anchor="middle"),
+        rect(316, 137, 212, 138, p["sub"], stroke=p["stroke"]),
+        text(334, 160, "NOTES / SOURCE", p["muted"], 9, 700),
+        rect(334, 177, 150, 7, b, rx=3),
+        bars(334, 196, [168, 148, 122], p["stroke"], gap=16, height=5),
+        text(334, 255, "↗ PAGE 03", a, 10, 700),
+        text(72, 296, "READ  /  EXCERPT  /  EXPORT", p["muted"], 10, 700, spacing=1),
+    ])
+
+
 SCENES = {
+    "redoc": ("ReDoc", "Course materials and source-linked notes.", "REDOC / NOTES", scene_redoc),
     "snap-solve": ("Snap Solve", "A screen selection converted into Markdown and an answer.", "SNAP SOLVE", scene_snap_solve),
     "qqspeed": ("QQ Speed Garage", "Tracks, race events, scores and local records.", "QQ SPEED GARAGE", scene_qqspeed),
     "codex": ("Codex Quota Rings", "Quota rings and status cards for five-hour and seven-day windows.", "CODEX QUOTA RINGS", scene_codex),
