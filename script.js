@@ -486,7 +486,7 @@
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'project-gateway';
       button.id = `project-tab-${index === 0 ? 'extensions' : 'software'}`;
-      button.innerHTML = `<span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">完整项目列表 · 按创建时间倒序</span><span data-lang="en">Full list · Newest first</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
+      button.innerHTML = `<img class="gateway-cover" data-asset="${index === 0 ? 'extensions-cover' : 'software-cover'}" src="assets/projects/${index === 0 ? 'extensions-cover' : 'software-cover'}-visual-${currentTheme()}.svg" alt="" width="600" height="360"><span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">完整项目列表 · 按创建时间倒序</span><span data-lang="en">Full list · Newest first</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
       button.addEventListener('click', () => open(index)); gateways.append(button);
       const list = document.createElement('div'); list.className = 'repository-rows';
       let entries = [...category.querySelectorAll('.project-card')];

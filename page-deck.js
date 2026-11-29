@@ -268,6 +268,7 @@
   function showPage(index, options = {}) {
     if (index < 0 || index >= pages.length) return;
     const destination = pages[index];
+    resetProjectExit();
     if (options.target === 'skills') document.getElementById('project-tab-skills')?.click();
     if (index === current) {
       measurePage(destination);
@@ -320,8 +321,45 @@
     else showPage(current + direction, { fromEnd: direction < 0 });
   }
 
+  const projectExit = document.createElement('div');
+  projectExit.className = 'project-exit-hint';
+  projectExit.hidden = true;
+  projectExit.innerHTML = '<span></span><div class="project-exit-track"><i></i></div>';
+  main.append(projectExit);
+  let projectExitAmount = 0;
+  let projectExitLast = 0;
+  let projectBottomSince = 0;
+  function projectAtBottom() {
+    const scroller = pages[current].scroller;
+    return pages[current].id === 'projects' && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
+  }
+  function resetProjectExit() {
+    projectExitAmount = 0; projectExitLast = 0; projectBottomSince = 0;
+    projectExit.hidden = true;
+  }
+  function pushProjectExit(amount) {
+    const now = performance.now();
+    if (!projectAtBottom() || amount <= 0 || moving) { resetProjectExit(); return; }
+    if (!projectBottomSince) { projectBottomSince = now; return; }
+    if (now - projectBottomSince < 220) return;
+    if (now - projectExitLast > 1000) projectExitAmount = 0;
+    projectExitLast = now;
+    projectExitAmount += Math.min(amount, 100);
+    projectExit.querySelector('span').textContent = english() ? 'Keep scrolling to Beyond code' : '继续向下，进入代码之外';
+    projectExit.querySelector('i').style.width = `${Math.min(100, projectExitAmount / 2.6)}%`;
+    projectExit.hidden = false;
+    if (projectExitAmount >= 260) { resetProjectExit(); showPage(current + 1, { history: 'replace' }); }
+  }
   function handleWheel(event) {
-    if (mobileLayout() || pages[current].id === 'projects') return;
+    if (pages[current].id === 'projects') {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      if (projectAtBottom() && event.deltaY > 0) {
+        event.preventDefault();
+        pushProjectExit(event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pages[current].scroller.clientHeight : 1));
+      } else resetProjectExit();
+      return;
+    }
+    if (mobileLayout()) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || !event.deltaY) return;
     initialAnchorPending = false;
     event.preventDefault();
@@ -348,7 +386,7 @@
     const source = object || event.target;
     const locked = Boolean(source && source.closest && source.closest('.project-carousel, .timeline-frame, .project-tabs, .beyond-tabs, .main-nav'));
     touch = { x: point.clientX, y: point.clientY, object, timeline, locked,
-      pageTop: pages[current].scroller.scrollTop, left: timeline ? timeline.scrollLeft : 0 };
+      projectBottom: projectAtBottom(), pageTop: pages[current].scroller.scrollTop, left: timeline ? timeline.scrollLeft : 0 };
   }
 
   function moveEmbeddedTouch(event) {
@@ -370,7 +408,9 @@
     const dx = event.changedTouches[0].clientX - touch.x;
     const dy = event.changedTouches[0].clientY - touch.y;
     const locked = touch.locked;
+    const startedAtBottom = touch.projectBottom;
     touch = null;
+    if (pages[current].id === 'projects' && startedAtBottom && dy < -45 && Math.abs(dy) > Math.abs(dx) * 1.35) { pushProjectExit(-dy); return; }
     if (mobileLayout() || pages[current].id === 'projects') {
       if (!locked && !moving && Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.35) showPage(current + (dx < 0 ? 1 : -1), { history: 'replace' });
     } else if (!moving && Math.abs(dy) > 75 && Math.abs(dy) > Math.abs(dx) * 1.35) advance(dy < 0 ? 1 : -1);
@@ -398,6 +438,7 @@
     setAvailable(page, index === current);
     page.scroller.addEventListener('scroll', () => {
       if (mobileLayout() || page.id === 'projects') {
+        if (index === current && page.id === 'projects') { if (projectAtBottom()) { if (!projectBottomSince) projectBottomSince = performance.now(); } else resetProjectExit(); }
         if (index === current) updateLabels();
         return;
       }

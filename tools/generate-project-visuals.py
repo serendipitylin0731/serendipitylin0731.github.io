@@ -20,6 +20,8 @@ THEMES = {
     },
 }
 ACCENTS = {
+    "extensions-cover": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
+    "software-cover": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
     "codex": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "snap-solve": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "redoc": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
@@ -299,7 +301,38 @@ def scene_redoc(p, a, b):
     ])
 
 
+def scene_extensions_cover(p, a, b):
+    return "\n".join([
+        rect(73, 119, 216, 161, p["sub"], stroke=p["stroke"]),
+        text(92, 147, "EDITOR / EXTENSIONS", p["muted"], 10, 700),
+        text(95, 196, "{  }", a, 38, 800),
+        bars(94, 219, [157, 128, 145], p["stroke"], gap=15, height=5),
+        rect(311, 119, 216, 72, p["sub"], stroke=p["stroke"]),
+        text(331, 145, "TEST / PREVIEW", b, 12, 700),
+        text(331, 174, "✓  ✓  ✓", a, 19, 800),
+        rect(311, 207, 216, 73, p["sub"], stroke=p["stroke"]),
+        text(331, 235, "BUILD YOUR WORKFLOW", p["text"], 11, 700),
+        bars(331, 251, [152, 122], p["stroke"], gap=13, height=5),
+    ])
+
+
+def scene_software_cover(p, a, b):
+    return "\n".join([
+        rect(74, 119, 290, 162, p["sub"], stroke=p["stroke"]),
+        text(93, 145, "DESKTOP / WEB / MOBILE", p["muted"], 10, 700),
+        '<path d="M97 240C148 167 172 255 214 199S290 229 342 168" fill="none" stroke="' + a + '" stroke-width="5" stroke-linecap="round"/>',
+        '<circle cx="97" cy="240" r="6" fill="' + b + '"/><circle cx="342" cy="168" r="6" fill="' + b + '"/>',
+        rect(385, 119, 141, 162, p["sub"], rx=17, stroke=p["stroke"]),
+        rect(423, 133, 65, 5, p["stroke"], rx=3),
+        rect(403, 154, 104, 46, a, rx=8, opacity=".18"),
+        text(455, 184, "APP", a, 18, 800, anchor="middle"),
+        bars(404, 218, [102, 80, 91], p["stroke"], gap=15, height=5),
+    ])
+
+
 SCENES = {
+    "extensions-cover": ("VS Code extensions", "Editor tools for testing, previewing and improving code.", "EXTENSIONS / TOOLKIT", scene_extensions_cover),
+    "software-cover": ("Software projects", "Desktop, web and mobile applications.", "SOFTWARE / APPLICATIONS", scene_software_cover),
     "redoc": ("ReDoc", "Course materials and source-linked notes.", "REDOC / NOTES", scene_redoc),
     "snap-solve": ("Snap Solve", "A screen selection converted into Markdown and an answer.", "SNAP SOLVE", scene_snap_solve),
     "qqspeed": ("QQ Speed Garage", "Tracks, race events, scores and local records.", "QQ SPEED GARAGE", scene_qqspeed),
@@ -320,6 +353,7 @@ def make_svg(name, theme):
     a, b = ACCENTS[name][0 if theme == "dark" else 1]
     title, desc, header, scene = SCENES[name]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>:root {{color-scheme:only {theme}}}</style>
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(desc)}</desc>
   <defs>
