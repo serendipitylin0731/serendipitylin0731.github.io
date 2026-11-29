@@ -303,10 +303,21 @@
     };
     const left = makePreview('previous');
     const right = makePreview('next');
+    const navigation = document.createElement('div');
+    navigation.className = 'carousel-navigation';
+    const previousButton = document.createElement('button');
+    previousButton.type = 'button';
+    previousButton.className = 'carousel-arrow carousel-arrow-previous';
+    previousButton.textContent = '←';
+    const nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.className = 'carousel-arrow carousel-arrow-next';
+    nextButton.textContent = '→';
     const dots = document.createElement('div');
     dots.className = 'carousel-dots';
     dots.setAttribute('role', 'group');
-    carousel.append(dots);
+    navigation.append(previousButton, dots, nextButton);
+    carousel.append(navigation);
     const dotButtons = cards.map((card, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -361,6 +372,8 @@
         card.inert = i !== current;
         card.setAttribute('aria-hidden', String(i !== current));
       });
+      previousButton.setAttribute('aria-label', currentLang() === 'en' ? 'Previous project' : '上一个项目');
+      nextButton.setAttribute('aria-label', currentLang() === 'en' ? 'Next project' : '下一个项目');
       dots.setAttribute('aria-label', currentLang() === 'en' ? 'Choose a project' : '选择项目');
       dotButtons.forEach((button, i) => {
         const title = cards[i].querySelector('h4');
@@ -383,6 +396,8 @@
       lastAdvance = Date.now();
       show(current + direction);
     }
+    previousButton.addEventListener('click', () => change(-1));
+    nextButton.addEventListener('click', () => change(1));
     left.addEventListener('click', () => change(-1));
     right.addEventListener('click', () => change(1));
     viewport.addEventListener('keydown', event => {

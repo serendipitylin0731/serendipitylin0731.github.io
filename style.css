@@ -692,3 +692,9 @@ html[data-theme="light"]{color-scheme:only light}
 .recommendation-card:hover .recommendation-arrow{color:var(--mint);transform:translate(2px,-60%)}
 @media(max-width:680px){.hero-recommendations{padding:12px 0}.recommendation-links{gap:6px}.recommendation-links .recommendation-card{min-height:67px;padding:8px 20px 8px 9px}.recommendation-name{font-size:.72rem}.recommendation-kind{font-size:.53rem}.recommendation-arrow{right:8px;font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.recommendation-card,.recommendation-arrow{transition:none!important}}
+
+.carousel-navigation{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0 2px;break-inside:avoid}
+.carousel-navigation .carousel-dots{padding:0}
+.carousel-arrow{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:1.05rem;line-height:1;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.carousel-arrow:hover,.carousel-arrow:focus-visible{color:var(--mint);border-color:var(--mint);background:var(--surface-2)}
+@media(max-width:680px){.carousel-navigation{gap:5px;padding:9px 0 2px}.carousel-arrow{width:38px;height:38px}.carousel-navigation .carousel-dots{padding:0;gap:1px}.carousel-dot{width:25px}}
