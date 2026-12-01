@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>:root {color-scheme:only light}</style>
+  <title id="title">Zhiye Course TA</title>
+  <desc id="desc">Course materials and answers with source links.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7555b9"/><stop offset="1" stop-color="#167c74"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#7555b9" stop-opacity=".12"/><stop offset="1" stop-color="#7555b9" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
+  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
+  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
+  <text x="79" y="75" fill="#7555b9" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
+  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ZHIYE / COURSE TA</text>
+  <path d="M474 72L527 72" fill="none" stroke="#b7ccd9" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="535" cy="72" r="4" fill="#7555b9"/>
+  <text x="73" y="122" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">COURSE / SEARCH / SOURCES</text>
+<rect x="74" y="140" width="177" height="132" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<text x="92" y="164" fill="#7555b9" font-family="monospace" font-size="11" font-weight="700">COURSE FILES</text>
+<rect x="91" y="180" width="142" height="21" rx="5" fill="#e6f1f5"/>
+<text x="103" y="195" fill="#1e344d" font-family="monospace" font-size="9" font-weight="700">LECTURE / PDF</text>
+<rect x="91" y="212" width="142" height="21" rx="5" fill="#e6f1f5"/>
+<text x="103" y="227" fill="#1e344d" font-family="monospace" font-size="9" font-weight="700">NOTES / SLIDES</text>
+<rect x="273" y="140" width="253" height="132" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<text x="292" y="165" fill="#167c74" font-family="monospace" font-size="11" font-weight="700">ASK IN YOUR COURSE</text>
+<rect x="292" y="185" width="211" height="5" rx="3" fill="#b7ccd9"/>
+<rect x="292" y="203" width="187" height="5" rx="3" fill="#b7ccd9"/>
+<rect x="292" y="221" width="199" height="5" rx="3" fill="#b7ccd9"/>
+<text x="292" y="254" fill="#7555b9" font-family="monospace" font-size="10" font-weight="700">↗ SOURCE / PAGE 03</text>
+</svg>

@@ -64,6 +64,9 @@
       'shit-code': 'Shit Code Detector: 0–9 code style score and traceable issues',
       '3820': '3820 strategic analysis: indicators and sourced answers',
       redoc: 'ReDoc: course materials and a notes workspace with source links',
+      shizi: 'Shizi: image text recognition and document export',
+      zhiye: 'Zhiye: course materials, search and source-linked answers',
+      'apk-preview': 'APK Preview: APK installation and phone or tablet preview in VS Code',
       salary: 'Teacher attendance and salary tool: validated records and payroll export',
       'hello-codex': 'Hello! Codex: five-hour quota, daily active hours, and manual send controls',
       qqspeed: 'QQ Speed Garage: track library, race results and event management',
@@ -81,6 +84,9 @@
       'shit-code': 'Shit Code Detector：0–9 分的代码风格评分与问题列表',
       '3820': '“3820”知识助手：战略指标图表与有来源的问答',
       redoc: 'ReDoc：课程资料与带来源的笔记工作台',
+      shizi: '拾字：图片文字识别与文档导出',
+      zhiye: '知页：课程资料、检索与带来源的问答',
+      'apk-preview': 'APK Preview：在 VS Code 中安装 APK 并预览手机和平板布局',
       salary: '教师出勤与工资统计程序：考勤校验表与工资导出卡片',
       'hello-codex': 'Hello! Codex：五小时额度、每日启用时段与手动发送界面',
       qqspeed: '极速仓库：QQ 飞车地图图鉴、赛事计分与战绩管理',
@@ -466,7 +472,7 @@
     });
     const gateways = document.createElement('div');
     gateways.className = 'project-gateways';
-    overview.append(featured, gateways, resources, skills);
+    overview.append(featured, gateways, current, resources, skills);
     section.querySelector(':scope > .section-heading').after(overview);
     const back = document.createElement('button');
     back.type = 'button'; back.className = 'catalog-back';
@@ -490,40 +496,35 @@
       button.addEventListener('click', () => open(index)); gateways.append(button);
       const list = document.createElement('div'); list.className = 'repository-rows';
       let entries = [...category.querySelectorAll('.project-card')];
-      if (index === 1) {
-        [...current.querySelectorAll('.current-item')].slice(2).forEach((item, i) => {
-          const row = document.createElement('article'); row.className = 'project-card';
-          row.dataset.created = i === 0 ? '2026-11-12' : '2026-10-15';
-          row.innerHTML = `<div class="project-body"><h4>${i === 0 ? '拾字 / Shizi' : '知页 · 课程助教 / Zhiye'}</h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
-          const body = row.querySelector('.project-body');
-          [...item.querySelectorAll(':scope > p')].forEach(p => body.append(p.cloneNode(true)));
-          entries.push(row);
-        });
-      }
+      const categoryKey = index === 0 ? 'extensions' : 'software';
+      current.querySelectorAll(`.current-item[data-category="${categoryKey}"]`).forEach(item => {
+        const row = document.createElement('article'); row.className = 'project-card';
+        row.dataset.created = item.dataset.created;
+        const asset = item.dataset.assetKey;
+        row.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="assets/projects/${asset}-visual-${currentTheme()}.svg" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
+        const body = row.querySelector('.project-body');
+        [...item.querySelectorAll(':scope > p')].forEach(p => body.append(p.cloneNode(true)));
+        entries.push(row);
+      });
       entries.sort((a,b) => (b.dataset.created || '').localeCompare(a.dataset.created || ''));
       category.querySelector('.project-category-count').textContent = `${String(entries.length).padStart(2, '0')} PROJECTS`;
       entries.forEach(card => {
         card.className = 'repository-row';
-        card.querySelector('.project-art')?.remove(); card.querySelector('.project-number')?.remove();
+        card.querySelector('.project-art')?.classList.replace('project-art', 'repository-art');
+        card.querySelector('.project-number')?.remove();
         const body = card.querySelector('.project-body'); body.className = 'repository-body';
         const stamp = document.createElement('time'); stamp.dateTime = card.dataset.created; stamp.textContent = card.dataset.created;
         body.prepend(stamp); list.append(card);
       });
       category.querySelector('.project-carousel').remove(); category.append(list);
-      if(index === 1) {
-        const teaching = document.createElement('div'); teaching.className = 'catalog-teaching';
-        teaching.innerHTML = '<h3><span data-lang="zh">教学与定制开发</span><span data-lang="en">Teaching & custom development</span></h3>';
-        [...current.querySelectorAll('.current-item')].slice(0,2).forEach(item => teaching.append(item.cloneNode(true)));
-        category.append(teaching);
-      }
     });
-    current.remove();
+    current.id = 'current-projects';
     function shortcut(id, target) {
       const button = document.createElement('button'); button.id = `project-tab-${id}`; button.type = 'button'; button.hidden = true;
       button.addEventListener('click', () => { open(null); requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))); });
       section.append(button);
     }
-    shortcut('current', overview); shortcut('resources', resources); shortcut('skills', skills);
+    shortcut('current', current); shortcut('resources', resources); shortcut('skills', skills);
     resources.id = 'project-resources';
     open(null);
   }

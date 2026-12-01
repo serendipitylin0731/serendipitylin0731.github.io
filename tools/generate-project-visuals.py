@@ -20,6 +20,9 @@ THEMES = {
     },
 }
 ACCENTS = {
+    "shizi": (("#5de4c7", "#59d4e7"), ("#167c74", "#147e96")),
+    "zhiye": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
+    "apk-preview": (("#59d4e7", "#5de4c7"), ("#147e96", "#167c74")),
     "extensions-cover": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
     "software-cover": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
     "codex": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
@@ -330,7 +333,59 @@ def scene_software_cover(p, a, b):
     ])
 
 
+def scene_shizi(p, a, b):
+    return "\n".join([
+        text(73, 122, "IMAGE / TEXT / EXPORT", p["muted"], 10, 700, spacing=1),
+        rect(74, 140, 192, 132, p["sub"], stroke=p["stroke"]),
+        '<path d="M94 177v-16h16 M246 177v-16h-16 M94 235v16h16 M246 235v16h-16" fill="none" stroke="' + a + '" stroke-width="3"/>',
+        text(170, 203, "Aa", a, 30, 800, anchor="middle"),
+        bars(122, 220, [96, 80], p["stroke"], gap=12, height=4),
+        text(294, 212, "→", b, 24, 800, anchor="middle"),
+        rect(319, 140, 207, 132, p["sub"], stroke=p["stroke"]),
+        text(337, 166, "EDIT / ORGANIZE", p["text"], 11, 700),
+        bars(337, 185, [168, 145, 155], p["stroke"], gap=17, height=5),
+        text(337, 254, "MD / DOCX / PDF", b, 11, 700),
+    ])
+
+
+def scene_zhiye(p, a, b):
+    return "\n".join([
+        text(73, 122, "COURSE / SEARCH / SOURCES", p["muted"], 10, 700, spacing=1),
+        rect(74, 140, 177, 132, p["sub"], stroke=p["stroke"]),
+        text(92, 164, "COURSE FILES", a, 11, 700),
+        rect(91, 180, 142, 21, p["soft"], rx=5),
+        text(103, 195, "LECTURE / PDF", p["text"], 9, 700),
+        rect(91, 212, 142, 21, p["soft"], rx=5),
+        text(103, 227, "NOTES / SLIDES", p["text"], 9, 700),
+        rect(273, 140, 253, 132, p["sub"], stroke=p["stroke"]),
+        text(292, 165, "ASK IN YOUR COURSE", b, 11, 700),
+        bars(292, 185, [211, 187, 199], p["stroke"], gap=18, height=5),
+        text(292, 254, "↗ SOURCE / PAGE 03", a, 10, 700),
+    ])
+
+
+def scene_apk_preview(p, a, b):
+    return "\n".join([
+        text(73, 122, "VS CODE / ANDROID RUNTIME", p["muted"], 10, 700, spacing=1),
+        rect(74, 139, 246, 140, p["sub"], stroke=p["stroke"]),
+        text(93, 165, "app-release.apk", p["text"], 13, 700),
+        bars(93, 185, [185, 159], p["stroke"], gap=17, height=5),
+        rect(93, 228, 130, 28, a, rx=7, opacity=".18"),
+        text(158, 247, "LOAD PREVIEW", a, 11, 700, anchor="middle"),
+        text(342, 211, "→", b, 22, 800, anchor="middle"),
+        rect(372, 117, 112, 174, p["soft"], rx=17, stroke=p["stroke"]),
+        rect(381, 137, 94, 128, p["panel"], rx=8),
+        rect(409, 125, 38, 4, p["stroke"], rx=2),
+        text(428, 176, "APP", a, 20, 800, anchor="middle"),
+        bars(393, 195, [70, 60, 65], p["stroke"], gap=15, height=5),
+        '<circle cx="428" cy="278" r="4" fill="' + b + '"/>',
+    ])
+
+
 SCENES = {
+    "shizi": ("Shizi", "Image text recognition, editing, and document export.", "SHIZI / OCR", scene_shizi),
+    "zhiye": ("Zhiye Course TA", "Course materials and answers with source links.", "ZHIYE / COURSE TA", scene_zhiye),
+    "apk-preview": ("APK Preview", "APK installation and interactive preview in VS Code.", "APK PREVIEW", scene_apk_preview),
     "extensions-cover": ("VS Code extensions", "Editor tools for testing, previewing and improving code.", "EXTENSIONS / TOOLKIT", scene_extensions_cover),
     "software-cover": ("Software projects", "Desktop, web and mobile applications.", "SOFTWARE / APPLICATIONS", scene_software_cover),
     "redoc": ("ReDoc", "Course materials and source-linked notes.", "REDOC / NOTES", scene_redoc),

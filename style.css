@@ -731,7 +731,6 @@ html[data-theme="light"]{color-scheme:only light}
 .repository-body p{font-size:.93rem;line-height:1.75;color:var(--muted);margin:0 0 14px;max-width:90ch;overflow-wrap:anywhere}
 .repository-body a{color:var(--mint)}.repository-body a:hover{text-decoration:underline}.repository-body .project-link-group{margin:0}
 .repository-status{font-size:.72rem!important;color:var(--violet)!important;font-weight:700}
-.catalog-teaching{margin-top:32px}.catalog-teaching .current-item{padding-left:0;grid-template-columns:24px 1fr}
 @media(max-width:680px){
  .deck-ready #projects.project-catalog{padding-top:18px}
  .project-catalog .featured-carousel{padding:12px;margin-bottom:18px}
@@ -777,3 +776,13 @@ html[data-theme="light"]{color-scheme:only light}
  .project-catalog .featured-carousel .project-stage{padding-block:8px}
  .project-catalog .featured-carousel .project-preview{top:18px}
 }
+/* Repository rows retain a complete illustration alongside the full description. */
+.repository-row{display:grid;grid-template-columns:minmax(180px,28%) minmax(0,1fr);gap:26px;align-items:start}
+.repository-art{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);aspect-ratio:5/3}
+.repository-art img{display:block;width:100%;height:100%;object-fit:contain}
+.repository-body{min-width:0}
+.deck-ready #projects .project-overview .current-projects{margin:0 0 28px;grid-template-columns:1fr;gap:20px}
+.project-overview .current-list{border-left:0;border-top:1px solid var(--line-soft);padding-top:20px}
+.project-overview .current-item{padding-left:0;grid-template-columns:26px minmax(0,1fr)}
+@media(max-width:900px){.repository-row{grid-template-columns:minmax(140px,30%) minmax(0,1fr);gap:20px}}
+@media(max-width:680px){.repository-row{grid-template-columns:1fr;gap:16px}.repository-art{width:100%;max-width:420px}.deck-ready #projects .project-overview .current-projects{padding:20px;gap:16px}}
