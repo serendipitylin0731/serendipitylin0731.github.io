@@ -20,6 +20,7 @@ THEMES = {
     },
 }
 ACCENTS = {
+    "canvas-helper": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "shizi": (("#5de4c7", "#59d4e7"), ("#167c74", "#147e96")),
     "zhiye": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
     "apk-preview": (("#59d4e7", "#5de4c7"), ("#147e96", "#167c74")),
@@ -382,7 +383,31 @@ def scene_apk_preview(p, a, b):
     ])
 
 
+def scene_canvas_helper(p, a, b):
+    parts = [
+        text(73, 122, "COURSES / TASKS / TIMETABLE", p["muted"], 10, 700, spacing=1),
+        rect(74, 140, 198, 133, p["sub"], stroke=p["stroke"]),
+        text(92, 164, "TODAY / TO DO", a, 11, 700),
+        rect(92, 180, 12, 12, a, rx=3),
+        bars(117, 183, [132, 109], p["stroke"], gap=15, height=5),
+        rect(92, 222, 12, 12, b, rx=3),
+        bars(117, 225, [119, 129], p["stroke"], gap=15, height=5),
+        rect(293, 140, 233, 133, p["sub"], stroke=p["stroke"]),
+        text(312, 164, "WEEKLY SCHEDULE", b, 11, 700),
+    ]
+    for x in range(312, 500, 38):
+        parts += [line(x, 180, x, 251, p["stroke"], 1, ".5")]
+    for y in (181, 205, 229, 253):
+        parts += [line(312, y, 506, y, p["stroke"], 1, ".5")]
+    parts += [rect(316, 185, 30, 38, a, rx=4, opacity=".5"),
+              rect(354, 209, 30, 38, b, rx=4, opacity=".5"),
+              rect(430, 185, 30, 61, a, rx=4, opacity=".3"),
+              text(73, 296, "CANVAS  /  GRADES  /  AI ASSISTANT", p["muted"], 10, 700, spacing=1)]
+    return "\n".join(parts)
+
+
 SCENES = {
+    "canvas-helper": ("Canvas Helper for SJTU", "Course tasks, weekly timetable, grades, and AI assistance.", "CANVAS HELPER / SJTU", scene_canvas_helper),
     "shizi": ("Shizi", "Image text recognition, editing, and document export.", "SHIZI / OCR", scene_shizi),
     "zhiye": ("Zhiye Course TA", "Course materials and answers with source links.", "ZHIYE / COURSE TA", scene_zhiye),
     "apk-preview": ("APK Preview", "APK installation and interactive preview in VS Code.", "APK PREVIEW", scene_apk_preview),
