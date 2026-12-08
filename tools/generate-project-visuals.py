@@ -20,6 +20,8 @@ THEMES = {
     },
 }
 ACCENTS = {
+    "sunson-oj": (("#f2bc65", "#5de4c7"), ("#a45e19", "#167c74")),
+    "evidenceflow": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
     "canvas-helper": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "shizi": (("#5de4c7", "#59d4e7"), ("#167c74", "#147e96")),
     "zhiye": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
@@ -406,7 +408,39 @@ def scene_canvas_helper(p, a, b):
     return "\n".join(parts)
 
 
+def scene_sunson_oj(p, a, b):
+    parts = [
+        text(73, 122, "CLASSROOM / PYTHON 3 / JUDGE", p["muted"], 10, 700, spacing=1),
+        rect(74, 140, 164, 133, p["sub"], stroke=p["stroke"]),
+        text(92, 164, "PROBLEM BANK", a, 11, 700),
+        bars(92, 183, [124, 105, 118, 93], p["stroke"], gap=21, height=6),
+        rect(260, 140, 267, 133, p["sub"], stroke=p["stroke"]),
+        text(279, 164, "SUBMISSION / RESULT", p["muted"], 10, 700),
+        text(279, 193, "print(sum(values))", p["text"], 13, 700),
+    ]
+    for x in (280, 337, 394, 451):
+        parts += [rect(x, 216, 46, 34, b, rx=7, opacity=".18"), text(x+23, 238, "AC", b, 12, 800, anchor="middle")]
+    return "\n".join(parts)
+
+
+def scene_evidenceflow(p, a, b):
+    parts = [
+        text(73, 122, "RECORD / TRANSCRIBE / SUMMARIZE", p["muted"], 10, 700, spacing=1),
+        rect(74, 140, 211, 133, p["sub"], stroke=p["stroke"]),
+        text(92, 165, "MEETING AUDIO", a, 11, 700),
+        rect(305, 140, 222, 133, p["sub"], stroke=p["stroke"]),
+        text(323, 165, "AI MINUTES", b, 11, 700),
+        bars(323, 184, [181, 161, 171, 131], p["stroke"], gap=19, height=5),
+        text(92, 254, "00:24 / LIVE", p["muted"], 10, 700),
+    ]
+    for n, height in enumerate([12, 24, 43, 27, 56, 36, 19, 47, 29, 15, 34, 22]):
+        parts.append(line(95+n*15, 209-height/2, 95+n*15, 209+height/2, a if n%2 else b, 5))
+    return "\n".join(parts)
+
+
 SCENES = {
+    "sunson-oj": ("Sunson Online Judge", "Classroom problems, Python submissions, and test-case results.", "SUNSON / SPARK OJ", scene_sunson_oj),
+    "evidenceflow": ("EvidenceFlow", "Meeting audio, transcription, and AI minutes.", "EVIDENCEFLOW / MEETINGS", scene_evidenceflow),
     "canvas-helper": ("Canvas Helper for SJTU", "Course tasks, weekly timetable, grades, and AI assistance.", "CANVAS HELPER / SJTU", scene_canvas_helper),
     "shizi": ("Shizi", "Image text recognition, editing, and document export.", "SHIZI / OCR", scene_shizi),
     "zhiye": ("Zhiye Course TA", "Course materials and answers with source links.", "ZHIYE / COURSE TA", scene_zhiye),

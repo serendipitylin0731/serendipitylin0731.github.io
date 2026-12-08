@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>:root {color-scheme:only light}</style>
+  <title id="title">Sunson Online Judge</title>
+  <desc id="desc">Classroom problems, Python submissions, and test-case results.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a45e19"/><stop offset="1" stop-color="#167c74"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a45e19" stop-opacity=".12"/><stop offset="1" stop-color="#a45e19" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
+  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
+  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
+  <text x="79" y="75" fill="#a45e19" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
+  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SUNSON / SPARK OJ</text>
+  <path d="M474 72L527 72" fill="none" stroke="#b7ccd9" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="535" cy="72" r="4" fill="#a45e19"/>
+  <text x="73" y="122" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CLASSROOM / PYTHON 3 / JUDGE</text>
+<rect x="74" y="140" width="164" height="133" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<text x="92" y="164" fill="#a45e19" font-family="monospace" font-size="11" font-weight="700">PROBLEM BANK</text>
+<rect x="92" y="183" width="124" height="6" rx="3" fill="#b7ccd9"/>
+<rect x="92" y="204" width="105" height="6" rx="3" fill="#b7ccd9"/>
+<rect x="92" y="225" width="118" height="6" rx="3" fill="#b7ccd9"/>
+<rect x="92" y="246" width="93" height="6" rx="3" fill="#b7ccd9"/>
+<rect x="260" y="140" width="267" height="133" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<text x="279" y="164" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">SUBMISSION / RESULT</text>
+<text x="279" y="193" fill="#1e344d" font-family="monospace" font-size="13" font-weight="700">print(sum(values))</text>
+<rect x="280" y="216" width="46" height="34" rx="7" fill="#167c74" opacity=".18"/>
+<text x="303" y="238" fill="#167c74" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text>
+<rect x="337" y="216" width="46" height="34" rx="7" fill="#167c74" opacity=".18"/>
+<text x="360" y="238" fill="#167c74" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text>
+<rect x="394" y="216" width="46" height="34" rx="7" fill="#167c74" opacity=".18"/>
+<text x="417" y="238" fill="#167c74" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text>
+<rect x="451" y="216" width="46" height="34" rx="7" fill="#167c74" opacity=".18"/>
+<text x="474" y="238" fill="#167c74" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text>
+</svg>

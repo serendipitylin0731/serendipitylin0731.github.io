@@ -66,6 +66,8 @@
       redoc: 'ReDoc: course materials and a notes workspace with source links',
       shizi: 'Shizi: image text recognition and document export',
       'canvas-helper': 'Canvas Helper: course tasks, weekly timetable, and academic grades',
+      'sunson-oj': 'Sunson Online Judge: problem bank, submissions, and test-case judging',
+      evidenceflow: 'EvidenceFlow: meeting recordings, transcripts, and AI minutes',
       zhiye: 'Zhiye: course materials, search and source-linked answers',
       'apk-preview': 'APK Preview: APK installation and phone or tablet preview in VS Code',
       salary: 'Teacher attendance and salary tool: validated records and payroll export',
@@ -87,6 +89,8 @@
       redoc: 'ReDoc：课程资料与带来源的笔记工作台',
       shizi: '拾字：图片文字识别与文档导出',
       'canvas-helper': 'Canvas Helper：课程待办、周课表与教务成绩',
+      'sunson-oj': '星火 OJ：题库、代码提交与测试点评测',
+      evidenceflow: 'EvidenceFlow：会议录音、转写和 AI 纪要',
       zhiye: '知页：课程资料、检索与带来源的问答',
       'apk-preview': 'APK Preview：在 VS Code 中安装 APK 并预览手机和平板布局',
       salary: '教师出勤与工资统计程序：考勤校验表与工资导出卡片',
@@ -460,7 +464,15 @@
     const current = section.querySelector(':scope > .current-projects');
     const resources = section.querySelector(':scope > .documents-section');
     const skills = section.querySelector(':scope > #skills');
-    const cards = categories.flatMap(category => [...category.querySelectorAll('.project-card')]);
+    const currentCards = [...current.querySelectorAll('.current-item[data-category]')].map(item => {
+      const card = document.createElement('article'); card.className = 'project-card';
+      card.dataset.created = item.dataset.created; card.dataset.category = item.dataset.category;
+      const asset = item.dataset.assetKey;
+      card.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="assets/projects/${asset}-visual-${currentTheme()}.svg" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
+      [...item.querySelectorAll(':scope > p')].forEach(p => card.querySelector('.project-body').append(p.cloneNode(true)));
+      return card;
+    });
+    const cards = [...categories.flatMap(category => [...category.querySelectorAll('.project-card')]), ...currentCards];
     const overview = document.createElement('div');
     overview.className = 'project-overview';
     const featured = document.createElement('div');
@@ -468,7 +480,7 @@
     featured.dataset.labelZh = '代表项目轮播';
     featured.dataset.labelEn = 'Featured projects carousel';
     featured.innerHTML = '<div class="carousel-bar"><p><span data-lang="zh">精选 / FEATURED</span><span data-lang="en">SELECTED / FEATURED</span></p></div><div class="project-viewport" tabindex="0"><div class="project-track"></div></div>';
-    ['redoc', 'rail', 'cp-tester', 'markdown'].forEach(asset => {
+    ['sunson-oj', 'canvas-helper', 'markdown', 'rail', 'cp-tester'].forEach(asset => {
       const card = cards.find(card => card.querySelector(`[data-asset="${asset}"]`));
       if (card) { const clone = card.cloneNode(true); clone.querySelector('.project-number')?.remove(); featured.querySelector('.project-track').append(clone); }
     });
@@ -499,15 +511,7 @@
       const list = document.createElement('div'); list.className = 'repository-rows';
       let entries = [...category.querySelectorAll('.project-card')];
       const categoryKey = index === 0 ? 'extensions' : 'software';
-      current.querySelectorAll(`.current-item[data-category="${categoryKey}"]`).forEach(item => {
-        const row = document.createElement('article'); row.className = 'project-card';
-        row.dataset.created = item.dataset.created;
-        const asset = item.dataset.assetKey;
-        row.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="assets/projects/${asset}-visual-${currentTheme()}.svg" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
-        const body = row.querySelector('.project-body');
-        [...item.querySelectorAll(':scope > p')].forEach(p => body.append(p.cloneNode(true)));
-        entries.push(row);
-      });
+      entries.push(...currentCards.filter(card => card.dataset.category === categoryKey));
       entries.sort((a,b) => (b.dataset.created || '').localeCompare(a.dataset.created || ''));
       category.querySelector('.project-category-count').textContent = `${String(entries.length).padStart(2, '0')} PROJECTS`;
       entries.forEach(card => {
