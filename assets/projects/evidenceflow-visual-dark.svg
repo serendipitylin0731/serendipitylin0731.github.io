@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>:root {color-scheme:only dark}</style>
+  <style>
+    :root { color-scheme: only dark; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
+  </style>
   <title id="title">EvidenceFlow</title>
   <desc id="desc">Meeting audio, transcription, and AI minutes.</desc>
   <defs>
@@ -18,28 +21,28 @@
   <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
   <text x="79" y="75" fill="#59d4e7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">EVIDENCEFLOW / MEETINGS</text>
-  <path d="M474 72L527 72" fill="none" stroke="#4b607c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
   <circle cx="535" cy="72" r="4" fill="#59d4e7"/>
   <text x="73" y="122" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">RECORD / TRANSCRIBE / SUMMARIZE</text>
 <rect x="74" y="140" width="211" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="92" y="165" fill="#59d4e7" font-family="monospace" font-size="11" font-weight="700">MEETING AUDIO</text>
 <rect x="305" y="140" width="222" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="323" y="165" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700">AI MINUTES</text>
-<rect x="323" y="184" width="181" height="5" rx="3" fill="#4b607c"/>
-<rect x="323" y="203" width="161" height="5" rx="3" fill="#4b607c"/>
-<rect x="323" y="222" width="171" height="5" rx="3" fill="#4b607c"/>
-<rect x="323" y="241" width="131" height="5" rx="3" fill="#4b607c"/>
+<text x="323" y="190" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="700">01 / Transcript</text>
+<text x="323" y="215" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="700">02 / Decisions</text>
+<text x="323" y="240" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="700">03 / Action items</text>
 <text x="92" y="254" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">00:24 / LIVE</text>
-<path d="M95 203.0L95 215.0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
-<path d="M110 197.0L110 221.0" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/>
-<path d="M125 187.5L125 230.5" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
-<path d="M140 195.5L140 222.5" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/>
-<path d="M155 181.0L155 237.0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
-<path d="M170 191.0L170 227.0" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/>
-<path d="M185 199.5L185 218.5" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
-<path d="M200 185.5L200 232.5" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/>
-<path d="M215 194.5L215 223.5" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
-<path d="M230 201.5L230 216.5" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/>
-<path d="M245 192.0L245 226.0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
-<path d="M260 198.0L260 220.0" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/>
+<g style="transform-origin:95px 209px;animation:wave 1.8s ease-in-out 0s infinite"><path d="M95 203.0L95 215.0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:110px 209px;animation:wave 1.8s ease-in-out -0.16s infinite"><path d="M110 197.0L110 221.0" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:125px 209px;animation:wave 1.8s ease-in-out -0.32s infinite"><path d="M125 187.5L125 230.5" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:140px 209px;animation:wave 1.8s ease-in-out -0.48s infinite"><path d="M140 195.5L140 222.5" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:155px 209px;animation:wave 1.8s ease-in-out -0.64s infinite"><path d="M155 181.0L155 237.0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:170px 209px;animation:wave 1.8s ease-in-out -0.8s infinite"><path d="M170 191.0L170 227.0" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:185px 209px;animation:wave 1.8s ease-in-out -0.96s infinite"><path d="M185 199.5L185 218.5" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:200px 209px;animation:wave 1.8s ease-in-out -1.12s infinite"><path d="M200 185.5L200 232.5" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:215px 209px;animation:wave 1.8s ease-in-out -1.28s infinite"><path d="M215 194.5L215 223.5" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:230px 209px;animation:wave 1.8s ease-in-out -1.44s infinite"><path d="M230 201.5L230 216.5" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:245px 209px;animation:wave 1.8s ease-in-out -1.6s infinite"><path d="M245 192.0L245 226.0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></g>
+<g style="transform-origin:260px 209px;animation:wave 1.8s ease-in-out -1.76s infinite"><path d="M260 198.0L260 220.0" fill="none" stroke="#59d4e7" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="315" y="224" width="201" height="24" rx="7" fill="none" stroke="#a78bfa" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.8s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 </svg>

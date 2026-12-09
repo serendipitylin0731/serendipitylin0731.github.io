@@ -14,4 +14,17 @@
   <g transform="translate(350 92)" fill="none" stroke="#dfedff" stroke-linecap="round" stroke-linejoin="round"><path d="M25 53c-11 0-20 7-23 18L-6 99c-3 11 7 19 16 13l28-18h69l28 18c9 6 19-2 16-13l-8-28c-3-11-12-18-23-18Z" fill="#172d4a" stroke-width="4"/><path d="M27 73v20m-10-10h20" stroke="#5ee5ca" stroke-width="5"/><circle cx="112" cy="73" r="5" fill="#a78bfa" stroke="none"/><circle cx="126" cy="87" r="5" fill="#5ee5ca" stroke="none"/></g>
   <path d="M44 100h114m-94 19h74m-42 19h42" stroke="#5ee5ca" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
   <circle cx="170" cy="252" r="4" fill="#5ee5ca"/><circle cx="564" cy="176" r="3" fill="#b69afa"/>
+  <g fill="none" stroke="#b6c7ff" opacity=".35">
+    <circle cx="490" cy="96" r="67" stroke-dasharray="2 8"/>
+    <path d="M490 24v10m0 124v10m-72-72h10m124 0h10M139 179l12-6m-2 15 18-9"/>
+    <path d="M25 222l62-31h63m393 52 51-18h46m-119 38 54-18h65" stroke-width="1.4"/>
+  </g>
+  <path d="M-10 327c149-45 232-104 311-121 110-23 176 41 345-38" fill="none" stroke="#c3ffeb" stroke-width="3" stroke-linecap="round" stroke-dasharray="39 700">
+    <animate attributeName="stroke-dashoffset" values="39;-710" dur="4.7s" repeatCount="indefinite"/>
+  </path>
+  <g fill="#a9fff0" opacity="0">
+    <path d="M-9-2h15l4 2-4 2H-9z"/>
+    <animateMotion path="M-10 342c149-45 232-104 311-121 110-23 176 41 345-38" rotate="auto" dur="4.7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.87;1" dur="4.7s" repeatCount="indefinite"/>
+  </g>
 </svg>

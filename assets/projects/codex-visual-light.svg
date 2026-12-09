@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>
+    :root { color-scheme: only light; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
+  </style>
   <title id="title">Codex Quota Rings</title>
   <desc id="desc">Quota rings and status cards for five-hour and seven-day windows.</desc>
   <defs>
@@ -17,7 +21,7 @@
   <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
   <text x="79" y="75" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CODEX QUOTA RINGS</text>
-  <path d="M474 72L527 72" fill="none" stroke="#b7ccd9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
   <circle cx="535" cy="72" r="4" fill="#167c74"/>
   <text x="73" y="120" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">TWO WINDOWS / LIVE</text>
 <circle cx="164" cy="201" r="64" fill="none" stroke="#e6f1f5" stroke-width="15"/>
@@ -37,4 +41,8 @@
 <rect x="303" y="240" width="209" height="8" rx="4" fill="#e6f1f5"/>
 <rect x="303" y="240" width="118" height="8" rx="4" fill="#7555b9"/>
 <text x="74" y="293" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STATUS BAR  /  EXPLORER</text>
+<circle cx="164" cy="137" r="4" fill="none" stroke="#167c74" stroke-width="1.6" opacity="0"><animate attributeName="r" values="4;13" begin="0s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.12;.58;1" begin="0s" dur="3.2s" repeatCount="indefinite"/></circle>
+<circle cx="164" cy="158" r="4" fill="none" stroke="#7555b9" stroke-width="1.6" opacity="0"><animate attributeName="r" values="4;13" begin="1.1s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.12;.58;1" begin="1.1s" dur="3.2s" repeatCount="indefinite"/></circle>
+<rect x="285" y="130" width="245" height="64" rx="7" fill="none" stroke="#167c74" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.4s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<rect x="285" y="204" width="245" height="64" rx="7" fill="none" stroke="#7555b9" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="2.1s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 </svg>

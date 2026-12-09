@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>
+    :root { color-scheme: only light; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
+  </style>
   <title id="title">Teacher attendance and payroll</title>
   <desc id="desc">Validated attendance rows beside a payroll export card.</desc>
   <defs>
@@ -17,7 +21,7 @@
   <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
   <text x="79" y="75" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ATTENDANCE / PAYROLL</text>
-  <path d="M474 72L527 72" fill="none" stroke="#b7ccd9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
   <circle cx="535" cy="72" r="4" fill="#167c74"/>
   <text x="74" y="121" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">ATTENDANCE / VALIDATION</text>
 <rect x="74" y="137" width="287" height="139" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
@@ -28,14 +32,17 @@
 <text x="90" y="186" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">A-01</text>
 <text x="237" y="186" fill="#60798f" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">16</text>
 <text x="340" y="186" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text>
+<rect x="84" y="171" width="266" height="24" rx="7" fill="none" stroke="#167c74" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.0s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 <path d="M90 198L344 198" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
 <text x="90" y="214" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">A-02</text>
 <text x="237" y="214" fill="#60798f" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">18</text>
 <text x="340" y="214" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text>
+<rect x="84" y="199" width="266" height="24" rx="7" fill="none" stroke="#167c74" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.9333333333333333s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 <path d="M90 226L344 226" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
 <text x="90" y="242" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">A-03</text>
 <text x="237" y="242" fill="#60798f" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">17</text>
 <text x="340" y="242" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text>
+<rect x="84" y="227" width="266" height="24" rx="7" fill="none" stroke="#167c74" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.8666666666666667s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 <rect x="379" y="137" width="147" height="139" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
 <text x="395" y="161" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">PAYROLL</text>
 <text x="395" y="212" fill="#167c74" font-family="monospace" font-size="29" font-weight="800">Σ 51</text>
@@ -43,4 +50,5 @@
 <rect x="395" y="247" width="115" height="17" rx="8" fill="#a45e19" opacity=".18"/>
 <text x="452" y="259" fill="#a45e19" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">EXPORT XLSX</text>
 <text x="75" y="294" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">IMPORT  →  CHECK  →  EXPORT</text>
+<rect x="395" y="247" width="115" height="17" rx="7" fill="none" stroke="#a45e19" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="2.4s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 </svg>

@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>
+    :root { color-scheme: only light; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
+  </style>
   <title id="title">Open materials archive</title>
   <desc id="desc">Presentation slides, posters, and research notes beside a document preview.</desc>
   <defs>
@@ -17,7 +21,7 @@
   <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
   <text x="79" y="75" fill="#7555b9" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">DOCUMENTS / ARCHIVE</text>
-  <path d="M474 72L527 72" fill="none" stroke="#b7ccd9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
   <circle cx="535" cy="72" r="4" fill="#7555b9"/>
   <text x="75" y="121" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">OPEN ARCHIVE / MATERIALS</text>
 <rect x="74" y="137" width="208" height="139" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
@@ -34,10 +38,13 @@
 <rect x="319" y="144" width="186" height="121" rx="8" fill="#ffffff" stroke="#b7ccd9"/>
 <rect x="335" y="161" width="55" height="6" rx="3" fill="#7555b9"/>
 <text x="335" y="189" fill="#1e344d" font-family="monospace" font-size="14" font-weight="800">REFERENCE FILE</text>
-<rect x="335" y="204" width="151" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="335" y="221" width="139" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="335" y="238" width="122" height="5" rx="3" fill="#b7ccd9"/>
+<text x="335" y="211" fill="#60798f" font-family="monospace" font-size="10" font-weight="600">A  /  Slides &amp; figures</text>
+<text x="335" y="231" fill="#60798f" font-family="monospace" font-size="10" font-weight="600">B  /  Source notes</text>
 <rect x="421" y="246" width="68" height="15" rx="7" fill="#147e96" opacity=".17"/>
 <text x="455" y="257" fill="#147e96" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">PDF / DOC</text>
 <text x="75" y="296" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SLIDES  /  POSTERS  /  NOTES</text>
+<rect x="89" y="147" width="178" height="31" rx="7" fill="none" stroke="#7555b9" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<rect x="89" y="184" width="178" height="31" rx="7" fill="none" stroke="#147e96" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.2s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<rect x="89" y="221" width="178" height="31" rx="7" fill="none" stroke="#7555b9" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="2.4s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<path d="M326 153h172" stroke="#147e96" stroke-width="2" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 84;0 84" keyTimes="0;.8;1" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;.8;0;0" keyTimes="0;.12;.68;.8;1" dur="4s" repeatCount="indefinite"/></path>
 </svg>

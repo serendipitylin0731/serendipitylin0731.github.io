@@ -10,6 +10,15 @@
   <ellipse cx="318" cy="248" rx="76" ry="37" transform="rotate(20 318 248)" fill="none" stroke="#a3eede" stroke-opacity=".48" stroke-width="2"/>
   <path d="M153 214v-105l111-42v103m-111-61 111 42m-111-20 111 42m-89-72v106m25-117v107m26-118v110m25-119v109" fill="none" stroke="#c1faf1" stroke-opacity=".62" stroke-width="2"/>
   <path d="M472 91c-34 33-33 66-24 95" fill="none" stroke="#b8a2f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
-  <g transform="translate(446 195)"><circle r="47" fill="#e6f8f2"/><path d="m-10-15 18-7 15 14-4 20-20 8-15-14z" fill="#255d5d"/><path d="m-10-15-26-12m44 5 14-24m1 38 22 5M19 12l14 23M-1 20l-18 24" fill="none" stroke="#255d5d" stroke-width="5"/></g>
+  <g transform="translate(446 195)">
+    <animateTransform attributeName="transform" type="translate" values="446 195;442 176;449 187;446 195" keyTimes="0;.36;.65;1" dur="3.8s" repeatCount="indefinite"/>
+    <circle r="47" fill="#e6f8f2"/><path d="m-10-15 18-7 15 14-4 20-20 8-15-14z" fill="#255d5d"/><path d="m-10-15-26-12m44 5 14-24m1 38 22 5M19 12l14 23M-1 20l-18 24" fill="none" stroke="#255d5d" stroke-width="5"/></g>
   <path d="M0 34h183M0 51h123" stroke="#83ead2" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="#97ebdb">
+    <path d="M34 217l43-34m-31 58 58-45M487 275l102 41m-85-56 77 31" stroke-opacity=".35" stroke-linecap="round"/>
+    <path d="M152 233l110-43 94 39-96 41Z" fill="url(#mesh)" stroke-opacity=".35"/>
+    <ellipse cx="445" cy="257" rx="31" ry="7" stroke-opacity=".4" stroke-dasharray="3 4">
+      <animate attributeName="rx" values="31;39;31" dur="3.8s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
 </svg>

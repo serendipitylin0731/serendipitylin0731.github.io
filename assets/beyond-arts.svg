@@ -10,4 +10,18 @@
   <g transform="translate(458 84) rotate(26)"><path d="M0 0v175" stroke="#f2d3ad" stroke-width="10" stroke-linecap="round"/><path d="M0 0v26" stroke="#b48b66" stroke-width="16" stroke-linecap="round"/></g>
   <g transform="translate(556 65) rotate(-20)"><path d="M0 0v178" stroke="#f2d3ad" stroke-width="10" stroke-linecap="round"/><path d="M0 0v26" stroke="#b48b66" stroke-width="16" stroke-linecap="round"/></g>
   <g fill="#e9accb"><circle cx="471" cy="272" r="13"/><circle cx="506" cy="282" r="13"/><circle cx="541" cy="272" r="13"/></g><g fill="#ad9df2"><circle cx="489" cy="310" r="13"/><circle cx="524" cy="318" r="13"/><circle cx="559" cy="310" r="13"/></g>
+  <g transform="translate(78 51) rotate(-9 150 145)" fill="none" stroke="#ebc8ee">
+    <path d="M118 251h132m-132-66h66m0 0v66" stroke-opacity=".38" stroke-dasharray="3 7"/>
+    <circle cx="152" cy="151" r="77" stroke-opacity=".45" stroke-dasharray="2 8"/>
+    <circle cx="217" cy="251" r="14" stroke-width="2" opacity="0">
+      <animate attributeName="r" values="12;25" dur="3.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.75;0;0" keyTimes="0;.1;.62;1" dur="3.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g fill="none" stroke="#f2c9e9" stroke-linecap="round" stroke-width="2.5">
+    <path d="M410 179h16l9-17 12 36 14-56 12 38h22l7-8 13 16 11-9h66" opacity=".4"/>
+    <path d="M410 179h16l9-17 12 36 14-56 12 38h22l7-8 13 16 11-9h66" stroke-dasharray="31 250">
+      <animate attributeName="stroke-dashoffset" values="31;-280" dur="3.9s" repeatCount="indefinite"/>
+    </path>
+  </g>
 </svg>

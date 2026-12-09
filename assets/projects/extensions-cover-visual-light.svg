@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>:root {color-scheme:only light}</style>
+  <style>
+    :root { color-scheme: only light; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
+  </style>
   <title id="title">VS Code extensions</title>
   <desc id="desc">Editor tools for testing, previewing and improving code.</desc>
   <defs>
@@ -18,19 +21,20 @@
   <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
   <text x="79" y="75" fill="#7555b9" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">EXTENSIONS / TOOLKIT</text>
-  <path d="M474 72L527 72" fill="none" stroke="#b7ccd9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
   <circle cx="535" cy="72" r="4" fill="#7555b9"/>
   <rect x="73" y="119" width="216" height="161" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
 <text x="92" y="147" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">EDITOR / EXTENSIONS</text>
 <text x="95" y="196" fill="#7555b9" font-family="monospace" font-size="38" font-weight="800">{  }</text>
-<rect x="94" y="219" width="157" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="94" y="234" width="128" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="94" y="249" width="145" height="5" rx="3" fill="#b7ccd9"/>
+<text x="94" y="225" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">main.cpp</text>
+<text x="94" y="243" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">notes.md</text>
+<text x="94" y="261" fill="#60798f" font-family="monospace" font-size="10" font-weight="500">workspace / src</text>
 <rect x="311" y="119" width="216" height="72" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
 <text x="331" y="145" fill="#167c74" font-family="monospace" font-size="12" font-weight="700">TEST / PREVIEW</text>
 <text x="331" y="174" fill="#7555b9" font-family="monospace" font-size="19" font-weight="800">✓  ✓  ✓</text>
 <rect x="311" y="207" width="216" height="73" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
 <text x="331" y="235" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">BUILD YOUR WORKFLOW</text>
-<rect x="331" y="251" width="152" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="331" y="264" width="122" height="5" rx="3" fill="#b7ccd9"/>
+<text x="331" y="258" fill="#60798f" font-family="monospace" font-size="10" font-weight="500">Editor checks &amp; export</text>
+<path d="M92 209h177" stroke="#7555b9" stroke-width="2" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;0 53;0 53" keyTimes="0;.8;1" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;.8;0;0" keyTimes="0;.12;.68;.8;1" dur="4s" repeatCount="indefinite"/></path>
+<rect x="311" y="119" width="216" height="72" rx="7" fill="none" stroke="#167c74" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.2s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 </svg>

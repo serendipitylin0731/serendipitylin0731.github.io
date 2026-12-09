@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>:root {color-scheme:only dark}</style>
+  <style>
+    :root { color-scheme: only dark; }
+    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
+  </style>
   <title id="title">Software projects</title>
   <desc id="desc">Desktop, web and mobile applications.</desc>
   <defs>
@@ -18,7 +21,7 @@
   <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
   <text x="79" y="75" fill="#59d4e7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SOFTWARE / APPLICATIONS</text>
-  <path d="M474 72L527 72" fill="none" stroke="#4b607c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
   <circle cx="535" cy="72" r="4" fill="#59d4e7"/>
   <rect x="74" y="119" width="290" height="162" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="93" y="145" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">DESKTOP / WEB / MOBILE</text>
@@ -31,4 +34,6 @@
 <rect x="404" y="218" width="102" height="5" rx="3" fill="#4b607c"/>
 <rect x="404" y="233" width="80" height="5" rx="3" fill="#4b607c"/>
 <rect x="404" y="248" width="91" height="5" rx="3" fill="#4b607c"/>
+<g><rect x="-8" y="-3" width="16" height="6" rx="3" fill="#a78bfa" opacity=".3"/><circle r="2.6" fill="#a78bfa"/><animateMotion path="M97 240C148 167 172 255 214 199S290 229 342 168" rotate="auto" begin="-1s" dur="4.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" begin="-1s" dur="4.6s" repeatCount="indefinite"/></g>
+<rect x="385" y="119" width="141" height="162" rx="17" fill="none" stroke="#59d4e7" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.1s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 </svg>

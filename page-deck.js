@@ -59,7 +59,10 @@
         panel.append(projectHeader);
       }
     }
-    return { id: group.id, sections: group.sections, panel, scroller, projectHeader, readIndex: 0, readCount: 1, readTarget: null, readTimer: 0 };
+    const readingScreens = group.id === 'contact' && footer
+      ? [[group.sections[0], footer]]
+      : group.sections.map(section => [section]);
+    return { id: group.id, sections: group.sections, panel, scroller, projectHeader, readingScreens, readIndex: 0, readCount: 1, readTarget: null, readTimer: 0 };
   });
 
   const rail = document.createElement('nav');
@@ -187,10 +190,29 @@
     page.panel.setAttribute('aria-hidden', available ? 'false' : 'true');
   }
 
+  function centerReadingScreens(page) {
+    const viewport = page.scroller.getBoundingClientRect();
+    const scale = viewport.height / page.scroller.clientHeight;
+    if (!scale) return;
+    // Center intact screens and leave fragmented sections in their original flow.
+    const offsets = page.readingScreens.map(screen => {
+      const fragments = screen.map(element => element.getClientRects());
+      if (fragments.some(rects => rects.length !== 1)) return 0;
+      const first = fragments[0][0];
+      const last = fragments[fragments.length - 1][0];
+      if (Math.abs(first.left - last.left) > 2) return 0;
+      return Math.max(0, (viewport.height - (last.bottom - first.top)) / (2 * scale));
+    });
+    page.readingScreens.forEach((screen, index) => {
+      screen.forEach(element => element.style.setProperty('--reading-offset', `${offsets[index]}px`));
+    });
+  }
+
   function measurePage(page, reset = false) {
     clearTimeout(page.readTimer);
     page.readTarget = null;
     if (page.projectHeader) page.panel.style.setProperty('--project-header-height', `${page.projectHeader.offsetHeight}px`);
+    page.panel.style.setProperty('--reading-height', `${page.scroller.clientHeight}px`);
     const width = page.scroller.clientWidth;
     if (!width) return;
     page.scroller.style.setProperty('--deck-page-width', `${width}px`);
@@ -201,6 +223,7 @@
       return;
     }
     page.readCount = Math.max(1, Math.ceil((page.scroller.scrollWidth - 2) / width));
+    centerReadingScreens(page);
     page.readIndex = reset ? 0 : Math.min(page.readIndex, page.readCount - 1);
     page.scroller.scrollTo({ left: page.readIndex * width, top: 0, behavior: 'auto' });
   }
@@ -408,16 +431,17 @@
     const timeline = object && object.closest('.timeline-frame');
     const source = object || event.target;
     const locked = Boolean(source && source.closest && source.closest('.project-carousel, .timeline-frame, .project-tabs, .beyond-tabs, .main-nav'));
-    touch = { x: point.clientX, y: point.clientY, object, timeline, locked,
+    touch = { x: object ? point.screenX : point.clientX, y: object ? point.screenY : point.clientY, object, timeline, locked,
       readingStart: atReadingEdge(-1), readingEnd: atReadingEdge(1), pageTop: pages[current].scroller.scrollTop, left: timeline ? timeline.scrollLeft : 0 };
   }
 
   function moveEmbeddedTouch(event) {
     if (!touch || !touch.object || event.touches.length !== 1) return;
-    const dx = event.touches[0].clientX - touch.x;
-    const dy = event.touches[0].clientY - touch.y;
+    const dx = event.touches[0].screenX - touch.x;
+    const dy = event.touches[0].screenY - touch.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
-    if (Math.abs(dy) > Math.abs(dx)) {
+    touch.axis ??= Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+    if (touch.axis === 'y') {
       event.preventDefault();
       if (mobileLayout()) pages[current].scroller.scrollTop = touch.pageTop - dy;
     } else if (touch.timeline) {
@@ -428,12 +452,15 @@
 
   function endTouch(event) {
     if (!touch || !event.changedTouches.length) return;
-    const dx = event.changedTouches[0].clientX - touch.x;
-    const dy = event.changedTouches[0].clientY - touch.y;
+    const point = event.changedTouches[0];
+    const dx = (touch.object ? point.screenX : point.clientX) - touch.x;
+    const dy = (touch.object ? point.screenY : point.clientY) - touch.y;
+    const timelineSwipe = touch.timeline && touch.axis === 'x';
     const locked = touch.locked;
     const startedAtTop = touch.readingStart;
     const startedAtBottom = touch.readingEnd;
     touch = null;
+    if (timelineSwipe) return;
     if (verticalReader(pages[current]) && Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.35) {
       const direction = dy < 0 ? 1 : -1;
       if (direction < 0 ? startedAtTop : startedAtBottom) pushReadingEdge(direction, Math.abs(dy));
@@ -445,12 +472,44 @@
     } else if (!moving && Math.abs(dy) > 75 && Math.abs(dy) > Math.abs(dx) * 1.35) advance(dy < 0 ? 1 : -1);
   }
 
+  function scrollTimeline(timeline, event) {
+    if (event.ctrlKey || event.metaKey) return false;
+    const horizontal = event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    const amount = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+    if (!horizontal || !amount) return false;
+    event.preventDefault();
+    timeline.scrollLeft += amount * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? timeline.clientWidth : 1);
+    return true;
+  }
+
   function bindEmbeddedDocument(object) {
     let embedded;
     try { embedded = object.contentDocument; } catch (error) { return; }
     if (!embedded || !embedded.documentElement || embedded.documentElement.dataset.deckBound === 'true') return;
     embedded.documentElement.dataset.deckBound = 'true';
+    const timeline = object.closest('.timeline-frame');
+    if (timeline) {
+      embedded.documentElement.style.touchAction = 'none';
+      let drag;
+      embedded.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0 || timeline.scrollWidth <= timeline.clientWidth) return;
+        drag = { x: event.screenX, left: timeline.scrollLeft, moved: false };
+      });
+      embedded.addEventListener('pointermove', event => {
+        if (!drag || event.pointerType !== 'mouse') return;
+        if (!event.buttons) { drag = null; return; }
+        const delta = event.screenX - drag.x;
+        if (!drag.moved && Math.abs(delta) < 6) return;
+        if (!drag.moved) embedded.documentElement.setPointerCapture(event.pointerId);
+        drag.moved = true;
+        timeline.scrollLeft = drag.left - delta;
+      });
+      embedded.addEventListener('pointerup', () => { drag = null; });
+      embedded.addEventListener('pointercancel', () => { drag = null; });
+      embedded.addEventListener('dragstart', event => { if (drag) event.preventDefault(); });
+    }
     embedded.addEventListener('wheel', event => {
+      if (timeline && scrollTimeline(timeline, event)) return;
       if (verticalReader(pages[current]) && !event.ctrlKey && !event.metaKey && !event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
         if (atReadingEdge(Math.sign(event.deltaY))) handleWheel(event);
         else { event.preventDefault(); pages[current].scroller.scrollBy({ top: event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pages[current].scroller.clientHeight : 1), behavior: 'auto' }); }
@@ -523,6 +582,14 @@
   document.querySelectorAll('object[data-asset]').forEach(object => {
     object.addEventListener('load', () => { bindEmbeddedDocument(object); scheduleRefresh(); });
     bindEmbeddedDocument(object);
+  });
+  document.querySelectorAll('.timeline-frame').forEach(timeline => {
+    timeline.addEventListener('wheel', event => scrollTimeline(timeline, event), { passive: false });
+    timeline.addEventListener('keydown', event => {
+      if (event.target !== timeline || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      timeline.scrollBy({ left: timeline.clientWidth * (event.key === 'ArrowLeft' ? -.7 : .7), behavior: motionPreference.matches ? 'auto' : 'smooth' });
+    });
   });
   document.addEventListener('deck:layoutchange', event => scheduleRefresh(Boolean(event.detail && event.detail.reset)));
   document.addEventListener('toggle', () => scheduleRefresh(), true);

@@ -8,4 +8,8 @@
     </linearGradient>
   </defs>
   <path d="M300 11H700" stroke="url(#fade)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M300 11H700" stroke="#157f73" stroke-width="2" stroke-dasharray="14 386" opacity="0">
+    <animate attributeName="stroke-dashoffset" values="14;-400" dur="7.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.72;.6;0" keyTimes="0;.23;.73;1" dur="7.4s" repeatCount="indefinite"/>
+  </path>
 </svg>

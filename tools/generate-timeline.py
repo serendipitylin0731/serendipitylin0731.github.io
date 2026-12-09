@@ -38,7 +38,11 @@ def render(lang, theme):
   <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Inter, sans-serif">
     <text x="44" y="52" fill="{c['green']}" font-size="24" font-weight="700" letter-spacing="2">{'EDUCATION' if en else '学习经历'}</text>
     <text x="44" y="391" fill="{c['purple']}" font-size="24" font-weight="700" letter-spacing="2">{'AWARDS' if en else '竞赛获奖'}</text>
-    <path d="M66 250H1665" stroke="{c['line']}" stroke-width="5" stroke-linecap="round" opacity=".6"/>''']
+    <path d="M66 250H1665" stroke="{c['line']}" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M66 271H1665" stroke="{c['line']}" stroke-width="2" stroke-dasharray="2 12" opacity=".6"/>
+    <path d="M66 271H1665" stroke="{c['green']}" stroke-width="2.5" stroke-dasharray="42 1557" stroke-linecap="round" opacity=".7">
+      <animate attributeName="stroke-dashoffset" values="42;-1599" dur="13s" repeatCount="indefinite"/>
+    </path>''']
     for start, end, x, zh, english, dates, url in SCHOOLS:
         lines = english if en else [zh]
         size = 18 if en else 22
@@ -60,7 +64,7 @@ def render(lang, theme):
     <a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="{x}" y="180" text-anchor="middle" fill="{c['green']}" font-size="{18 if en else 22}" font-weight="700" text-decoration="underline">{college}</text></a>
     <text x="{x}" y="208" text-anchor="middle" fill="{c['muted']}" font-size="17" font-weight="600">{dates}</text>
     <path d="M1120 250H1660" stroke="{c['green']}" stroke-width="11" stroke-linecap="round"/>''')
-    for (x, date, zh, english), medals in zip(AWARDS, ((3,), (1, 2), (3,), (3,), (2,), (1,))):
+    for index, ((x, date, zh, english), medals) in enumerate(zip(AWARDS, ((3,), (1, 2), (3,), (3,), (2,), (1,)))):
         lines = english if en else zh
         size = 15 if en else 17
         y0 = 412 if len(lines) >= 4 else 421
@@ -69,8 +73,13 @@ def render(lang, theme):
         medal_svg = ''.join(f'<g transform="translate({x + (n - (len(medals) - 1) / 2) * 22:g} 510)"><circle r="8" fill="{medal_colors[value][0]}" stroke="{medal_colors[value][1]}" stroke-width="1.4"/><text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">{value}</text></g>' for n, value in enumerate(medals))
         items.append(f'''    <circle cx="{x}" cy="250" r="13" fill="{c['bg1']}" stroke="{c['purple']}" stroke-width="3"/>
     <circle cx="{x}" cy="250" r="5" fill="{c['purple']}"/>
+    <circle cx="{x}" cy="250" r="14" fill="none" stroke="{c['purple']}" stroke-width="2" opacity="0">
+      <animate attributeName="r" values="14;25" dur="4.8s" begin="{index * .48:g}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="{index * .48:g}s" repeatCount="indefinite"/>
+    </circle>
     <path d="M{x} 265V349" stroke="{c['purple']}" stroke-width="2" opacity=".8"/>
     <rect x="{x - 95}" y="349" width="190" height="180" rx="18" fill="{card_fill}" stroke="{c['purple']}" stroke-opacity=".48"/>
+    <path d="M{x - 69} 392h138" stroke="{c['purple']}" stroke-opacity=".26" stroke-width="1"/>
     <text x="{x}" y="381" text-anchor="middle" fill="{c['purple']}" font-size="19" font-weight="700">{date}</text>
 {item_text}
     {medal_svg}''')
