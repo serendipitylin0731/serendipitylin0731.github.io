@@ -27,4 +27,17 @@
     <animateMotion path="M-10 342c149-45 232-104 311-121 110-23 176 41 345-38" rotate="auto" dur="4.7s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.87;1" dur="4.7s" repeatCount="indefinite"/>
   </g>
+  <path d="M73 319c101-41 181-88 229-98m43-7c67-2 124 26 185 7" fill="none" stroke="#aaffee" stroke-opacity=".68" stroke-width="2" stroke-dasharray="14 25">
+    <animate attributeName="stroke-dashoffset" values="0;-78" dur="4.7s" repeatCount="indefinite"/>
+  </path>
+  <g transform="translate(350 92)" stroke-width="1.4" fill="none">
+    <circle cx="112" cy="73" r="7" stroke="#cab8fd" opacity="0">
+      <animate attributeName="r" values="6;14" dur="3.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.12;.52;1" dur="3.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="126" cy="87" r="7" stroke="#9bf8e7" opacity="0">
+      <animate attributeName="r" values="6;14" dur="3.9s" begin="1.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.12;.52;1" dur="3.9s" begin="1.9s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 </svg>

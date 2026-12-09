@@ -51,6 +51,9 @@
   <circle cx="48" cy="48" r="28.5" fill="none" stroke="#b3a9e4" stroke-width="2" stroke-dasharray="1.2 6.25" stroke-opacity=".8"/>
   <path d="M48 13v9m0 52v9M13 48h9m52 0h9" stroke="#c0b4fc" stroke-width="2.2" stroke-linecap="round"/>
 
+  <circle cx="48" cy="48" r="37" pathLength="100" fill="none" stroke="#76ebd9" stroke-width="1.7" stroke-dasharray="8 92" opacity=".78">
+    <animate attributeName="stroke-dashoffset" values="0;-100" dur="9s" repeatCount="indefinite"/>
+  </circle>
   <g class="orbit">
     <ellipse cx="48" cy="48" rx="30" ry="11" transform="rotate(-27 48 48)"
       fill="none" stroke="#ac91fa" stroke-width="3" stroke-opacity=".85"/>
@@ -60,7 +63,9 @@
     <path d="M56 22 53 48 42 47Z" fill="#bdf6e5"/>
     <path d="M42 47 53 48 37 73Z" fill="#57bdb5"/>
   </g>
-  <circle cx="48" cy="48" r="3.9" fill="#172139" stroke="#e2fbf2" stroke-width="1.6"/>
+  <circle cx="48" cy="48" r="3.9" fill="#172139" stroke="#e2fbf2" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values=".52;1;.52" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
 
   <g class="orbit">
     <path d="M24.7 63.5a30 11-27 0 0 48.5-23.2" fill="none" stroke="#cbb8ff" stroke-width="2" stroke-linecap="round" opacity=".85"/>

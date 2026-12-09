@@ -11,8 +11,15 @@
   <circle cx="483" cy="12" r="2" fill="#5de4c7" opacity=".8"/>
   <path d="M500 6L506 12L500 18L494 12Z" fill="#8cbedc"/>
   <circle cx="517" cy="12" r="2" fill="#a78bfa" opacity=".8"/>
-  <path d="M300 11H700" stroke="#75e9d6" stroke-width="2" stroke-dasharray="14 386" opacity="0">
+  <path d="M24 12H473" stroke="#75e9d6" stroke-width="2" stroke-dasharray="14 386" opacity="0">
     <animate attributeName="stroke-dashoffset" values="14;-400" dur="7.4s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;.72;.6;0" keyTimes="0;.23;.73;1" dur="7.4s" repeatCount="indefinite"/>
   </path>
+  <path d="M527 12H976" stroke="#c2abff" stroke-width="2" pathLength="100" stroke-dasharray="8 92" opacity=".65">
+    <animate attributeName="stroke-dashoffset" values="0;100" dur="7.4s" repeatCount="indefinite"/>
+  </path>
+  <circle cx="500" cy="12" r="5" fill="none" stroke="#75e9d6" opacity="0">
+    <animate attributeName="r" values="5;10" dur="3.7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.8;0" dur="3.7s" repeatCount="indefinite"/>
+  </circle>
 </svg>

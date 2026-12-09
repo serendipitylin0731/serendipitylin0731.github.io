@@ -70,7 +70,14 @@ def render(lang, theme):
         y0 = 412 if len(lines) >= 4 else 421
         item_text = '\n'.join(f'    <text x="{x}" y="{y0 + n * 25}" text-anchor="middle" fill="{c["text"]}" font-size="{size}" font-weight="600"{fit}>{escape(line)}</text>' for n, line in enumerate(lines) for fit in [' textLength="178" lengthAdjust="spacingAndGlyphs"' if en and len(line) > 22 else ''])
         medal_colors = {1: ('#bc954f', '#ecd496'), 2: ('#9aa8b5', '#d6dfe6'), 3: ('#a47759', '#cfaa91')}
-        medal_svg = ''.join(f'<g transform="translate({x + (n - (len(medals) - 1) / 2) * 22:g} 510)"><circle r="8" fill="{medal_colors[value][0]}" stroke="{medal_colors[value][1]}" stroke-width="1.4"/><text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">{value}</text></g>' for n, value in enumerate(medals))
+        delay = index * .48
+        medal_svg = ''.join(f'''<g transform="translate({x + (n - (len(medals) - 1) / 2) * 22:g} 510)">
+      <circle r="8" fill="{medal_colors[value][0]}" stroke="{medal_colors[value][1]}" stroke-width="1.4"/>
+      <circle r="10" fill="none" stroke="{medal_colors[value][1]}" stroke-width="1.5" opacity="0">
+        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="{delay + .46:g}s" repeatCount="indefinite"/>
+      </circle>
+      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">{value}</text>
+    </g>''' for n, value in enumerate(medals))
         items.append(f'''    <circle cx="{x}" cy="250" r="13" fill="{c['bg1']}" stroke="{c['purple']}" stroke-width="3"/>
     <circle cx="{x}" cy="250" r="5" fill="{c['purple']}"/>
     <circle cx="{x}" cy="250" r="14" fill="none" stroke="{c['purple']}" stroke-width="2" opacity="0">
@@ -78,8 +85,15 @@ def render(lang, theme):
       <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="{index * .48:g}s" repeatCount="indefinite"/>
     </circle>
     <path d="M{x} 265V349" stroke="{c['purple']}" stroke-width="2" opacity=".8"/>
+    <circle cx="{x}" cy="265" r="3" fill="{c['purple']}" opacity="0">
+      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="{delay + .2:g}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="{delay + .2:g}s" repeatCount="indefinite"/>
+    </circle>
     <rect x="{x - 95}" y="349" width="190" height="180" rx="18" fill="{card_fill}" stroke="{c['purple']}" stroke-opacity=".48"/>
     <path d="M{x - 69} 392h138" stroke="{c['purple']}" stroke-opacity=".26" stroke-width="1"/>
+    <path d="M{x - 22} 349h44" stroke="{c['purple']}" stroke-width="2" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="{delay + 1.55:g}s" repeatCount="indefinite"/>
+    </path>
     <text x="{x}" y="381" text-anchor="middle" fill="{c['purple']}" font-size="19" font-weight="700">{date}</text>
 {item_text}
     {medal_svg}''')

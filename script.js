@@ -19,11 +19,11 @@
   function assetPath(key) {
     const english = currentLang() === 'en' ? '-en' : '';
     const light = currentTheme() === 'light' ? '-light' : '';
-    if (key === 'hero') return `assets/hero${matchMedia('(max-width: 680px)').matches ? '-mobile' : ''}${english}${light}.svg?v=20261209-motion`;
-    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=20261209-motion`;
-    if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=20261209-motion`;
-    if (key === 'divider' || key === 'endline') return `assets/${key}-${currentTheme()}.svg?v=20261209-motion`;
-    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=20261209-motion`;
+    if (key === 'hero') return `assets/hero${matchMedia('(max-width: 680px)').matches ? '-mobile' : ''}${english}${light}.svg?v=20261209-motion2`;
+    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=20261209-motion2`;
+    if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=20261209-motion2`;
+    if (key === 'divider' || key === 'endline') return `assets/${key}-${currentTheme()}.svg?v=20261209-motion2`;
+    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=20261209-motion2`;
   }
   function updateAssets() {
     document.querySelectorAll('[data-asset]').forEach(el => {
@@ -372,6 +372,7 @@
           snapshot.style.left = `${rect.left - stageRect.left}px`;
           snapshot.style.top = `${rect.top - stageRect.top}px`;
           snapshot.style.width = `${rect.width}px`;
+          snapshot.style.height = `${rect.height}px`;
           snapshot.append(activeCard.cloneNode(true));
           stage.append(snapshot);
           snapshot.addEventListener('animationend', () => snapshot.remove(), { once: true });
@@ -401,7 +402,9 @@
         stage.classList.remove('is-turning');
         void stage.offsetWidth;
         stage.classList.add('is-turning');
-        document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } }));
+        if (!carousel.classList.contains('featured-carousel')) {
+          document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } }));
+        }
       }
     }
     function change(direction) {
@@ -588,6 +591,9 @@
   function setupRecommendations() {
     const section = document.getElementById('hero-recommendations');
     const container = section.querySelector('.recommendation-links');
+    const shuffleButton = section.querySelector('.recommendation-shuffle');
+    const shuffleIcon = shuffleButton.querySelector('.recommendation-shuffle-icon');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const choices = [
       { zh: '关于我', en: 'About me', href: '#about' },
       { zh: '学习与获奖', en: 'Education & awards', href: '#journey' },
@@ -624,7 +630,40 @@
         return link;
       }));
     }
-    section.querySelector('.recommendation-shuffle').addEventListener('click', render);
+    let shuffling = false;
+    async function shuffle() {
+      if (shuffling) return;
+      if (motion.matches || !container.animate) {
+        render();
+        document.dispatchEvent(new CustomEvent('deck:layoutchange'));
+        return;
+      }
+      shuffling = true;
+      shuffleButton.setAttribute('aria-disabled', 'true');
+      container.setAttribute('aria-busy', 'true');
+      shuffleIcon.animate([{ rotate: '0deg' }, { rotate: '360deg' }], {
+        duration: 540, easing: 'cubic-bezier(.28,.65,.25,1)'
+      });
+      try {
+        const outgoing = [...container.children].map((card, index) => card.animate([
+          { opacity: 1, translate: '0 0', rotate: '0deg', scale: 1 },
+          { opacity: 0, translate: '-6px -9px', rotate: 'x 10deg', scale: .97 }
+        ], { duration: 145, delay: index * 32, fill: 'forwards', easing: 'cubic-bezier(.4,0,.8,.45)' }));
+        await Promise.allSettled(outgoing.map(animation => animation.finished));
+        render();
+        document.dispatchEvent(new CustomEvent('deck:layoutchange'));
+        const incoming = [...container.children].map((card, index) => card.animate([
+          { opacity: 0, translate: '7px 13px', rotate: 'x -18deg', scale: .97 },
+          { opacity: 1, translate: '0 0', rotate: '0deg', scale: 1 }
+        ], { duration: 265, delay: index * 38, fill: 'backwards', easing: 'cubic-bezier(.18,.8,.28,1)' }));
+        await Promise.allSettled(incoming.map(animation => animation.finished));
+      } finally {
+        shuffling = false;
+        shuffleButton.removeAttribute('aria-disabled');
+        container.removeAttribute('aria-busy');
+      }
+    }
+    shuffleButton.addEventListener('click', shuffle);
     section.hidden = false;
     render();
   }

@@ -22,7 +22,10 @@
   <text x="79" y="75" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CODEX QUOTA RINGS</text>
   <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#167c74"/>
+  <path d="M474 72H518" pathLength="100" fill="none" stroke="#7555b9" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/></path>
+  <circle cx="535" cy="72" r="4" fill="#167c74"><animate attributeName="opacity" values=".43;1;.43" dur="2.8s" repeatCount="indefinite"/></circle>
+  <path d="M48 102V291Q48 310 67 310H536" pathLength="100" fill="none" stroke="#167c74" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-2s" dur="7.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-2s" dur="7.1s" repeatCount="indefinite"/></path>
+  <path d="M551 300V66Q551 50 534 50H475" pathLength="100" fill="none" stroke="#7555b9" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-4s" dur="7.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-4s" dur="7.8s" repeatCount="indefinite"/></path>
   <text x="73" y="120" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">TWO WINDOWS / LIVE</text>
 <circle cx="164" cy="201" r="64" fill="none" stroke="#e6f1f5" stroke-width="15"/>
 <circle cx="164" cy="201" r="64" fill="none" stroke="#167c74" stroke-width="15" stroke-dasharray="290 402" transform="rotate(-90 164 201)"/>

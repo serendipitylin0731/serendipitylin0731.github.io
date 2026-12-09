@@ -356,9 +356,10 @@
   let edgeSince = 0;
   let edgeDirection = 0;
   const verticalReader = page => mobileLayout() || page.id === 'projects';
+  const readingProjectList = page => page.id === 'projects' && page.panel.querySelector('.project-overview[hidden]');
   function atReadingEdge(direction) {
     const page = pages[current];
-    if (!verticalReader(page) || current + direction < 0 || current + direction >= pages.length) return false;
+    if (!verticalReader(page) || readingProjectList(page) || current + direction < 0 || current + direction >= pages.length) return false;
     const scroller = page.scroller;
     return direction < 0 ? scroller.scrollTop <= 3
       : scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
@@ -468,7 +469,9 @@
       return;
     }
     if (mobileLayout() || pages[current].id === 'projects') {
-      if (!locked && !moving && Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.35) showPage(current + (dx < 0 ? 1 : -1), { history: 'replace' });
+      if (!readingProjectList(pages[current]) && !locked && !moving && Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        showPage(current + (dx < 0 ? 1 : -1), { history: 'replace' });
+      }
     } else if (!moving && Math.abs(dy) > 75 && Math.abs(dy) > Math.abs(dx) * 1.35) advance(dy < 0 ? 1 : -1);
   }
 
@@ -480,6 +483,75 @@
     event.preventDefault();
     timeline.scrollLeft += amount * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? timeline.clientWidth : 1);
     return true;
+  }
+
+  function setupTimelineMotion(timeline) {
+    const panel = timeline.closest('.story-page');
+    const mouseHover = matchMedia('(hover: hover)');
+    let visible = false;
+    let frame = 0;
+    let lastTime = 0;
+    let resumeAt = 0;
+    let direction = 1;
+    let remainder = 0;
+    let lastLeft = timeline.scrollLeft;
+
+    function step(now) {
+      frame = requestAnimationFrame(step);
+      const elapsed = Math.min(50, Math.max(0, now - lastTime));
+      lastTime = now;
+      const interacting = touch?.timeline === timeline || timeline.matches(':focus-within') ||
+        (mouseHover.matches && timeline.matches(':hover'));
+      if (interacting) {
+        resumeAt = Math.max(resumeAt, now + 1000);
+        return;
+      }
+      if (now < resumeAt) return;
+      const limit = timeline.scrollWidth - timeline.clientWidth;
+      if (limit <= 1) return;
+      const left = timeline.scrollLeft;
+      if (left <= 0) direction = 1;
+      if (left >= limit) direction = -1;
+      const remaining = direction > 0 ? limit - left : left;
+      const ramp = Math.min(1, (now - resumeAt) / 550, Math.max(.35, remaining / 20));
+      remainder += elapsed * .022 * ramp;
+      const distance = Math.floor(remainder);
+      if (!distance) return;
+      remainder -= distance;
+      timeline.scrollLeft = left + direction * distance;
+      lastLeft = timeline.scrollLeft;
+      if (distance >= remaining) {
+        resumeAt = now + 2400;
+        remainder = 0;
+      }
+    }
+
+    function sync() {
+      if (visible && !panel.inert && !document.hidden && !motionPreference.matches) {
+        if (frame) return;
+        lastTime = performance.now();
+        resumeAt = Math.max(resumeAt, lastTime + 1600);
+        frame = requestAnimationFrame(step);
+      } else if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    const threshold = .55;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= threshold;
+      sync();
+    }, { root: timeline.closest('.story-page-scroll'), threshold }).observe(timeline);
+    new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['inert'] });
+    document.addEventListener('visibilitychange', sync);
+    motionPreference.addEventListener('change', sync);
+    timeline.addEventListener('scroll', () => {
+      if (timeline.scrollLeft === lastLeft) return;
+      lastLeft = timeline.scrollLeft;
+      resumeAt = performance.now() + 5000;
+      remainder = 0;
+    }, { passive: true });
   }
 
   function bindEmbeddedDocument(object) {
@@ -584,6 +656,7 @@
     bindEmbeddedDocument(object);
   });
   document.querySelectorAll('.timeline-frame').forEach(timeline => {
+    setupTimelineMotion(timeline);
     timeline.addEventListener('wheel', event => scrollTimeline(timeline, event), { passive: false });
     timeline.addEventListener('keydown', event => {
       if (event.target !== timeline || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -591,7 +664,10 @@
       timeline.scrollBy({ left: timeline.clientWidth * (event.key === 'ArrowLeft' ? -.7 : .7), behavior: motionPreference.matches ? 'auto' : 'smooth' });
     });
   });
-  document.addEventListener('deck:layoutchange', event => scheduleRefresh(Boolean(event.detail && event.detail.reset)));
+  document.addEventListener('deck:layoutchange', event => {
+    if (readingProjectList(pages[current])) resetBoundaryProgress();
+    scheduleRefresh(Boolean(event.detail && event.detail.reset));
+  });
   document.addEventListener('toggle', () => scheduleRefresh(), true);
   window.addEventListener('resize', () => scheduleRefresh());
   new MutationObserver(() => {

@@ -82,11 +82,29 @@ def signal(x, y, color, delay=0):
 
 
 def traveler(path, color, seconds=5, start=-1):
-    return (f'<g><rect x="-8" y="-3" width="16" height="6" rx="3" fill="{color}" opacity=".3"/>'
+    return (f'<g><path d="M-21 0h14" stroke="{color}" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>'
+            f'<rect x="-8" y="-3" width="16" height="6" rx="3" fill="{color}" opacity=".3"/>'
+            f'<circle cx="-13" r="1.3" fill="{color}" opacity=".6"/>'
             f'<circle r="2.6" fill="{color}"/><animateMotion path="{path}" rotate="auto" '
             f'begin="{start}s" dur="{seconds}s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" '
             f'begin="{start}s" dur="{seconds}s" repeatCount="indefinite"/></g>')
+
+
+def trace(path, color, seconds=4.6, start=0):
+    return (f'<path d="{path}" pathLength="100" fill="none" stroke="{color}" stroke-width="2" '
+            'stroke-dasharray="18 94" stroke-linecap="round" opacity="0">'
+            f'<animate attributeName="stroke-dashoffset" values="18;-94" begin="{start}s" dur="{seconds}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="{start}s" '
+            f'dur="{seconds}s" repeatCount="indefinite"/></path>')
+
+
+def meter(x, y, width, color, delay=0):
+    return (f'<rect x="{x}" y="{y}" width="{width}" height="2" rx="1" fill="{color}" opacity="0">'
+            f'<animate attributeName="width" values="1;{width};{width}" keyTimes="0;.55;1" '
+            f'begin="{delay}s" dur="4.4s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;.86;.65;0" keyTimes="0;.15;.65;1" '
+            f'begin="{delay}s" dur="4.4s" repeatCount="indefinite"/></rect>')
 
 
 def scan(x, y, width, travel, color):
@@ -121,6 +139,12 @@ def scene_rail(p, a, b):
     for x, y, color in ((103, 176, a), (245, 137, b), (330, 179, b), (387, 234, a)):
         parts += [f'<circle cx="{x}" cy="{y}" r="4.4" fill="{p["panel"]}" stroke="{color}" stroke-width="2"/>',
                   signal(x, y, color, (x % 4) / 2)]
+    parts.extend([
+        trace(direct, a, 6.2, -2),
+        trace(via, b, 8.4, -3),
+        highlight(428, 173, 88, 26, a, 1.4),
+        highlight(428, 208, 88, 44, b, 2.5),
+    ])
     return "\n".join(parts)
 
 
@@ -146,6 +170,11 @@ def scene_cp(p, a, b):
     parts += [scan(109, 171, 214, 78, a),
               text(73, 293, "BUILD → RUN → COMPARE OUTPUT", p["muted"], 10, 700, spacing=1),
               text(525, 293, "3 / 3", b, 11, 800, anchor="end")]
+    parts.extend([
+        meter(87, 160, 236, a),
+        meter(378, 256, 132, b, 1.3),
+        signal(516, 289, b, 2),
+    ])
     return "\n".join(parts)
 
 
@@ -194,6 +223,11 @@ def scene_markdown(p, a, b):
               traveler("M277 207H318", b, 3.8),
               highlight(91, 218, 156, 21, a, .2),
               highlight(432, 279, 93, 22, a, 1.7, 11)]
+    parts.extend([
+        meter(337, 174, 162, b, .9),
+        signal(419, 290, a, 2),
+        traveler("M277 233H296V267H424", a, 4.8, -2),
+    ])
     return "\n".join(parts)
 
 
@@ -216,6 +250,12 @@ def scene_shit_code(p, a, b):
     parts += [text(74, 292, "WORKSPACE  ·  FILE  ·  GIT", p["muted"], 10, 700, spacing=1),
               text(524, 292, "AI / OPTIONAL", b, 10, 700, anchor="end")]
     parts.append(signal(167, 134, a))
+    parts.extend([
+        trace("M167 134A67 67 0 1 1 166.9 134", a, 5.8, -.7),
+        meter(446, 150, 52, a),
+        meter(446, 197, 44, b, .7),
+        meter(446, 244, 59, a, 1.3),
+    ])
     return "\n".join(parts)
 
 
@@ -236,6 +276,9 @@ def scene_3820(p, a, b):
               text(426, 261, "MAP / DATA", b, 8, 700, anchor="middle"),
               text(75, 294, "STRATEGY  /  INDICATORS  /  SOURCES", p["muted"], 10, 700, spacing=1)]
     parts.extend([
+        trace("M118 196L161 174L204 152L247 162L290 135", b, 4.8),
+        signal(290, 135, a, 1.9),
+        highlight(385, 247, 82, 21, b, 2.3),
         scan(388, 180, 113, 58, b),
         highlight(106, 134, 197, 107, a, .8),
     ])
@@ -258,6 +301,10 @@ def scene_ta(p, a, b):
               rect(389, 226, 116, 23, b, rx=11, opacity=".16"),
               text(447, 242, "PDF / P.45", b, 9, 700, anchor="middle")]
     parts.extend([
+        highlight(75, 145, 45, 116, a, -.4),
+        highlight(129, 145, 45, 116, b, .4),
+        highlight(183, 145, 45, 116, a, 1.2),
+        meter(286, 215, 198, b, 1.7),
         highlight(286, 226, 92, 23, a, .7, 11),
         highlight(389, 226, 116, 23, b, 2, 11),
     ])
@@ -286,6 +333,9 @@ def scene_salary(p, a, b):
               text(452, 259, "EXPORT XLSX", b, 9, 700, anchor="middle"),
               text(75, 294, "IMPORT  →  CHECK  →  EXPORT", p["muted"], 10, 700, spacing=1)]
     parts.extend([
+        trace("M349 243H370Q380 243 387 238L397 224", b, 4.7, -2),
+        meter(396, 225, 103, a, 1.6),
+        signal(335, 236, a, .9),
         highlight(395, 247, 115, 17, b, 2.4),
     ])
     return "\n".join(parts)
@@ -310,6 +360,9 @@ def scene_guides(p, a, b):
               text(455, 214, ">_", b, 30, 800, anchor="middle"),
               text(74, 295, "READ  /  PRACTICE  /  REFERENCE", p["muted"], 10, 700, spacing=1)]
     parts.extend([
+        signal(144, 207, a, .4),
+        signal(317, 227, b, 1.3),
+        meter(428, 225, 54, b, 2.6),
         traveler("M276 185V216Q276 227 289 227H317", b, 3.9),
         highlight(70, 135, 148, 141, a, 0),
         highlight(226, 135, 148, 141, b, 1.3),
@@ -338,6 +391,9 @@ def scene_documents(p, a, b):
               text(455, 257, "PDF / DOC", b, 8, 700, anchor="middle"),
               text(75, 296, "SLIDES  /  POSTERS  /  NOTES", p["muted"], 10, 700, spacing=1)]
     parts.extend([
+        trace("M269 199H292L317 169", b, 4.9, -1.2),
+        meter(335, 239, 149, a, 1.6),
+        highlight(421, 246, 68, 15, b, 2.3),
         highlight(89, 147, 178, 31, a, 0),
         highlight(89, 184, 178, 31, b, 1.2),
         highlight(89, 221, 178, 31, a, 2.4),
@@ -367,6 +423,9 @@ def scene_hello_codex(p, a, b):
         text(75, 295, "AUTO MONITOR  /  TRAY  /  MANUAL", p["muted"], 10, 700, spacing=1),
     ]
     parts.extend([
+        meter(93, 230, 149, a, .3),
+        signal(506, 185, b, 2.1),
+        trace("M362 212H375L392 190", a, 4.4),
         traveler("M395 185H508", a, 5.6),
         highlight(395, 226, 114, 29, a, 1.5),
     ])
@@ -390,6 +449,9 @@ def scene_qqspeed(p, a, b):
         text(72, 292, "TRACKS  /  CARS  /  EVENTS", p["muted"], 10, 700, spacing=1),
     ]
     parts.extend([
+        trace("M93 229C130 183 177 181 210 205S258 228 284 166", a, 3.8, -.3),
+        meter(344, 245, 91, b, 1.1),
+        signal(284, 166, a, 1.2),
         text(89, 161, "TRACK MAP", p["muted"], 9, 700),
         text(108, 250, "START", p["muted"], 8, 700),
         traveler("M93 229C130 183 177 181 210 205S258 228 284 166", b, 3.8),
@@ -416,6 +478,9 @@ def scene_snap_solve(p, a, b):
         text(72, 294, "SCREENSHOT  /  MARKDOWN  /  AI", p["muted"], 10, 700, spacing=1),
         scan(100, 177, 148, 55, a),
         highlight(336, 242, 74, 13, b, 2.2),
+        traveler("M276 223H315", b, 4, -1.6),
+        meter(337, 230, 94, b, 1.35),
+        highlight(320, 141, 205, 123, a, 1.5),
     ])
 
 
@@ -438,6 +503,9 @@ def scene_redoc(p, a, b):
         highlight(102, 199, 84, 17, a, .2),
         highlight(326, 238, 91, 25, b, 1.3),
         traveler("M267 202H311", a, 4.8),
+        trace("M267 212H288L306 253H332", b, 5.1, -1),
+        meter(334, 183, 150, a, 1.2),
+        signal(333, 251, b, 2.6),
     ])
 
 
@@ -457,6 +525,9 @@ def scene_extensions_cover(p, a, b):
         text(331, 258, "Editor checks & export", p["muted"], 10),
         scan(92, 209, 177, 53, a),
         highlight(311, 119, 216, 72, b, 1.2),
+        trace("M290 153H309M290 233H309", b, 4.5, -1),
+        meter(330, 185, 156, a, 1.1),
+        highlight(311, 207, 216, 73, b, 1.9),
     ])
 
 
@@ -473,6 +544,9 @@ def scene_software_cover(p, a, b):
         bars(404, 218, [102, 80, 91], p["stroke"], gap=15, height=5),
         traveler("M97 240C148 167 172 255 214 199S290 229 342 168", b, 4.6),
         highlight(385, 119, 141, 162, a, 1.1, 17),
+        trace("M97 240C148 167 172 255 214 199S290 229 342 168", a, 4.6, -1),
+        trace("M344 169H367L388 180", b, 5.1, -2),
+        meter(405, 260, 97, b, 1.4),
     ])
 
 
@@ -490,6 +564,9 @@ def scene_shizi(p, a, b):
         text(337, 254, "MD / DOCX / PDF", b, 11, 700),
         scan(94, 163, 152, 87, a),
         highlight(327, 236, 182, 27, b, 1.7),
+        traveler("M263 210H321", b, 4.3, -1.6),
+        meter(337, 221, 153, a, 1.3),
+        signal(335, 250, b, 1.9),
     ])
 
 
@@ -509,6 +586,9 @@ def scene_zhiye(p, a, b):
         text(292, 254, "↗ SOURCE / PAGE 03", a, 10, 700),
         highlight(91, 180, 142, 21, a, 0, 5),
         highlight(284, 236, 148, 28, b, 1.3),
+        trace("M249 191H270L281 183", a, 4.4, -1.1),
+        meter(292, 224, 194, b, 1.1),
+        signal(291, 251, a, 2),
     ])
 
 
@@ -531,6 +611,9 @@ def scene_apk_preview(p, a, b):
         scan(382, 141, 92, 120, a),
         traveler("M319 202H370", b, 4.6),
         highlight(93, 228, 130, 28, a, .9),
+        meter(93, 216, 176, a, .6),
+        trace("M406 181H448V248H392", b, 4.5),
+        signal(428, 278, b, 2.2),
     ])
 
 
@@ -557,6 +640,9 @@ def scene_canvas_helper(p, a, b):
               rect(430, 185, 30, 61, a, rx=4, opacity=".3"),
               text(73, 296, "CANVAS  /  GRADES  /  AI ASSISTANT", p["muted"], 10, 700, spacing=1)]
     parts.extend([
+        trace("M312 184H462V253H506", b, 5.2, -1.2),
+        highlight(88, 173, 167, 38, a, .2),
+        highlight(88, 215, 167, 38, b, 1.8),
         text(331, 205, "CS", a, 8, 800, anchor="middle"),
         text(369, 231, "LAB", b, 8, 800, anchor="middle"),
         highlight(316, 185, 30, 38, a, .1, 4),
@@ -584,6 +670,11 @@ def scene_sunson_oj(p, a, b):
                   text(x + 23, 238, "AC", b, 12, 800, anchor="middle"),
                   highlight(x, 216, 46, 34, b, 1 + i * .3)]
     parts.append(text(73, 295, "PYTHON SUBMISSION  /  4 TEST CASES", p["muted"], 10, 700, spacing=1))
+    parts.extend([
+        meter(279, 202, 228, a, .5),
+        traveler("M292 259H499", b, 4.8, -1.8),
+        signal(502, 155, b, 1.5),
+    ])
     return "\n".join(parts)
 
 
@@ -604,6 +695,9 @@ def scene_evidenceflow(p, a, b):
         wave = line(x, 209 - height / 2, x, 209 + height / 2, a if n % 2 else b, 5)
         parts.append(f'<g style="transform-origin:{x}px 209px;animation:wave 1.8s ease-in-out {-n * .16:g}s infinite">{wave}</g>')
     parts.extend([
+        trace("M93 241H271L304 180H322", a, 4.8, -1.6),
+        meter(324, 222, 172, b, 1.4),
+        signal(262, 250, a, 2),
         highlight(315, 224, 201, 24, b, 1.8),
     ])
     return "\n".join(parts)
@@ -663,7 +757,10 @@ def make_svg(name, theme):
   {text(79, 75, '◈', a, 14, 800, anchor='middle')}
   {text(104, 75, header, p['text'], 12, 800, spacing=1)}
   {line(474, 72, 515, 72, p['stroke'], 1.5, '.85', '3 4')}
-  <circle cx="535" cy="72" r="4" fill="{a}"/>
+  {trace('M474 72H518', b, 4.1, -.9)}
+  <circle cx="535" cy="72" r="4" fill="{a}"><animate attributeName="opacity" values=".43;1;.43" dur="2.8s" repeatCount="indefinite"/></circle>
+  {trace('M48 102V291Q48 310 67 310H536', a, 7.1, -2)}
+  {trace('M551 300V66Q551 50 534 50H475', b, 7.8, -4)}
   {scene(p, a, b)}
 </svg>'''
 

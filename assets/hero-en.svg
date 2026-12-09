@@ -57,6 +57,7 @@
     <g clip-path="url(#route-clip)">
       <path d="M0 44H425V223H0Z" fill="url(#route-grid)"/>
       <g fill="none" stroke="#768eac" stroke-opacity=".22">
+        <animateTransform attributeName="transform" type="translate" values="0 0;5 -3;0 0;-4 3;0 0" dur="13s" repeatCount="indefinite"/>
         <path d="M-15 77C53 25 123 72 164 60S219 37 260 42 315 32 348 24"/>
         <path d="M-15 92C51 47 119 85 170 73S227 50 263 58 321 43 353 38"/>
         <path d="M-15 110C44 67 120 102 177 86S232 66 258 75 320 65 368 51"/>
@@ -65,6 +66,15 @@
       </g>
       <path d="M27 44V222H397M397 44V222" fill="none" stroke="#768eac" stroke-opacity=".42" stroke-dasharray="2 6"/>
       <path d="M0 44H425M0 223H425" fill="none" stroke="#768eac" stroke-opacity=".45"/>
+      <g fill="none" stroke-linecap="round" opacity=".5">
+        <path d="M27 49V217H397" pathLength="100" stroke="#69e5d1" stroke-width="1.2" stroke-dasharray="9 91">
+          <animate attributeName="stroke-dashoffset" values="0;-100" dur="9s" repeatCount="indefinite"/>
+        </path>
+        <path d="M29 223H396" pathLength="100" stroke="#bcacff" stroke-width="1.2" stroke-dasharray="15 85">
+          <animate attributeName="stroke-dashoffset" values="0;100" dur="7.6s" repeatCount="indefinite"/>
+        </path>
+        <path d="M27 77H34M27 108H31M27 139H34M27 170H31M27 201H34M78 214V222M130 217V222M182 214V222M234 217V222M286 214V222M338 217V222" stroke="#69e5d1" stroke-opacity=".55"/>
+      </g>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M29 203H81Q91 203 99 195L155 139Q165 129 180 129H214Q225 129 233 121L284 70Q293 61 307 61H397" stroke="#69e5d1" stroke-width="12" opacity=".14"/>
         <path d="M30 106H115Q126 106 134 114L173 153Q182 162 194 162H265Q278 162 287 153L316 124Q325 115 339 115H396" stroke="#bcacff" stroke-width="11" opacity=".13"/>
@@ -75,7 +85,7 @@
       </g>
       <circle cx="174" cy="129" r="5" fill="none" stroke="#69e5d1" stroke-width="1.4" opacity="0"><animate attributeName="r" values="5;15" begin="0s" dur="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;0;0" keyTimes="0;.08;.65;1" begin="0s" dur="3.6s" repeatCount="indefinite"/></circle><circle cx="264" cy="162" r="5" fill="none" stroke="#bcacff" stroke-width="1.4" opacity="0"><animate attributeName="r" values="5;15" begin="1.2s" dur="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;0;0" keyTimes="0;.08;.65;1" begin="1.2s" dur="3.6s" repeatCount="indefinite"/></circle><circle cx="308" cy="203" r="5" fill="none" stroke="#efc077" stroke-width="1.4" opacity="0"><animate attributeName="r" values="5;15" begin="2.4s" dur="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;0;0" keyTimes="0;.08;.65;1" begin="2.4s" dur="3.6s" repeatCount="indefinite"/></circle>
       <circle cx="81" cy="203" r="4.3" fill="#101625" stroke="#69e5d1" stroke-width="1.8"/><circle cx="174" cy="129" r="4.3" fill="#101625" stroke="#69e5d1" stroke-width="1.8"/><circle cx="231" cy="123" r="4.3" fill="#101625" stroke="#69e5d1" stroke-width="1.8"/><circle cx="306" cy="61" r="4.3" fill="#101625" stroke="#69e5d1" stroke-width="1.8"/><circle cx="397" cy="61" r="4.3" fill="#101625" stroke="#69e5d1" stroke-width="1.8"/><circle cx="66" cy="106" r="4.3" fill="#101625" stroke="#bcacff" stroke-width="1.8"/><circle cx="195" cy="162" r="4.3" fill="#101625" stroke="#bcacff" stroke-width="1.8"/><circle cx="264" cy="162" r="4.3" fill="#101625" stroke="#bcacff" stroke-width="1.8"/><circle cx="351" cy="115" r="4.3" fill="#101625" stroke="#bcacff" stroke-width="1.8"/><circle cx="308" cy="203" r="4.3" fill="#101625" stroke="#efc077" stroke-width="1.8"/><circle cx="397" cy="179" r="4.3" fill="#101625" stroke="#efc077" stroke-width="1.8"/>
-      <g><rect x="-9" y="-3" width="18" height="6" rx="3" fill="#69e5d1" fill-opacity=".45"/><rect x="-4" y="-2" width="8" height="4" rx="2" fill="#69e5d1"/><circle cx="2" r="1.25" fill="#f3fbff"/><animateMotion path="M29 203H81Q91 203 99 195L155 139Q165 129 180 129H214Q225 129 233 121L284 70Q293 61 307 61H397" rotate="auto" dur="6.4s" begin="-2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" begin="-2s" dur="6.4s" repeatCount="indefinite"/></g><g><rect x="-9" y="-3" width="18" height="6" rx="3" fill="#bcacff" fill-opacity=".45"/><rect x="-4" y="-2" width="8" height="4" rx="2" fill="#bcacff"/><circle cx="2" r="1.25" fill="#f3fbff"/><animateMotion path="M30 106H115Q126 106 134 114L173 153Q182 162 194 162H265Q278 162 287 153L316 124Q325 115 339 115H396" rotate="auto" dur="8s" begin="-4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" begin="-4s" dur="8s" repeatCount="indefinite"/></g><g><rect x="-9" y="-3" width="18" height="6" rx="3" fill="#efc077" fill-opacity=".45"/><rect x="-4" y="-2" width="8" height="4" rx="2" fill="#efc077"/><circle cx="2" r="1.25" fill="#f3fbff"/><animateMotion path="M195 162H228Q241 162 250 171L274 195Q282 203 295 203H358Q373 203 383 193L397 179" rotate="auto" dur="5.7s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" begin="-1s" dur="5.7s" repeatCount="indefinite"/></g>
+      <g><path d="M-26 0h21" stroke="#69e5d1" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><circle cx="-16" r="1.2" fill="#69e5d1" opacity=".68"/><rect x="-9" y="-3" width="18" height="6" rx="3" fill="#69e5d1" fill-opacity=".45"/><rect x="-4" y="-2" width="8" height="4" rx="2" fill="#69e5d1"/><circle cx="2" r="1.25" fill="#f3fbff"/><animateMotion path="M29 203H81Q91 203 99 195L155 139Q165 129 180 129H214Q225 129 233 121L284 70Q293 61 307 61H397" rotate="auto" dur="6.4s" begin="-2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" begin="-2s" dur="6.4s" repeatCount="indefinite"/></g><g><path d="M-26 0h21" stroke="#bcacff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><circle cx="-16" r="1.2" fill="#bcacff" opacity=".68"/><rect x="-9" y="-3" width="18" height="6" rx="3" fill="#bcacff" fill-opacity=".45"/><rect x="-4" y="-2" width="8" height="4" rx="2" fill="#bcacff"/><circle cx="2" r="1.25" fill="#f3fbff"/><animateMotion path="M30 106H115Q126 106 134 114L173 153Q182 162 194 162H265Q278 162 287 153L316 124Q325 115 339 115H396" rotate="auto" dur="8s" begin="-4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" begin="-4s" dur="8s" repeatCount="indefinite"/></g><g><path d="M-26 0h21" stroke="#efc077" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><circle cx="-16" r="1.2" fill="#efc077" opacity=".68"/><rect x="-9" y="-3" width="18" height="6" rx="3" fill="#efc077" fill-opacity=".45"/><rect x="-4" y="-2" width="8" height="4" rx="2" fill="#efc077"/><circle cx="2" r="1.25" fill="#f3fbff"/><animateMotion path="M195 162H228Q241 162 250 171L274 195Q282 203 295 203H358Q373 203 383 193L397 179" rotate="auto" dur="5.7s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" begin="-1s" dur="5.7s" repeatCount="indefinite"/></g>
       <g font-family="monospace" font-size="10" font-weight="700" letter-spacing="1.1" fill="#aabbce">
         <path d="m22 22 5-5 5 5-5 5Z" fill="none" stroke="#69e5d1" stroke-width="1.5"/>
         <text x="40" y="26">ROUTE.DEV</text>
@@ -84,6 +94,11 @@
         <path d="M24 242h12m124 0h12m127 0h12" stroke="#69e5d1" stroke-width="2"/>
         <path d="M160 242h12" stroke="#bcacff" stroke-width="2"/>
         <path d="M299 242h12" stroke="#efc077" stroke-width="2"/>
+        <g fill="none" stroke-width="1.2" opacity=".85">
+          <path d="M25 247h12" stroke="#69e5d1" stroke-dasharray="4 9"><animate attributeName="stroke-dashoffset" values="0;-13" dur="2.5s" repeatCount="indefinite"/></path>
+          <path d="M160 247h12" stroke="#bcacff" stroke-dasharray="4 9"><animate attributeName="stroke-dashoffset" values="0;-13" dur="2.7s" repeatCount="indefinite"/></path>
+          <path d="M299 247h12" stroke="#efc077" stroke-dasharray="4 9"><animate attributeName="stroke-dashoffset" values="0;-13" dur="2.9s" repeatCount="indefinite"/></path>
+        </g>
         <text x="43" y="246">EXPLORE</text><text x="179" y="246">BUILD</text><text x="318" y="246">SHARE</text>
       </g>
     </g>

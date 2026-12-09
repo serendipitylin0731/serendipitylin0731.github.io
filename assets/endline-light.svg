@@ -12,4 +12,8 @@
     <animate attributeName="stroke-dashoffset" values="14;-400" dur="7.4s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;.72;.6;0" keyTimes="0;.23;.73;1" dur="7.4s" repeatCount="indefinite"/>
   </path>
+  <circle cy="11" r="1.4" fill="#745ac7" opacity="0">
+    <animate attributeName="cx" values="680;320" dur="8.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.85;.75;0" keyTimes="0;.2;.8;1" dur="8.6s" repeatCount="indefinite"/>
+  </circle>
 </svg>
