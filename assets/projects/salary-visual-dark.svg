@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>
-    :root { color-scheme: only dark; }
-    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
-  </style>
+  <style>:root { color-scheme: only dark; }</style>
   <title id="title">Teacher attendance and payroll</title>
   <desc id="desc">Validated attendance rows beside a payroll export card.</desc>
   <defs>
@@ -22,10 +19,7 @@
   <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ATTENDANCE / PAYROLL</text>
   <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <path d="M474 72H518" pathLength="100" fill="none" stroke="#f2bc65" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/></path>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"><animate attributeName="opacity" values=".43;1;.43" dur="2.8s" repeatCount="indefinite"/></circle>
-  <path d="M48 102V291Q48 310 67 310H536" pathLength="100" fill="none" stroke="#5de4c7" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-2s" dur="7.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-2s" dur="7.1s" repeatCount="indefinite"/></path>
-  <path d="M551 300V66Q551 50 534 50H475" pathLength="100" fill="none" stroke="#f2bc65" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-4s" dur="7.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-4s" dur="7.8s" repeatCount="indefinite"/></path>
+  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
   <text x="74" y="121" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">ATTENDANCE / VALIDATION</text>
 <rect x="74" y="137" width="287" height="139" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="90" y="159" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">CLASS</text>
@@ -34,27 +28,22 @@
 <path d="M90 170L344 170" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".55"/>
 <text x="90" y="186" fill="#eff5ff" font-family="monospace" font-size="11" font-weight="700">A-01</text>
 <text x="237" y="186" fill="#9caec8" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">16</text>
-<text x="340" y="186" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text>
-<rect x="84" y="171" width="266" height="24" rx="7" fill="none" stroke="#5de4c7" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.0s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="-0.45s" repeatCount="indefinite"/><text x="340" y="186" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
 <path d="M90 198L344 198" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".55"/>
 <text x="90" y="214" fill="#eff5ff" font-family="monospace" font-size="11" font-weight="700">A-02</text>
 <text x="237" y="214" fill="#9caec8" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">18</text>
-<text x="340" y="214" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text>
-<rect x="84" y="199" width="266" height="24" rx="7" fill="none" stroke="#5de4c7" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.9333333333333333s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="0.0590909s" repeatCount="indefinite"/><text x="340" y="214" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
 <path d="M90 226L344 226" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".55"/>
 <text x="90" y="242" fill="#eff5ff" font-family="monospace" font-size="11" font-weight="700">A-03</text>
 <text x="237" y="242" fill="#9caec8" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">17</text>
-<text x="340" y="242" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text>
-<rect x="84" y="227" width="266" height="24" rx="7" fill="none" stroke="#5de4c7" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.8666666666666667s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="0.568182s" repeatCount="indefinite"/><text x="340" y="242" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
 <rect x="379" y="137" width="147" height="139" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="395" y="161" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">PAYROLL</text>
-<text x="395" y="212" fill="#5de4c7" font-family="monospace" font-size="29" font-weight="800">Σ 51</text>
+<g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.16;.22;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#5de4c7" font-family="monospace" font-size="29" font-weight="800">Σ 16</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.18;.23;.32;.38;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#5de4c7" font-family="monospace" font-size="29" font-weight="800">Σ 34</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.34;.39;.94;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#5de4c7" font-family="monospace" font-size="29" font-weight="800">Σ 51</text></g>
 <text x="395" y="236" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">SESSIONS</text>
 <rect x="395" y="247" width="115" height="17" rx="8" fill="#f2bc65" opacity=".18"/>
 <text x="452" y="259" fill="#f2bc65" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">EXPORT XLSX</text>
 <text x="75" y="294" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">IMPORT  →  CHECK  →  EXPORT</text>
-<path d="M349 243H370Q380 243 387 238L397 224" pathLength="100" fill="none" stroke="#f2bc65" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-2s" dur="4.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-2s" dur="4.7s" repeatCount="indefinite"/></path>
-<rect x="396" y="225" width="103" height="2" rx="1" fill="#5de4c7" opacity="0"><animate attributeName="width" values="1;103;103" keyTimes="0;.55;1" begin="1.6s" dur="4.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.86;.65;0" keyTimes="0;.15;.65;1" begin="1.6s" dur="4.4s" repeatCount="indefinite"/></rect>
-<circle cx="335" cy="236" r="4" fill="none" stroke="#5de4c7" stroke-width="1.6" opacity="0"><animate attributeName="r" values="4;13" begin="0.9s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.12;.58;1" begin="0.9s" dur="3.2s" repeatCount="indefinite"/></circle>
-<rect x="395" y="247" width="115" height="17" rx="7" fill="none" stroke="#f2bc65" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="2.4s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 </svg>

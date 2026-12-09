@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>
-    :root { color-scheme: only light; }
-    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
-  </style>
+  <style>:root { color-scheme: only light; }</style>
   <title id="title">Software projects</title>
   <desc id="desc">Desktop, web and mobile applications.</desc>
   <defs>
@@ -22,24 +19,18 @@
   <text x="79" y="75" fill="#147e96" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SOFTWARE / APPLICATIONS</text>
   <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <path d="M474 72H518" pathLength="100" fill="none" stroke="#7555b9" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/></path>
-  <circle cx="535" cy="72" r="4" fill="#147e96"><animate attributeName="opacity" values=".43;1;.43" dur="2.8s" repeatCount="indefinite"/></circle>
-  <path d="M48 102V291Q48 310 67 310H536" pathLength="100" fill="none" stroke="#147e96" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-2s" dur="7.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-2s" dur="7.1s" repeatCount="indefinite"/></path>
-  <path d="M551 300V66Q551 50 534 50H475" pathLength="100" fill="none" stroke="#7555b9" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-4s" dur="7.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-4s" dur="7.8s" repeatCount="indefinite"/></path>
+  <circle cx="535" cy="72" r="4" fill="#147e96"/>
   <rect x="74" y="119" width="290" height="162" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
 <text x="93" y="145" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">DESKTOP / WEB / MOBILE</text>
-<path d="M97 240C148 167 172 255 214 199S290 229 342 168" fill="none" stroke="#147e96" stroke-width="5" stroke-linecap="round"/>
-<circle cx="97" cy="240" r="6" fill="#7555b9"/><circle cx="342" cy="168" r="6" fill="#7555b9"/>
+<rect x="94" y="160" width="247" height="90" rx="8" fill="#ffffff" stroke="#b7ccd9"/>
+<rect x="102" y="168" width="109" height="74" rx="6" fill="#147e96" opacity=".3"><animate attributeName="width" values="109;145;145;109" keyTimes="0;.26;.73;1" dur="7s" begin="-0.55s" repeatCount="indefinite"/></rect>
+<rect x="219" y="168" width="112" height="32" rx="5" fill="#7555b9" opacity=".4"><animate attributeName="x" values="219;255;255;219" keyTimes="0;.26;.73;1" dur="7s" begin="-0.55s" repeatCount="indefinite"/><animate attributeName="width" values="112;76;76;112" keyTimes="0;.26;.73;1" dur="7s" begin="-0.55s" repeatCount="indefinite"/></rect>
+<rect x="219" y="208" width="112" height="34" rx="5" fill="#7555b9" opacity=".26"><animate attributeName="x" values="219;255;255;219" keyTimes="0;.26;.73;1" dur="7s" begin="-0.55s" repeatCount="indefinite"/><animate attributeName="width" values="112;76;76;112" keyTimes="0;.26;.73;1" dur="7s" begin="-0.55s" repeatCount="indefinite"/></rect>
+<text x="218" y="270" fill="#60798f" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">RESPONSIVE LAYOUT</text>
 <rect x="385" y="119" width="141" height="162" rx="17" fill="#f2f7fb" stroke="#b7ccd9"/>
 <rect x="423" y="133" width="65" height="5" rx="3" fill="#b7ccd9"/>
 <rect x="403" y="154" width="104" height="46" rx="8" fill="#147e96" opacity=".18"/>
 <text x="455" y="184" fill="#147e96" font-family="monospace" font-size="18" font-weight="800" text-anchor="middle">APP</text>
-<rect x="404" y="218" width="102" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="404" y="233" width="80" height="5" rx="3" fill="#b7ccd9"/>
-<rect x="404" y="248" width="91" height="5" rx="3" fill="#b7ccd9"/>
-<g><path d="M-21 0h14" stroke="#7555b9" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><rect x="-8" y="-3" width="16" height="6" rx="3" fill="#7555b9" opacity=".3"/><circle cx="-13" r="1.3" fill="#7555b9" opacity=".6"/><circle r="2.6" fill="#7555b9"/><animateMotion path="M97 240C148 167 172 255 214 199S290 229 342 168" rotate="auto" begin="-1s" dur="4.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" begin="-1s" dur="4.6s" repeatCount="indefinite"/></g>
-<rect x="385" y="119" width="141" height="162" rx="17" fill="none" stroke="#147e96" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.1s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
-<path d="M97 240C148 167 172 255 214 199S290 229 342 168" pathLength="100" fill="none" stroke="#147e96" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-1s" dur="4.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-1s" dur="4.6s" repeatCount="indefinite"/></path>
-<path d="M344 169H367L388 180" pathLength="100" fill="none" stroke="#7555b9" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-2s" dur="5.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-2s" dur="5.1s" repeatCount="indefinite"/></path>
-<rect x="405" y="260" width="97" height="2" rx="1" fill="#7555b9" opacity="0"><animate attributeName="width" values="1;97;97" keyTimes="0;.55;1" begin="1.4s" dur="4.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.86;.65;0" keyTimes="0;.15;.65;1" begin="1.4s" dur="4.4s" repeatCount="indefinite"/></rect>
+<rect x="403" y="209" width="104" height="20" rx="5" fill="#7555b9" opacity=".3"><animate attributeName="width" values="104;49;49;104" keyTimes="0;.24;.72;1" dur="7s" begin="0.15s" repeatCount="indefinite"/></rect>
+<rect x="403" y="237" width="104" height="20" rx="5" fill="#7555b9" opacity=".4"><animate attributeName="x" values="403;458;458;403" keyTimes="0;.24;.72;1" dur="7s" begin="0.15s" repeatCount="indefinite"/><animate attributeName="y" values="237;209;209;237" keyTimes="0;.24;.72;1" dur="7s" begin="0.15s" repeatCount="indefinite"/><animate attributeName="width" values="104;49;49;104" keyTimes="0;.24;.72;1" dur="7s" begin="0.15s" repeatCount="indefinite"/></rect>
 </svg>

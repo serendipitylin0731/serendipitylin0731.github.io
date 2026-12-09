@@ -45,10 +45,11 @@ ACCENTS = {
 }
 
 
-def rect(x, y, w, h, fill, rx=8, stroke=None, opacity=None):
+def rect(x, y, w, h, fill, rx=8, stroke=None, opacity=None, motion=""):
     extra = f' stroke="{stroke}"' if stroke else ""
     extra += f' opacity="{opacity}"' if opacity else ""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"{extra}/>'
+    shape = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"{extra}'
+    return f'{shape}>{motion}</rect>' if motion else f'{shape}/>'
 
 
 def line(x1, y1, x2, y2, color, width=2, opacity=None, dash=None):
@@ -67,52 +68,21 @@ def bars(x, y, widths, color, gap=16, height=6):
     return "\n".join(rect(x, y + i * gap, w, height, color, rx=3) for i, w in enumerate(widths))
 
 
-def highlight(x, y, w, h, color, delay=0, radius=7):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="none" '
-            f'stroke="{color}" stroke-width="1.8" opacity="0">'
-            f'<animate attributeName="opacity" values="0;.86;.36;0" begin="{delay}s" dur="5.8s" '
-            'keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>')
+def animate(attribute, values, times, period, start=0, discrete=False):
+    mode = ' calcMode="discrete"' if discrete else ""
+    return (f'<animate attributeName="{attribute}" values="{values}" keyTimes="{times}" '
+            f'dur="{period}s" begin="{start:g}s" repeatCount="indefinite"{mode}/>')
 
 
-def signal(x, y, color, delay=0):
-    return (f'<circle cx="{x}" cy="{y}" r="4" fill="none" stroke="{color}" stroke-width="1.6" opacity="0">'
-            f'<animate attributeName="r" values="4;13" begin="{delay}s" dur="3.2s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.12;.58;1" begin="{delay}s" '
-            'dur="3.2s" repeatCount="indefinite"/></circle>')
+def move(kind, values, times, period, start=0):
+    return (f'<animateTransform attributeName="transform" type="{kind}" values="{values}" '
+            f'keyTimes="{times}" dur="{period}s" begin="{start:g}s" repeatCount="indefinite"/>')
 
 
-def traveler(path, color, seconds=5, start=-1):
-    return (f'<g><path d="M-21 0h14" stroke="{color}" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>'
-            f'<rect x="-8" y="-3" width="16" height="6" rx="3" fill="{color}" opacity=".3"/>'
-            f'<circle cx="-13" r="1.3" fill="{color}" opacity=".6"/>'
-            f'<circle r="2.6" fill="{color}"/><animateMotion path="{path}" rotate="auto" '
-            f'begin="{start}s" dur="{seconds}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" '
-            f'begin="{start}s" dur="{seconds}s" repeatCount="indefinite"/></g>')
-
-
-def trace(path, color, seconds=4.6, start=0):
-    return (f'<path d="{path}" pathLength="100" fill="none" stroke="{color}" stroke-width="2" '
-            'stroke-dasharray="18 94" stroke-linecap="round" opacity="0">'
-            f'<animate attributeName="stroke-dashoffset" values="18;-94" begin="{start}s" dur="{seconds}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="{start}s" '
-            f'dur="{seconds}s" repeatCount="indefinite"/></path>')
-
-
-def meter(x, y, width, color, delay=0):
-    return (f'<rect x="{x}" y="{y}" width="{width}" height="2" rx="1" fill="{color}" opacity="0">'
-            f'<animate attributeName="width" values="1;{width};{width}" keyTimes="0;.55;1" '
-            f'begin="{delay}s" dur="4.4s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;.86;.65;0" keyTimes="0;.15;.65;1" '
-            f'begin="{delay}s" dur="4.4s" repeatCount="indefinite"/></rect>')
-
-
-def scan(x, y, width, travel, color):
-    return (f'<path d="M{x} {y}h{width}" stroke="{color}" stroke-width="2" opacity="0">'
-            f'<animateTransform attributeName="transform" type="translate" values="0 0;0 {travel};0 {travel}" '
-            'keyTimes="0;.8;1" dur="4s" repeatCount="indefinite"/>'
-            '<animate attributeName="opacity" values="0;.8;.8;0;0" keyTimes="0;.12;.68;.8;1" '
-            'dur="4s" repeatCount="indefinite"/></path>')
+def reveal(fragment, key, x, y, w, h, period, start=0):
+    clip = rect(x, y, 0, h, "white", rx=0,
+                motion=animate('width', f'0;{w};{w};0', '0;.26;.88;1', period, start))
+    return f'<clipPath id="{key}">{clip}</clipPath><g clip-path="url(#{key})">{fragment}</g>'
 
 
 def scene_rail(p, a, b):
@@ -132,19 +102,20 @@ def scene_rail(p, a, b):
         text(381, 254, "ARRIVAL", p["muted"], 9, 700, anchor="middle"),
         text(73, 293, "DEPARTURE GROUPS  /  ORDERED STOPS  /  TRAVEL DATE", p["muted"], 10, 700),
     ]
-    for route, color in ((via, b), (direct, a)):
+    for route, color, period, start, positions, times in (
+        (via, b, 9, -2.5, "0;0;.35;.35;.71;.71;1;1", "0;.08;.36;.48;.69;.77;.93;1"),
+        (direct, a, 7.2, -.4, "0;0;1;1", "0;.12;.86;1"),
+    ):
         parts += [f'<path d="{route}" fill="none" stroke="{color}" stroke-width="10" opacity=".12"/>',
                   f'<path d="{route}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round"/>',
-                  traveler(route, color, 6.2 if color == a else 8.4)]
+                  f'<g><animateMotion path="{route}" keyPoints="{positions}" keyTimes="{times}" '
+                  f'calcMode="linear" rotate="auto" dur="{period}s" begin="{start}s" repeatCount="indefinite"/>'
+                  f'{animate("opacity", "0;1;1;0", "0;.08;.92;1", period, start)}'
+                  f'<path d="M-14 0h7" stroke="{color}" stroke-opacity=".45" stroke-width="2"/>'
+                  f'<rect x="-9" y="-4" width="19" height="8" rx="3.5" fill="{color}"/>'
+                  f'<path d="M-4 0h2m3 0h3" stroke="{p["panel"]}" stroke-width="2" stroke-linecap="round"/></g>']
     for x, y, color in ((103, 176, a), (245, 137, b), (330, 179, b), (387, 234, a)):
-        parts += [f'<circle cx="{x}" cy="{y}" r="4.4" fill="{p["panel"]}" stroke="{color}" stroke-width="2"/>',
-                  signal(x, y, color, (x % 4) / 2)]
-    parts.extend([
-        trace(direct, a, 6.2, -2),
-        trace(via, b, 8.4, -3),
-        highlight(428, 173, 88, 26, a, 1.4),
-        highlight(428, 208, 88, 44, b, 2.5),
-    ])
+        parts += [f'<circle cx="{x}" cy="{y}" r="4.4" fill="{p["panel"]}" stroke="{color}" stroke-width="2"/>']
     return "\n".join(parts)
 
 
@@ -165,16 +136,16 @@ def scene_cp(p, a, b):
         y = 169 + i * 29
         parts += [rect(377, y, 134, 22, p["soft"], rx=5),
                   text(388, y + 15, f"CASE 0{i + 1}", p["text"], 10, 700),
-                  text(500, y + 15, "PASS", b, 10, 800, anchor="end"),
-                  highlight(377, y, 134, 22, b, .65 + i * .48, 5)]
-    parts += [scan(109, 171, 214, 78, a),
+                  f'<g>{animate("opacity", "1;.95;0;0", "0;.16;.26;1", 6.2, -.9 + i * .38)}'
+                  f'{text(500, y + 15, "RUN", p["muted"], 10, 700, anchor="end")}</g>',
+                  f'<g>{animate("opacity", "0;0;1;1;0", "0;.2;.29;.92;1", 6.2, -.9 + i * .38)}'
+                  f'{move("translate", "3 0;3 0;0 0;0 0", "0;.2;.32;1", 6.2, -.9 + i * .38)}'
+                  f'{text(500, y + 15, "PASS ✓", b, 10, 800, anchor="end")}</g>']
+    parts += [rect(110, 177, 214, 13, a, rx=3, opacity=".16",
+                   motion=animate("y", "177;193;209;225;241;241", "0;.06;.13;.19;.26;1", 6.2, -.9, discrete=True)
+                   + animate("opacity", ".18;.18;0;0", "0;.26;.36;1", 6.2, -.9)),
               text(73, 293, "BUILD → RUN → COMPARE OUTPUT", p["muted"], 10, 700, spacing=1),
               text(525, 293, "3 / 3", b, 11, 800, anchor="end")]
-    parts.extend([
-        meter(87, 160, 236, a),
-        meter(378, 256, 132, b, 1.3),
-        signal(516, 289, b, 2),
-    ])
     return "\n".join(parts)
 
 
@@ -182,9 +153,11 @@ def scene_codex(p, a, b):
     parts = [
         text(73, 120, "TWO WINDOWS / LIVE", p["muted"], 10, 700, spacing=1),
         '<circle cx="164" cy="201" r="64" fill="none" stroke="' + p["soft"] + '" stroke-width="15"/>',
-        '<circle cx="164" cy="201" r="64" fill="none" stroke="' + a + '" stroke-width="15" stroke-dasharray="290 402" transform="rotate(-90 164 201)"/>',
+        f'<circle cx="164" cy="201" r="64" fill="none" stroke="{a}" stroke-width="15" stroke-linecap="round" stroke-dasharray="290 402" transform="rotate(-90 164 201)">'
+        f'{animate("stroke-dasharray", "28 402;290 402;290 402;28 402", "0;.26;.91;1", 7.4, -1)}</circle>',
         '<circle cx="164" cy="201" r="43" fill="none" stroke="' + p["soft"] + '" stroke-width="11"/>',
-        '<circle cx="164" cy="201" r="43" fill="none" stroke="' + b + '" stroke-width="11" stroke-dasharray="146 270" transform="rotate(-90 164 201)"/>',
+        f'<circle cx="164" cy="201" r="43" fill="none" stroke="{b}" stroke-width="11" stroke-linecap="round" stroke-dasharray="146 270" transform="rotate(-90 164 201)">'
+        f'{animate("stroke-dasharray", "20 270;146 270;146 270;20 270", "0;.26;.91;1", 7.4, -.35)}</circle>',
         text(164, 199, "5h", p["text"], 26, 800, anchor="middle"),
         text(164, 218, "7d", p["muted"], 11, 700, anchor="middle"),
     ]
@@ -193,11 +166,9 @@ def scene_codex(p, a, b):
                   text(303, y + 21, title, p["muted"], 10, 700, spacing=1),
                   text(512, y + 21, amount, color, 11, 700, anchor="end"),
                   rect(303, y + 36, 209, 8, p["soft"], rx=4),
-                  rect(303, y + 36, width, 8, color, rx=4)]
+                  rect(303, y + 36, width, 8, color, rx=4,
+                       motion=animate("width", f"14;{width};{width};14", "0;.26;.91;1", 7.4, -1 if y == 130 else -.35))]
     parts.append(text(74, 293, "STATUS BAR  /  EXPLORER", p["muted"], 10, 700, spacing=1))
-    for x, y, color, delay in [(164, 137, a, 0), (164, 158, b, 1.1)]:
-        parts.append(signal(x, y, color, delay))
-    parts.extend([highlight(285, 130, 245, 64, a, .4), highlight(285, 204, 245, 64, b, 2.1)])
     return "\n".join(parts)
 
 
@@ -210,24 +181,24 @@ def scene_markdown(p, a, b):
         text(93, 162, "# Project notes", a, 13, 800),
         text(93, 188, "- write", p["muted"], 12),
         text(93, 210, "- preview", p["muted"], 12),
-        text(93, 232, "- export PDF", p["muted"], 12),
+        reveal(text(93, 232, "- export PDF", a, 12), "edit-line", 92, 219, 100, 17, 6.4, -.65),
+        rect(94, 219, 2, 16, a, rx=1, motion=animate("x", "94;182;182;94", "0;.26;.88;1", 6.4, -.65)
+             + animate("opacity", ".8;.8;0;0", "0;.26;.44;1", 6.4, -.65)),
         rect(318, 137, 207, 137, p["sub"], stroke=p["stroke"]),
         text(335, 167, "Project notes", p["text"], 16, 800),
         line(335, 177, 501, 177, p["stroke"], 1),
     ]
     for i, label in enumerate(("write", "preview", "export PDF")):
         y = 202 + i * 21
-        parts += [rect(336, y - 8, 7, 7, b, rx=2), text(352, y, label, p["muted"], 11)]
-    parts += [rect(432, 279, 93, 22, a, rx=11, opacity=".15"),
-              text(478, 294, "PDF READY", a, 10, 700, anchor="middle"),
-              traveler("M277 207H318", b, 3.8),
-              highlight(91, 218, 156, 21, a, .2),
-              highlight(432, 279, 93, 22, a, 1.7, 11)]
-    parts.extend([
-        meter(337, 174, 162, b, .9),
-        signal(419, 290, a, 2),
-        traveler("M277 233H296V267H424", a, 4.8, -2),
-    ])
+        bullet = rect(336, y - 8, 7, 7, b, rx=2) + text(352, y, label, p["muted"], 11)
+        parts.append(bullet if i < 2 else (
+            f'<g opacity="0">{move("translate", "0 8;0 0;0 0", "0;.24;1", 6.4, .18)}'
+            f'{animate("opacity", "0;1;1;0", "0;.24;.9;1", 6.4, .18)}{bullet}</g>'
+        ))
+    parts += [f'<g opacity="0">{move("translate", "12 0;0 0;0 0", "0;.26;1", 6.4, .9)}'
+              f'{animate("opacity", "0;1;1;0", "0;.26;.88;1", 6.4, .9)}'
+              f'{rect(432, 279, 93, 22, a, rx=11, opacity=".15")}'
+              f'{text(478, 294, "PDF READY", a, 10, 700, anchor="middle")}</g>']
     return "\n".join(parts)
 
 
@@ -236,26 +207,22 @@ def scene_shit_code(p, a, b):
         text(74, 123, "STYLE SCORE / 0–9", p["muted"], 10, 700, spacing=1),
         '<circle cx="167" cy="201" r="67" fill="none" stroke="' + p["soft"] + '" stroke-width="15"/>',
         '<circle cx="167" cy="201" r="67" fill="none" stroke="' + a + '" stroke-width="15" stroke-dasharray="150 421" transform="rotate(-90 167 201)"/>',
+        f'<g>{move("rotate", "-82 167 201;45 167 201;45 167 201;-82 167 201", "0;.44;.91;1", 6.8, -.6)}'
+        f'<path d="M167 132v10" stroke="{p["text"]}" stroke-width="2.5" stroke-linecap="round"/></g>',
         text(167, 208, "3.2", p["text"], 42, 800, anchor="middle"),
         text(167, 231, "TRACEABLE", p["muted"], 10, 700, anchor="middle", spacing=1),
         text(285, 123, "ISSUES / REVIEW", p["muted"], 10, 700, spacing=1),
     ]
     for y, label, color, width in [(135, "COMPLEXITY", a, 100), (182, "REPETITION", b, 74), (229, "STYLE", a, 135)]:
         parts += [rect(285, y, 242, 38, p["sub"], stroke=p["stroke"]),
+                  rect(292, y + 4, 228, 30, color, rx=6, opacity="0",
+                       motion=animate("opacity", "0;.2;.16;0;0", "0;.1;.26;.4;1", 6.8, (y - 135) / 52 - .5)),
                   rect(297, y + 12, 12, 12, color, rx=4, opacity=".7"),
                   text(321, y + 24, label, p["text"], 10, 700),
                   rect(446, y + 16, 70, 6, p["soft"], rx=3),
-                  rect(446, y + 16, min(width * .45, 64), 6, color, rx=3),
-                  highlight(285, y, 242, 38, color, (y - 135) / 38)]
+                  rect(446, y + 16, min(width * .45, 64), 6, color, rx=3)]
     parts += [text(74, 292, "WORKSPACE  ·  FILE  ·  GIT", p["muted"], 10, 700, spacing=1),
               text(524, 292, "AI / OPTIONAL", b, 10, 700, anchor="end")]
-    parts.append(signal(167, 134, a))
-    parts.extend([
-        trace("M167 134A67 67 0 1 1 166.9 134", a, 5.8, -.7),
-        meter(446, 150, 52, a),
-        meter(446, 197, 44, b, .7),
-        meter(446, 244, 59, a, 1.3),
-    ])
     return "\n".join(parts)
 
 
@@ -267,31 +234,35 @@ def scene_3820(p, a, b):
         text(98, 260, "1992", p["muted"], 10, 700),
         text(326, 260, "2010", p["muted"], 10, 700, anchor="end"),
     ]
-    for x, h, color in [(106, 42, a), (149, 64, b), (192, 86, a), (235, 76, b), (278, 103, a)]:
-        parts += [rect(x, 238 - h, 24, h, color, rx=5, opacity=".7")]
+    for index, h in enumerate((42, 64, 86, 76, 103)):
+        x = 106 + index * 43
+        color = a if index % 2 == 0 else b
+        parts.append(f'<g transform="translate({x} 238)"><g>'
+                     f'{move("scale", "1 .06;1 1;1 1;1 .06", "0;.27;.89;1", 7.2, index * .19 - .7)}'
+                     f'{rect(0, -h, 24, h, color, rx=5, opacity=".74")}</g></g>')
     parts += [rect(370, 137, 156, 137, p["sub"], stroke=p["stroke"]),
               text(388, 162, "SOURCED Q&A", a, 11, 800),
               bars(388, 180, [113, 91, 119, 68], p["stroke"], gap=18),
               rect(388, 250, 76, 15, b, rx=7, opacity=".18"),
               text(426, 261, "MAP / DATA", b, 8, 700, anchor="middle"),
+              f'<g opacity="0">{move("translate", "-8 0;0 0;0 0", "0;.25;1", 7.2, 1.15)}'
+              f'{animate("opacity", "0;1;1;0", "0;.25;.89;1", 7.2, 1.15)}'
+              f'{text(502, 260, "[1]", a, 9, 800, anchor="end")}</g>',
               text(75, 294, "STRATEGY  /  INDICATORS  /  SOURCES", p["muted"], 10, 700, spacing=1)]
-    parts.extend([
-        trace("M118 196L161 174L204 152L247 162L290 135", b, 4.8),
-        signal(290, 135, a, 1.9),
-        highlight(385, 247, 82, 21, b, 2.3),
-        scan(388, 180, 113, 58, b),
-        highlight(106, 134, 197, 107, a, .8),
-    ])
     return "\n".join(parts)
 
 
 def scene_ta(p, a, b):
     parts = [text(75, 122, "TEXTBOOK LIBRARY", p["muted"], 10, 700, spacing=1)]
     for x, color, code in [(75, a, "01"), (129, b, "02"), (183, a, "03")]:
-        parts += [rect(x, 145, 45, 116, p["sub"], rx=7, stroke=p["stroke"]),
-                  rect(x + 4, 149, 4, 108, color, rx=2),
-                  text(x + 22, 189, code, color, 14, 800, anchor="middle"),
-                  line(x + 15, 211, x + 33, 211, p["stroke"], 2)]
+        book = (rect(x, 145, 45, 116, p["sub"], rx=7, stroke=p["stroke"])
+                + rect(x + 4, 149, 4, 108, color, rx=2)
+                + text(x + 22, 189, code, color, 14, 800, anchor="middle")
+                + line(x + 15, 211, x + 33, 211, p["stroke"], 2))
+        if code == "02":
+            book = (f'<g>{move("rotate", "0 151 249;-8 151 249;-8 151 249;0 151 249", "0;.22;.67;1", 6.7, -.7)}'
+                    f'<g>{move("translate", "0 0;0 -13;0 -13;0 0", "0;.22;.67;1", 6.7, -.7)}{book}</g></g>')
+        parts.append(book)
     parts += [text(75, 289, "113 BOOKS / SEARCH", p["muted"], 10, 700, spacing=1),
               rect(269, 125, 256, 151, p["sub"], stroke=p["stroke"]),
               text(286, 149, "QUESTION → ANSWER", b, 10, 800),
@@ -299,15 +270,9 @@ def scene_ta(p, a, b):
               rect(286, 226, 92, 23, a, rx=11, opacity=".18"),
               text(332, 242, "BOOK / P.42", a, 9, 700, anchor="middle"),
               rect(389, 226, 116, 23, b, rx=11, opacity=".16"),
-              text(447, 242, "PDF / P.45", b, 9, 700, anchor="middle")]
-    parts.extend([
-        highlight(75, 145, 45, 116, a, -.4),
-        highlight(129, 145, 45, 116, b, .4),
-        highlight(183, 145, 45, 116, a, 1.2),
-        meter(286, 215, 198, b, 1.7),
-        highlight(286, 226, 92, 23, a, .7, 11),
-        highlight(389, 226, 116, 23, b, 2, 11),
-    ])
+              text(447, 242, "PDF / P.45", b, 9, 700, anchor="middle"),
+              rect(287, 183, 115, 8, b, rx=3, opacity=".35",
+                   motion=animate("opacity", "0;.5;.36;0;0", "0;.15;.52;.84;1", 6.7, .2))]
     return "\n".join(parts)
 
 
@@ -323,21 +288,20 @@ def scene_salary(p, a, b):
         parts += [line(90, y - 16, 344, y - 16, p["stroke"], 1, ".55"),
                   text(90, y, label, p["text"], 11, 700),
                   text(237, y, sessions, p["muted"], 11, 700, anchor="end"),
-                  text(340, y, "✓", a, 14, 800, anchor="end"),
-                  highlight(84, y - 15, 266, 24, a, (y - 186) / 30)]
+                  f'<g>{animate("opacity", "0;0;1;1;0", "0;.09;.15;.92;1", 7, (y - 186) / 55 - .45)}'
+                  f'{text(340, y, "✓", a, 14, 800, anchor="end")}</g>']
     parts += [rect(379, 137, 147, 139, p["sub"], stroke=p["stroke"]),
               text(395, 161, "PAYROLL", p["muted"], 10, 700),
-              text(395, 212, "Σ 51", a, 29, 800),
+              f'<g>{animate("opacity", "0;1;1;0;0", "0;.08;.16;.22;1", 7, -.25)}'
+              f'{text(395, 212, "Σ 16", a, 29, 800)}</g>',
+              f'<g>{animate("opacity", "0;0;1;1;0;0", "0;.18;.23;.32;.38;1", 7, -.25)}'
+              f'{text(395, 212, "Σ 34", a, 29, 800)}</g>',
+              f'<g>{animate("opacity", "0;0;1;1;0", "0;.34;.39;.94;1", 7, -.25)}'
+              f'{text(395, 212, "Σ 51", a, 29, 800)}</g>',
               text(395, 236, "SESSIONS", p["muted"], 10, 700),
               rect(395, 247, 115, 17, b, rx=8, opacity=".18"),
               text(452, 259, "EXPORT XLSX", b, 9, 700, anchor="middle"),
               text(75, 294, "IMPORT  →  CHECK  →  EXPORT", p["muted"], 10, 700, spacing=1)]
-    parts.extend([
-        trace("M349 243H370Q380 243 387 238L397 224", b, 4.7, -2),
-        meter(396, 225, 103, a, 1.6),
-        signal(335, 236, a, .9),
-        highlight(395, 247, 115, 17, b, 2.4),
-    ])
     return "\n".join(parts)
 
 
@@ -350,24 +314,19 @@ def scene_guides(p, a, b):
                   rect(x + 1, 135, 146, 3, color, rx=1),
                   text(x + 12, 159, label, p["muted"], 9, 700),
                   text(x + 12, 257, name, p["text"], 13, 800)]
-    parts += [text(144, 226, "#", a, 55, 800, anchor="middle"),
+    parts += [f'<g>{move("rotate", "-5 144 210;4 144 210;0 144 210;0 144 210;-5 144 210", "0;.13;.27;.82;1", 6.8, -.8)}'
+              f'{text(144, 226, "#", a, 55, 800, anchor="middle")}</g>',
               rect(246, 173, 106, 60, p["soft"], rx=9),
               '<path d="M276 185v31c0 7 6 11 13 11h28M276 201c0 7 6 11 13 11h28" fill="none" stroke="' + b + '" stroke-width="3" stroke-linecap="round"/>',
               '<circle cx="276" cy="185" r="5" fill="' + p["sub"] + '" stroke="' + b + '" stroke-width="3"/>',
               '<circle cx="317" cy="212" r="5" fill="' + p["sub"] + '" stroke="' + b + '" stroke-width="3"/>',
-              '<circle cx="317" cy="227" r="5" fill="' + p["sub"] + '" stroke="' + b + '" stroke-width="3"/>',
+              f'<circle cx="317" cy="227" r="5" fill="{b}" stroke="{b}" stroke-width="3">'
+              f'{animate("r", "2;5;5;2", "0;.2;.78;1", 6.8, .2)}</circle>',
               rect(402, 173, 106, 60, p["soft"], rx=9),
-              text(455, 214, ">_", b, 30, 800, anchor="middle"),
+              text(414, 209, ">", b, 19, 800),
+              reveal(text(430, 208, "wsl", p["text"], 12, 700), "terminal-input", 428, 194, 41, 18, 6.8, 1.05),
+              rect(457, 197, 2, 13, b, rx=1, motion=animate("opacity", ".35;1;.35", "0;.4;1", 1.3)),
               text(74, 295, "READ  /  PRACTICE  /  REFERENCE", p["muted"], 10, 700, spacing=1)]
-    parts.extend([
-        signal(144, 207, a, .4),
-        signal(317, 227, b, 1.3),
-        meter(428, 225, 54, b, 2.6),
-        traveler("M276 185V216Q276 227 289 227H317", b, 3.9),
-        highlight(70, 135, 148, 141, a, 0),
-        highlight(226, 135, 148, 141, b, 1.3),
-        highlight(382, 135, 148, 141, a, 2.6),
-    ])
     return "\n".join(parts)
 
 
@@ -384,21 +343,18 @@ def scene_documents(p, a, b):
     parts += [rect(299, 127, 226, 156, p["sub"], stroke=p["stroke"]),
               rect(319, 144, 186, 121, p["panel"], rx=8, stroke=p["stroke"]),
               rect(335, 161, 55, 6, a, rx=3),
-              text(335, 189, "REFERENCE FILE", p["text"], 14, 800),
-              text(335, 211, "A  /  Slides & figures", p["muted"], 10, 600),
-              text(335, 231, "B  /  Source notes", p["muted"], 10, 600),
+              f'<g>{move("translate", "-7 0;0 0;0 0;7 0;7 0", "0;.10;.39;.49;1", 8.4, -.7)}'
+              f'{animate("opacity", "0;1;1;0;0", "0;.10;.39;.49;1", 8.4, -.7)}'
+              f'{text(335, 186, "SLIDES & FIGURES", p["text"], 12, 800)}'
+              f'{rect(336, 198, 63, 31, a, rx=4, opacity=".24")}'
+              f'{bars(411, 201, [70, 59, 65], p["stroke"], gap=10, height=3)}</g>',
+              f'<g>{move("translate", "0 6;0 0;0 0;0 -5;0 -5", "0;.10;.39;.49;1", 8.4, -4.9)}'
+              f'{animate("opacity", "0;1;1;0;0", "0;.10;.39;.49;1", 8.4, -4.9)}'
+              f'{text(335, 186, "RESEARCH NOTES", p["text"], 12, 800)}'
+              f'{bars(336, 200, [138, 151, 103], p["stroke"], gap=11, height=4)}</g>',
               rect(421, 246, 68, 15, b, rx=7, opacity=".17"),
               text(455, 257, "PDF / DOC", b, 8, 700, anchor="middle"),
               text(75, 296, "SLIDES  /  POSTERS  /  NOTES", p["muted"], 10, 700, spacing=1)]
-    parts.extend([
-        trace("M269 199H292L317 169", b, 4.9, -1.2),
-        meter(335, 239, 149, a, 1.6),
-        highlight(421, 246, 68, 15, b, 2.3),
-        highlight(89, 147, 178, 31, a, 0),
-        highlight(89, 184, 178, 31, b, 1.2),
-        highlight(89, 221, 178, 31, a, 2.4),
-        scan(326, 153, 172, 84, b),
-    ])
     return "\n".join(parts)
 
 
@@ -409,6 +365,10 @@ def scene_hello_codex(p, a, b):
         text(93, 161, "CODEX STATUS", p["muted"], 10, 700),
         text(93, 207, "5h", p["text"], 38, 800),
         text(159, 207, "WINDOW", a, 14, 800),
+        f'<circle cx="314" cy="186" r="17" fill="{p["panel"]}" stroke="{b}" stroke-width="1.6"/>',
+        f'<path d="M314 186v-10" stroke="{b}" stroke-width="2.4" stroke-linecap="round">'
+        f'{move("rotate", "0 314 186;360 314 186", "0;1", 7.2, -1)}</path>',
+        f'<path d="M314 186h6" stroke="{a}" stroke-width="2.4" stroke-linecap="round"/>',
         rect(93, 223, 250, 9, p["soft"], rx=4),
         rect(93, 223, 157, 9, a, rx=4),
         text(93, 258, "RESET / SCHEDULED", p["muted"], 10, 700),
@@ -419,20 +379,17 @@ def scene_hello_codex(p, a, b):
         rect(474, 178, 35, 14, a, rx=7, opacity=".8"),
         text(395, 212, "ACTIVE HOURS", p["muted"], 9, 700),
         rect(395, 226, 114, 29, a, rx=8, opacity=".18"),
-        text(452, 245, "SEND NOW", a, 11, 800, anchor="middle"),
+        text(447, 245, "SEND NOW", a, 11, 800, anchor="middle"),
+        f'<g>{move("translate", "0 0;0 0;-4 2;12 -15;19 -20;0 0", "0;.24;.34;.51;.57;1", 6.3, -.45)}'
+        f'{animate("opacity", ".9;.9;0;0;.9", "0;.45;.57;.84;1", 6.3, -.45)}'
+        f'<path d="m483 242 10-5-4 10-2-4-4-1z" fill="{a}"/></g>',
         text(75, 295, "AUTO MONITOR  /  TRAY  /  MANUAL", p["muted"], 10, 700, spacing=1),
     ]
-    parts.extend([
-        meter(93, 230, 149, a, .3),
-        signal(506, 185, b, 2.1),
-        trace("M362 212H375L392 190", a, 4.4),
-        traveler("M395 185H508", a, 5.6),
-        highlight(395, 226, 114, 29, a, 1.5),
-    ])
     return "\n".join(parts)
 
 
 def scene_qqspeed(p, a, b):
+    track = "M93 229C130 183 177 181 210 205S258 228 284 166"
     parts = [
         text(72, 122, "TRACK LIBRARY / GARAGE", p["muted"], 10, 700, spacing=1),
         rect(70, 140, 235, 125, p["sub"], stroke=p["stroke"]),
@@ -441,22 +398,22 @@ def scene_qqspeed(p, a, b):
         '<circle cx="93" cy="229" r="6" fill="' + a + '"/><circle cx="284" cy="166" r="6" fill="' + b + '"/>',
         rect(326, 140, 204, 54, p["sub"], stroke=p["stroke"]),
         text(344, 162, "EVENT SCOREBOARD", p["muted"], 9, 700, spacing=1),
-        text(344, 181, "01  /  128", a, 16, 800),
+        f'<g>{animate("opacity", "1;1;0;0;1", "0;.62;.68;.94;1", 4.8, -.8)}'
+        f'{text(344, 181, "02  /  124", p["muted"], 16, 800)}</g>',
+        f'<g>{animate("opacity", "0;0;1;1;0", "0;.67;.73;.94;1", 4.8, -.8)}'
+        f'{text(344, 181, "01  /  128", a, 16, 800)}</g>',
         rect(326, 207, 204, 58, p["sub"], stroke=p["stroke"]),
         text(344, 228, "RACE ARCHIVE", p["muted"], 9, 700, spacing=1),
         rect(344, 239, 145, 7, p["soft"], rx=3),
         rect(344, 239, 91, 7, b, rx=3),
         text(72, 292, "TRACKS  /  CARS  /  EVENTS", p["muted"], 10, 700, spacing=1),
+        f'<g><animateMotion path="{track}" keyPoints="0;.16;.54;1;1" keyTimes="0;.17;.45;.72;1" '
+        f'dur="4.8s" begin="-.8s" calcMode="linear" rotate="auto" repeatCount="indefinite"/>'
+        f'{animate("opacity", "0;1;1;0;0", "0;.09;.65;.74;1", 4.8, -.8)}'
+        f'<path d="M-25 -2h14m-11 4h10" stroke="{b}" stroke-width="1.7" opacity=".6"/>'
+        f'<path d="m-8-5 10-1 7 3v6l-7 3-10-1-2-5z" fill="{b}"/>'
+        f'<path d="M-1-3h4v6h-4z" fill="{p["panel"]}"/><path d="M7-3v2m0 2v2" stroke="{p["text"]}" stroke-width="1.4"/></g>',
     ]
-    parts.extend([
-        trace("M93 229C130 183 177 181 210 205S258 228 284 166", a, 3.8, -.3),
-        meter(344, 245, 91, b, 1.1),
-        signal(284, 166, a, 1.2),
-        text(89, 161, "TRACK MAP", p["muted"], 9, 700),
-        text(108, 250, "START", p["muted"], 8, 700),
-        traveler("M93 229C130 183 177 181 210 205S258 228 284 166", b, 3.8),
-        highlight(326, 140, 204, 54, b, 1.2),
-    ])
     return "\n".join(parts)
 
 
@@ -465,22 +422,20 @@ def scene_snap_solve(p, a, b):
         text(72, 121, "CAPTURE / TRANSCRIBE / SOLVE", p["muted"], 10, 700, spacing=1),
         rect(72, 138, 204, 129, p["sub"], stroke=p["stroke"]),
         text(91, 160, "SCREEN SELECTION", p["muted"], 9, 700),
-        '<path d="M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15" fill="none" stroke="' + a + '" stroke-width="3" stroke-linecap="round"/>',
+        f'<path d="M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15" fill="none" stroke="{a}" stroke-width="3" stroke-linecap="round">'
+        f'{animate("d", "M128 198v-9h15 M220 198v-9h-15 M128 211v9h15 M220 211v9h-15;M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15;M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15", "0;.23;1", 6.3, -.5)}</path>',
+        rect(103, 178, 142, 52, a, rx=6, opacity="0",
+             motion=animate("opacity", "0;0;.33;0;0", "0;.23;.27;.4;1", 6.3, -.5)),
         text(174, 212, "x² + 2x + 1 = 0", p["text"], 14, 700, anchor="middle"),
         text(296, 211, "→", a, 23, 800, anchor="middle"),
         rect(317, 138, 211, 129, p["sub"], stroke=p["stroke"]),
         text(336, 160, "MARKDOWN / ANSWER", p["muted"], 9, 700),
         text(336, 187, "## Solution", b, 11, 700),
         text(336, 207, "(x + 1)² = 0", p["text"], 11),
-        text(336, 225, "x = −1", p["text"], 11),
+        reveal(text(336, 225, "x = −1", a, 12, 800), "solution", 335, 211, 94, 17, 6.3, .8),
         rect(336, 242, 74, 13, a, rx=6, opacity=".2"),
         text(373, 252, "COPY", a, 9, 700, anchor="middle"),
         text(72, 294, "SCREENSHOT  /  MARKDOWN  /  AI", p["muted"], 10, 700, spacing=1),
-        scan(100, 177, 148, 55, a),
-        highlight(336, 242, 74, 13, b, 2.2),
-        traveler("M276 223H315", b, 4, -1.6),
-        meter(337, 230, 94, b, 1.35),
-        highlight(320, 141, 205, 123, a, 1.5),
     ])
 
 
@@ -491,21 +446,22 @@ def scene_redoc(p, a, b):
         text(91, 160, "COURSE MATERIAL", p["muted"], 9, 700),
         rect(92, 174, 160, 69, p["panel"], stroke=p["stroke"]),
         bars(105, 188, [126, 111, 90], p["stroke"], gap=16, height=5),
-        rect(104, 205, 80, 8, a, rx=3, opacity=".45"),
+        rect(104, 205, 80, 8, a, rx=3, opacity=".5",
+             motion=animate("width", "0;80;80;0", "0;.22;.88;1", 6.7, -.6)),
         text(294, 214, "→", a, 24, 800, anchor="middle"),
         rect(316, 137, 212, 138, p["sub"], stroke=p["stroke"]),
         text(334, 160, "NOTES / SOURCE", p["muted"], 9, 700),
         rect(334, 177, 150, 7, b, rx=3),
         text(334, 205, "Selection → Note", p["text"], 11, 700),
         text(334, 226, "Linked to the original", p["muted"], 10),
-        text(334, 255, "↗ PAGE 03", a, 10, 700),
+        f'<g>{move("translate", "0 -3;86 -6;174 -20", "0;.5;1", 6.7, -1)}'
+        f'{animate("opacity", "0;0;.85;0;0", "0;.14;.22;.53;1", 6.7, -1)}'
+        f'{rect(168, 204, 38, 8, a, rx=4)}</g>',
+        f'<g opacity="0">{move("translate", "0 7;0 0;0 0", "0;.16;1", 6.7, .68)}'
+        f'{animate("opacity", "0;1;1;0", "0;.18;.88;1", 6.7, .68)}'
+        f'{rect(328, 239, 82, 21, a, rx=6, opacity=".16")}'
+        f'{text(335, 253, "↗ PAGE 03", a, 10, 700)}</g>',
         text(72, 296, "READ  /  EXCERPT  /  EXPORT", p["muted"], 10, 700, spacing=1),
-        highlight(102, 199, 84, 17, a, .2),
-        highlight(326, 238, 91, 25, b, 1.3),
-        traveler("M267 202H311", a, 4.8),
-        trace("M267 212H288L306 253H332", b, 5.1, -1),
-        meter(334, 183, 150, a, 1.2),
-        signal(333, 251, b, 2.6),
     ])
 
 
@@ -513,7 +469,14 @@ def scene_extensions_cover(p, a, b):
     return "\n".join([
         rect(73, 119, 216, 161, p["sub"], stroke=p["stroke"]),
         text(92, 147, "EDITOR / EXTENSIONS", p["muted"], 10, 700),
-        text(95, 196, "{  }", a, 38, 800),
+        f'<g>{move("translate", "-8 0;1 0;0 0;0 0;-8 0", "0;.29;.38;.86;1", 6.1, -.7)}'
+        f'{text(95, 196, "{", a, 38, 800)}</g>',
+        f'<g>{move("translate", "9 0;-1 0;0 0;0 0;9 0", "0;.29;.38;.86;1", 6.1, -.7)}'
+        f'{text(186, 196, "}", a, 38, 800)}</g>',
+        f'<g>{move("translate", "45 -14;0 0;0 0;45 -14", "0;.29;.86;1", 6.1, -.7)}'
+        f'{animate("opacity", ".24;1;1;.24", "0;.29;.86;1", 6.1, -.7)}'
+        f'<path d="M132 171h12a5 5 0 0 1 10 0h14v12a5 5 0 0 1 0 10v12h-36v-12a5 5 0 0 0 0-10z" '
+        f'fill="{b}" fill-opacity=".24" stroke="{b}" stroke-width="2" stroke-linejoin="round"/></g>',
         text(94, 225, "main.cpp", p["text"], 10, 700),
         text(94, 243, "notes.md", p["muted"], 10, 700),
         text(94, 261, "workspace / src", p["muted"], 10),
@@ -523,11 +486,6 @@ def scene_extensions_cover(p, a, b):
         rect(311, 207, 216, 73, p["sub"], stroke=p["stroke"]),
         text(331, 235, "BUILD YOUR WORKFLOW", p["text"], 11, 700),
         text(331, 258, "Editor checks & export", p["muted"], 10),
-        scan(92, 209, 177, 53, a),
-        highlight(311, 119, 216, 72, b, 1.2),
-        trace("M290 153H309M290 233H309", b, 4.5, -1),
-        meter(330, 185, 156, a, 1.1),
-        highlight(311, 207, 216, 73, b, 1.9),
     ])
 
 
@@ -535,18 +493,26 @@ def scene_software_cover(p, a, b):
     return "\n".join([
         rect(74, 119, 290, 162, p["sub"], stroke=p["stroke"]),
         text(93, 145, "DESKTOP / WEB / MOBILE", p["muted"], 10, 700),
-        '<path d="M97 240C148 167 172 255 214 199S290 229 342 168" fill="none" stroke="' + a + '" stroke-width="5" stroke-linecap="round"/>',
-        '<circle cx="97" cy="240" r="6" fill="' + b + '"/><circle cx="342" cy="168" r="6" fill="' + b + '"/>',
+        rect(94, 160, 247, 90, p["panel"], rx=8, stroke=p["stroke"]),
+        rect(102, 168, 109, 74, a, rx=6, opacity=".3",
+             motion=animate("width", "109;145;145;109", "0;.26;.73;1", 7, -.55)),
+        rect(219, 168, 112, 32, b, rx=5, opacity=".4",
+             motion=animate("x", "219;255;255;219", "0;.26;.73;1", 7, -.55)
+             + animate("width", "112;76;76;112", "0;.26;.73;1", 7, -.55)),
+        rect(219, 208, 112, 34, b, rx=5, opacity=".26",
+             motion=animate("x", "219;255;255;219", "0;.26;.73;1", 7, -.55)
+             + animate("width", "112;76;76;112", "0;.26;.73;1", 7, -.55)),
+        text(218, 270, "RESPONSIVE LAYOUT", p["muted"], 9, 700, anchor="middle"),
         rect(385, 119, 141, 162, p["sub"], rx=17, stroke=p["stroke"]),
         rect(423, 133, 65, 5, p["stroke"], rx=3),
         rect(403, 154, 104, 46, a, rx=8, opacity=".18"),
         text(455, 184, "APP", a, 18, 800, anchor="middle"),
-        bars(404, 218, [102, 80, 91], p["stroke"], gap=15, height=5),
-        traveler("M97 240C148 167 172 255 214 199S290 229 342 168", b, 4.6),
-        highlight(385, 119, 141, 162, a, 1.1, 17),
-        trace("M97 240C148 167 172 255 214 199S290 229 342 168", a, 4.6, -1),
-        trace("M344 169H367L388 180", b, 5.1, -2),
-        meter(405, 260, 97, b, 1.4),
+        rect(403, 209, 104, 20, b, rx=5, opacity=".3",
+             motion=animate("width", "104;49;49;104", "0;.24;.72;1", 7, .15)),
+        rect(403, 237, 104, 20, b, rx=5, opacity=".4",
+             motion=animate("x", "403;458;458;403", "0;.24;.72;1", 7, .15)
+             + animate("y", "237;209;209;237", "0;.24;.72;1", 7, .15)
+             + animate("width", "104;49;49;104", "0;.24;.72;1", 7, .15)),
     ])
 
 
@@ -560,13 +526,13 @@ def scene_shizi(p, a, b):
         text(294, 212, "→", b, 24, 800, anchor="middle"),
         rect(319, 140, 207, 132, p["sub"], stroke=p["stroke"]),
         text(337, 166, "EDIT / ORGANIZE", p["text"], 11, 700),
-        bars(337, 185, [168, 145, 155], p["stroke"], gap=17, height=5),
+        f'<g>{move("translate", "0 0;0 77;0 77", "0;.44;1", 5.8, -.6)}'
+        f'{animate("opacity", "0;.8;.8;0;0", "0;.1;.41;.5;1", 5.8, -.6)}'
+        f'{rect(95, 162, 150, 12, a, rx=3, opacity=".25")}'
+        f'{line(95, 170, 244, 170, a, 1.6)}</g>',
+        reveal(text(337, 198, "Recognized text", p["text"], 12, 700), "ocr-text", 336, 185, 147, 17, 5.8, 1.05),
+        reveal(text(337, 220, "Ready to edit", p["muted"], 10), "ocr-edit", 335, 206, 153, 17, 5.8, 1.35),
         text(337, 254, "MD / DOCX / PDF", b, 11, 700),
-        scan(94, 163, 152, 87, a),
-        highlight(327, 236, 182, 27, b, 1.7),
-        traveler("M263 210H321", b, 4.3, -1.6),
-        meter(337, 221, 153, a, 1.3),
-        signal(335, 250, b, 1.9),
     ])
 
 
@@ -583,12 +549,12 @@ def scene_zhiye(p, a, b):
         text(292, 165, "ASK IN YOUR COURSE", b, 11, 700),
         text(292, 193, "Find passages in course files", p["text"], 10),
         text(292, 214, "Answers include source links", p["muted"], 10),
-        text(292, 254, "↗ SOURCE / PAGE 03", a, 10, 700),
-        highlight(91, 180, 142, 21, a, 0, 5),
-        highlight(284, 236, 148, 28, b, 1.3),
-        trace("M249 191H270L281 183", a, 4.4, -1.1),
-        meter(292, 224, 194, b, 1.1),
-        signal(291, 251, a, 2),
+        f'<g>{move("translate", "0 0;0 0;0 32;0 32;0 0", "0;.23;.41;.76;1", 6.8, -.7)}'
+        f'<circle cx="214" cy="188" r="7" fill="{a}" fill-opacity=".12" stroke="{a}" stroke-width="1.8"/>'
+        f'<path d="m219 193 6 6" stroke="{a}" stroke-width="2" stroke-linecap="round"/></g>',
+        f'<g>{animate("opacity", ".18;.18;1;1;.18", "0;.34;.53;.88;1", 6.8, -.7)}'
+        f'{rect(286, 239, 132, 21, a, rx=7, opacity=".17")}'
+        f'{text(293, 253, "↗ SOURCE / PAGE 03", a, 10, 700)}</g>',
     ])
 
 
@@ -605,15 +571,15 @@ def scene_apk_preview(p, a, b):
         rect(372, 117, 112, 174, p["soft"], rx=17, stroke=p["stroke"]),
         rect(381, 137, 94, 128, p["panel"], rx=8),
         rect(409, 125, 38, 4, p["stroke"], rx=2),
-        text(428, 176, "APP", a, 20, 800, anchor="middle"),
-        bars(393, 195, [70, 60, 65], p["stroke"], gap=15, height=5),
+        f'<g>{move("translate", "0 0;124 41;184 41;184 41", "0;.22;.41;1", 6.9, -.55)}'
+        f'{animate("opacity", "0;1;1;0;0", "0;.09;.35;.43;1", 6.9, -.55)}'
+        f'<path d="M226 147h19l6 7v14h-25z" fill="{p["panel"]}" stroke="{b}" stroke-width="1.8"/>'
+        f'{text(238, 161, "APK", b, 7, 800, anchor="middle")}</g>',
+        f'<g>{animate("opacity", ".2;.2;1;1;.2", "0;.39;.51;.91;1", 6.9, -.55)}'
+        f'{text(428, 176, "APP", a, 20, 800, anchor="middle")}'
+        f'{rect(393, 188, 70, 23, a, rx=4, opacity=".25")}'
+        f'{bars(393, 219, [70, 60, 65], p["stroke"], gap=10, height=4)}</g>',
         '<circle cx="428" cy="278" r="4" fill="' + b + '"/>',
-        scan(382, 141, 92, 120, a),
-        traveler("M319 202H370", b, 4.6),
-        highlight(93, 228, 130, 28, a, .9),
-        meter(93, 216, 176, a, .6),
-        trace("M406 181H448V248H392", b, 4.5),
-        signal(428, 278, b, 2.2),
     ])
 
 
@@ -631,24 +597,24 @@ def scene_canvas_helper(p, a, b):
         rect(293, 140, 233, 133, p["sub"], stroke=p["stroke"]),
         text(312, 164, "WEEKLY SCHEDULE", b, 11, 700),
     ]
-    for x in range(312, 500, 38):
-        parts += [line(x, 180, x, 251, p["stroke"], 1, ".5")]
+    for i, x in enumerate(range(312, 500, 38)):
+        parts += [line(x, 184, x, 253, p["stroke"], 1, ".5"),
+                  text(x + 19, 181, ("M", "T", "W", "T", "F")[i], p["muted"], 8, 700, anchor="middle")]
     for y in (181, 205, 229, 253):
         parts += [line(312, y, 506, y, p["stroke"], 1, ".5")]
     parts += [rect(316, 185, 30, 38, a, rx=4, opacity=".5"),
               rect(354, 209, 30, 38, b, rx=4, opacity=".5"),
               rect(430, 185, 30, 61, a, rx=4, opacity=".3"),
+              text(331, 205, "CS", a, 8, 800, anchor="middle"),
+              text(369, 231, "LAB", b, 8, 800, anchor="middle"),
+              f'<g>{move("translate", "0 0;0 0;38 0;38 0;114 0;114 0", "0;.17;.27;.5;.68;1", 8, -.65)}'
+              f'{animate("opacity", ".8;.8;0", "0;.88;1", 8, -.65)}'
+              f'<path d="M331 187v65" stroke="{a}" stroke-width="1" stroke-dasharray="2 4"/><circle cx="331" cy="187" r="2.5" fill="{a}"/></g>',
+              f'<g>{animate("opacity", "0;0;1;1;0", "0;.16;.23;.91;1", 8, -.65)}'
+              f'{text(98, 189, "✓", p["panel"], 10, 800, anchor="middle")}</g>',
+              f'<g>{animate("opacity", "0;0;1;1;0", "0;.49;.57;.94;1", 8, -.65)}'
+              f'{text(98, 231, "✓", p["panel"], 10, 800, anchor="middle")}</g>',
               text(73, 296, "CANVAS  /  GRADES  /  AI ASSISTANT", p["muted"], 10, 700, spacing=1)]
-    parts.extend([
-        trace("M312 184H462V253H506", b, 5.2, -1.2),
-        highlight(88, 173, 167, 38, a, .2),
-        highlight(88, 215, 167, 38, b, 1.8),
-        text(331, 205, "CS", a, 8, 800, anchor="middle"),
-        text(369, 231, "LAB", b, 8, 800, anchor="middle"),
-        highlight(316, 185, 30, 38, a, .1, 4),
-        highlight(354, 209, 30, 38, b, 1.4, 4),
-        traveler("M312 200H506", a, 5.2),
-    ])
     return "\n".join(parts)
 
 
@@ -660,21 +626,21 @@ def scene_sunson_oj(p, a, b):
         text(92, 191, "001 / Warm-up", p["text"], 10, 700),
         text(92, 214, "002 / Loops", p["muted"], 10),
         text(92, 237, "003 / Arrays", p["muted"], 10),
-        highlight(85, 175, 143, 25, a, .1),
         rect(260, 140, 267, 133, p["sub"], stroke=p["stroke"]),
         text(279, 164, "SUBMISSION / RESULT", p["muted"], 10, 700),
         text(279, 193, "print(sum(values))", p["text"], 13, 700),
     ]
     for i, x in enumerate((280, 337, 394, 451)):
-        parts += [rect(x, 216, 46, 34, b, rx=7, opacity=".18"),
-                  text(x + 23, 238, "AC", b, 12, 800, anchor="middle"),
-                  highlight(x, 216, 46, 34, b, 1 + i * .3)]
+        start = .08 + i * .24
+        tile = (rect(-23, -17, 46, 34, b, rx=7, opacity=".24")
+                + text(0, 5, "AC", b, 12, 800, anchor="middle"))
+        parts += [rect(x, 216, 46, 34, p["soft"], rx=7),
+                  f'<g>{animate("opacity", ".8;.8;0;0;.8", "0;.13;.22;.89;1", 6.8, start)}'
+                  f'{text(x + 23, 238, "…", p["muted"], 12, 800, anchor="middle")}</g>',
+                  f'<g transform="translate({x + 23} 233)"><g opacity="0">'
+                  f'{move("scale", "1 .06;1 .06;1 1;1 1;1 .06", "0;.17;.26;.91;1", 6.8, start)}'
+                  f'{animate("opacity", "0;0;1;1;0", "0;.16;.25;.91;1", 6.8, start)}{tile}</g></g>']
     parts.append(text(73, 295, "PYTHON SUBMISSION  /  4 TEST CASES", p["muted"], 10, 700, spacing=1))
-    parts.extend([
-        meter(279, 202, 228, a, .5),
-        traveler("M292 259H499", b, 4.8, -1.8),
-        signal(502, 155, b, 1.5),
-    ])
     return "\n".join(parts)
 
 
@@ -685,21 +651,17 @@ def scene_evidenceflow(p, a, b):
         text(92, 165, "MEETING AUDIO", a, 11, 700),
         rect(305, 140, 222, 133, p["sub"], stroke=p["stroke"]),
         text(323, 165, "AI MINUTES", b, 11, 700),
-        text(323, 190, "01 / Transcript", p["text"], 10, 700),
-        text(323, 215, "02 / Decisions", p["text"], 10, 700),
-        text(323, 240, "03 / Action items", p["text"], 10, 700),
+        reveal(text(323, 190, "01 / Transcript", p["text"], 10, 700), "transcript", 322, 178, 131, 17, 7.3, -.5),
+        reveal(text(323, 215, "02 / Decisions", p["text"], 10, 700), "decisions", 322, 202, 137, 17, 7.3, .42),
+        reveal(text(323, 240, "03 / Action items", p["text"], 10, 700), "actions", 322, 227, 145, 17, 7.3, 1.22),
         text(92, 254, "00:24 / LIVE", p["muted"], 10, 700),
     ]
     for n, height in enumerate([12, 24, 43, 27, 56, 36, 19, 47, 29, 15, 34, 22]):
         x = 95 + n * 15
-        wave = line(x, 209 - height / 2, x, 209 + height / 2, a if n % 2 else b, 5)
-        parts.append(f'<g style="transform-origin:{x}px 209px;animation:wave 1.8s ease-in-out {-n * .16:g}s infinite">{wave}</g>')
-    parts.extend([
-        trace("M93 241H271L304 180H322", a, 4.8, -1.6),
-        meter(324, 222, 172, b, 1.4),
-        signal(262, 250, a, 2),
-        highlight(315, 224, 201, 24, b, 1.8),
-    ])
+        wave = line(0, -height / 2, 0, height / 2, a if n % 2 else b, 5)
+        parts.append(f'<g transform="translate({x} 209)"><g>'
+                     f'{move("scale", "1 .38;1 1;1 .55;1 .83;1 .38", "0;.24;.51;.73;1", 1.9, -n * .17)}'
+                     f'{wave}</g></g>')
     return "\n".join(parts)
 
 
@@ -734,10 +696,7 @@ def make_svg(name, theme):
     a, b = ACCENTS[name][0 if theme == "dark" else 1]
     title, desc, header, scene = SCENES[name]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>
-    :root {{ color-scheme: only {theme}; }}
-    @keyframes wave {{ 0%, 100% {{ transform: scaleY(.56); }} 45% {{ transform: scaleY(1); }} }}
-  </style>
+  <style>:root {{ color-scheme: only {theme}; }}</style>
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(desc)}</desc>
   <defs>
@@ -757,10 +716,7 @@ def make_svg(name, theme):
   {text(79, 75, '◈', a, 14, 800, anchor='middle')}
   {text(104, 75, header, p['text'], 12, 800, spacing=1)}
   {line(474, 72, 515, 72, p['stroke'], 1.5, '.85', '3 4')}
-  {trace('M474 72H518', b, 4.1, -.9)}
-  <circle cx="535" cy="72" r="4" fill="{a}"><animate attributeName="opacity" values=".43;1;.43" dur="2.8s" repeatCount="indefinite"/></circle>
-  {trace('M48 102V291Q48 310 67 310H536', a, 7.1, -2)}
-  {trace('M551 300V66Q551 50 534 50H475', b, 7.8, -4)}
+  <circle cx="535" cy="72" r="4" fill="{a}"/>
   {scene(p, a, b)}
 </svg>'''
 

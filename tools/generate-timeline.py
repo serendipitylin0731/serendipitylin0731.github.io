@@ -39,10 +39,7 @@ def render(lang, theme):
     <text x="44" y="52" fill="{c['green']}" font-size="24" font-weight="700" letter-spacing="2">{'EDUCATION' if en else '学习经历'}</text>
     <text x="44" y="391" fill="{c['purple']}" font-size="24" font-weight="700" letter-spacing="2">{'AWARDS' if en else '竞赛获奖'}</text>
     <path d="M66 250H1665" stroke="{c['line']}" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-    <path d="M66 271H1665" stroke="{c['line']}" stroke-width="2" stroke-dasharray="2 12" opacity=".6"/>
-    <path d="M66 271H1665" stroke="{c['green']}" stroke-width="2.5" stroke-dasharray="42 1557" stroke-linecap="round" opacity=".7">
-      <animate attributeName="stroke-dashoffset" values="42;-1599" dur="13s" repeatCount="indefinite"/>
-    </path>''']
+    <path d="M66 271H1665" stroke="{c['line']}" stroke-width="2" stroke-dasharray="2 12" opacity=".6"/>''']
     for start, end, x, zh, english, dates, url in SCHOOLS:
         lines = english if en else [zh]
         size = 18 if en else 22
@@ -71,13 +68,14 @@ def render(lang, theme):
         item_text = '\n'.join(f'    <text x="{x}" y="{y0 + n * 25}" text-anchor="middle" fill="{c["text"]}" font-size="{size}" font-weight="600"{fit}>{escape(line)}</text>' for n, line in enumerate(lines) for fit in [' textLength="178" lengthAdjust="spacingAndGlyphs"' if en and len(line) > 22 else ''])
         medal_colors = {1: ('#bc954f', '#ecd496'), 2: ('#9aa8b5', '#d6dfe6'), 3: ('#a47759', '#cfaa91')}
         delay = index * .48
-        medal_svg = ''.join(f'''<g transform="translate({x + (n - (len(medals) - 1) / 2) * 22:g} 510)">
+        medal_svg = ''.join(f'''<g transform="translate({x + (n - (len(medals) - 1) / 2) * 22:g} 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="{delay + n * .2:g}s" repeatCount="indefinite"/>
       <circle r="8" fill="{medal_colors[value][0]}" stroke="{medal_colors[value][1]}" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="{medal_colors[value][1]}" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="{delay + .46:g}s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">{value}</text>
-    </g>''' for n, value in enumerate(medals))
+    </g></g>''' for n, value in enumerate(medals))
         items.append(f'''    <circle cx="{x}" cy="250" r="13" fill="{c['bg1']}" stroke="{c['purple']}" stroke-width="3"/>
     <circle cx="{x}" cy="250" r="5" fill="{c['purple']}"/>
     <circle cx="{x}" cy="250" r="14" fill="none" stroke="{c['purple']}" stroke-width="2" opacity="0">

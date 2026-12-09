@@ -19,11 +19,11 @@
   function assetPath(key) {
     const english = currentLang() === 'en' ? '-en' : '';
     const light = currentTheme() === 'light' ? '-light' : '';
-    if (key === 'hero') return `assets/hero${matchMedia('(max-width: 680px)').matches ? '-mobile' : ''}${english}${light}.svg?v=20261209-motion2`;
-    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=20261209-motion2`;
-    if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=20261209-motion2`;
-    if (key === 'divider' || key === 'endline') return `assets/${key}-${currentTheme()}.svg?v=20261209-motion2`;
-    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=20261209-motion2`;
+    if (key === 'hero') return `assets/hero${matchMedia('(max-width: 680px)').matches ? '-mobile' : ''}${english}${light}.svg?v=20261209-scenes`;
+    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=20261209-scenes`;
+    if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=20261209-scenes`;
+    if (key === 'divider' || key === 'endline') return `assets/${key}-${currentTheme()}.svg?v=20261209-scenes`;
+    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=20261209-scenes`;
   }
   function updateAssets() {
     document.querySelectorAll('[data-asset]').forEach(el => {

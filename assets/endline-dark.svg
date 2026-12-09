@@ -8,12 +8,9 @@
     </linearGradient>
   </defs>
   <path d="M300 11H700" stroke="url(#fade)" stroke-width="2" stroke-linecap="round"/>
-  <path d="M300 11H700" stroke="#75e9d6" stroke-width="2" stroke-dasharray="14 386" opacity="0">
-    <animate attributeName="stroke-dashoffset" values="14;-400" dur="7.4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;.72;.6;0" keyTimes="0;.23;.73;1" dur="7.4s" repeatCount="indefinite"/>
-  </path>
-  <circle cy="11" r="1.4" fill="#c2abff" opacity="0">
-    <animate attributeName="cx" values="680;320" dur="8.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;.85;.75;0" keyTimes="0;.2;.8;1" dur="8.6s" repeatCount="indefinite"/>
-  </circle>
+  <ellipse cx="500" cy="11" rx="35" ry="3" fill="#75e9d6" opacity=".25">
+    <animate attributeName="rx" values="25;49;25" dur="5.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".15;.4;.15" dur="5.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <circle cx="500" cy="11" r="2.1" fill="#c2abff"/>
 </svg>

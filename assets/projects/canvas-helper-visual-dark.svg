@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
-  <style>
-    :root { color-scheme: only dark; }
-    @keyframes wave { 0%, 100% { transform: scaleY(.56); } 45% { transform: scaleY(1); } }
-  </style>
+  <style>:root { color-scheme: only dark; }</style>
   <title id="title">Canvas Helper for SJTU</title>
   <desc id="desc">Course tasks, weekly timetable, grades, and AI assistance.</desc>
   <defs>
@@ -22,10 +19,7 @@
   <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
   <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CANVAS HELPER / SJTU</text>
   <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <path d="M474 72H518" pathLength="100" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-0.9s" dur="4.1s" repeatCount="indefinite"/></path>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"><animate attributeName="opacity" values=".43;1;.43" dur="2.8s" repeatCount="indefinite"/></circle>
-  <path d="M48 102V291Q48 310 67 310H536" pathLength="100" fill="none" stroke="#5de4c7" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-2s" dur="7.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-2s" dur="7.1s" repeatCount="indefinite"/></path>
-  <path d="M551 300V66Q551 50 534 50H475" pathLength="100" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-4s" dur="7.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-4s" dur="7.8s" repeatCount="indefinite"/></path>
+  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
   <text x="73" y="122" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">COURSES / TASKS / TIMETABLE</text>
 <rect x="74" y="140" width="198" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="92" y="164" fill="#5de4c7" font-family="monospace" font-size="11" font-weight="700">TODAY / TO DO</text>
@@ -37,11 +31,16 @@
 <text x="117" y="247" fill="#9caec8" font-family="monospace" font-size="9" font-weight="500">Review materials</text>
 <rect x="293" y="140" width="233" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
 <text x="312" y="164" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700">WEEKLY SCHEDULE</text>
-<path d="M312 180L312 251" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M350 180L350 251" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M388 180L388 251" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M426 180L426 251" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M464 180L464 251" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+<path d="M312 184L312 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+<text x="331" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">M</text>
+<path d="M350 184L350 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+<text x="369" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">T</text>
+<path d="M388 184L388 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+<text x="407" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">W</text>
+<path d="M426 184L426 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+<text x="445" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">T</text>
+<path d="M464 184L464 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+<text x="483" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">F</text>
 <path d="M312 181L506 181" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
 <path d="M312 205L506 205" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
 <path d="M312 229L506 229" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
@@ -49,13 +48,10 @@
 <rect x="316" y="185" width="30" height="38" rx="4" fill="#5de4c7" opacity=".5"/>
 <rect x="354" y="209" width="30" height="38" rx="4" fill="#a78bfa" opacity=".5"/>
 <rect x="430" y="185" width="30" height="61" rx="4" fill="#5de4c7" opacity=".3"/>
-<text x="73" y="296" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CANVAS  /  GRADES  /  AI ASSISTANT</text>
-<path d="M312 184H462V253H506" pathLength="100" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="18 94" stroke-linecap="round" opacity="0"><animate attributeName="stroke-dashoffset" values="18;-94" begin="-1.2s" dur="5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.83;1" begin="-1.2s" dur="5.2s" repeatCount="indefinite"/></path>
-<rect x="88" y="173" width="167" height="38" rx="7" fill="none" stroke="#5de4c7" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.2s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
-<rect x="88" y="215" width="167" height="38" rx="7" fill="none" stroke="#a78bfa" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.8s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
 <text x="331" y="205" fill="#5de4c7" font-family="monospace" font-size="8" font-weight="800" text-anchor="middle">CS</text>
 <text x="369" y="231" fill="#a78bfa" font-family="monospace" font-size="8" font-weight="800" text-anchor="middle">LAB</text>
-<rect x="316" y="185" width="30" height="38" rx="4" fill="none" stroke="#5de4c7" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="0.1s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
-<rect x="354" y="209" width="30" height="38" rx="4" fill="none" stroke="#a78bfa" stroke-width="1.8" opacity="0"><animate attributeName="opacity" values="0;.86;.36;0" begin="1.4s" dur="5.8s" keyTimes="0;.14;.32;1" repeatCount="indefinite"/></rect>
-<g><path d="M-21 0h14" stroke="#5de4c7" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><rect x="-8" y="-3" width="16" height="6" rx="3" fill="#5de4c7" opacity=".3"/><circle cx="-13" r="1.3" fill="#5de4c7" opacity=".6"/><circle r="2.6" fill="#5de4c7"/><animateMotion path="M312 200H506" rotate="auto" begin="-1s" dur="5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" begin="-1s" dur="5.2s" repeatCount="indefinite"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;38 0;38 0;114 0;114 0" keyTimes="0;.17;.27;.5;.68;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;.8;0" keyTimes="0;.88;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><path d="M331 187v65" stroke="#5de4c7" stroke-width="1" stroke-dasharray="2 4"/><circle cx="331" cy="187" r="2.5" fill="#5de4c7"/></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.23;.91;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><text x="98" y="189" fill="#152238" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">✓</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.49;.57;.94;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><text x="98" y="231" fill="#152238" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">✓</text></g>
+<text x="73" y="296" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CANVAS  /  GRADES  /  AI ASSISTANT</text>
 </svg>

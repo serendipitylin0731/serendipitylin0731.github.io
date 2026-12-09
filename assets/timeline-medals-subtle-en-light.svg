@@ -10,9 +10,6 @@
     <text x="44" y="391" fill="#745ac7" font-size="24" font-weight="700" letter-spacing="2">AWARDS</text>
     <path d="M66 250H1665" stroke="#a6b4cb" stroke-width="5" stroke-linecap="round" opacity=".6"/>
     <path d="M66 271H1665" stroke="#a6b4cb" stroke-width="2" stroke-dasharray="2 12" opacity=".6"/>
-    <path d="M66 271H1665" stroke="#188a7a" stroke-width="2.5" stroke-dasharray="42 1557" stroke-linecap="round" opacity=".7">
-      <animate attributeName="stroke-dashoffset" values="42;-1599" dur="13s" repeatCount="indefinite"/>
-    </path>
     <a href="https://www.baike.com/wikiid/2820791733395514682" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="165" y="145" text-anchor="middle" fill="#188a7a" font-size="18" font-weight="700" text-decoration="underline">Wenling Chengdong</text><text x="165" y="174" text-anchor="middle" fill="#188a7a" font-size="18" font-weight="700" text-decoration="underline">Primary School</text></a>
     <text x="165" y="208" text-anchor="middle" fill="#50617b" font-size="17" font-weight="600">2013.09 — 2019.06</text>
     <path d="M80 250H250" stroke="#188a7a" stroke-width="11" stroke-linecap="round"/>
@@ -46,13 +43,14 @@
     <text x="560" y="421" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">National High School</text>
     <text x="560" y="446" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Math Olympiad</text>
     <text x="560" y="471" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Third Prize</text>
-    <g transform="translate(560 510)">
+    <g transform="translate(560 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0s" repeatCount="indefinite"/>
       <circle r="8" fill="#a47759" stroke="#cfaa91" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#cfaa91" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="0.46s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">3</text>
-    </g>
+    </g></g>
     <circle cx="770" cy="250" r="13" fill="#f6f9fc" stroke="#745ac7" stroke-width="3"/>
     <circle cx="770" cy="250" r="5" fill="#745ac7"/>
     <circle cx="770" cy="250" r="14" fill="none" stroke="#745ac7" stroke-width="2" opacity="0">
@@ -74,19 +72,21 @@
     <text x="770" y="437" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600" textLength="178" lengthAdjust="spacingAndGlyphs">Math, Physics, Informatics:</text>
     <text x="770" y="462" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">First Prizes</text>
     <text x="770" y="487" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600" textLength="178" lengthAdjust="spacingAndGlyphs">Chemistry: Second Prize</text>
-    <g transform="translate(759 510)">
+    <g transform="translate(759 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0.48s" repeatCount="indefinite"/>
       <circle r="8" fill="#bc954f" stroke="#ecd496" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#ecd496" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="0.94s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">1</text>
-    </g><g transform="translate(781 510)">
+    </g></g><g transform="translate(781 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0.68s" repeatCount="indefinite"/>
       <circle r="8" fill="#9aa8b5" stroke="#d6dfe6" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#d6dfe6" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="0.94s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">2</text>
-    </g>
+    </g></g>
     <circle cx="980" cy="250" r="13" fill="#f6f9fc" stroke="#745ac7" stroke-width="3"/>
     <circle cx="980" cy="250" r="5" fill="#745ac7"/>
     <circle cx="980" cy="250" r="14" fill="none" stroke="#745ac7" stroke-width="2" opacity="0">
@@ -107,13 +107,14 @@
     <text x="980" y="421" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">National High School</text>
     <text x="980" y="446" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Physics Competition</text>
     <text x="980" y="471" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Third Prize</text>
-    <g transform="translate(980 510)">
+    <g transform="translate(980 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0.96s" repeatCount="indefinite"/>
       <circle r="8" fill="#a47759" stroke="#cfaa91" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#cfaa91" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="1.42s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">3</text>
-    </g>
+    </g></g>
     <circle cx="1190" cy="250" r="13" fill="#f6f9fc" stroke="#745ac7" stroke-width="3"/>
     <circle cx="1190" cy="250" r="5" fill="#745ac7"/>
     <circle cx="1190" cy="250" r="14" fill="none" stroke="#745ac7" stroke-width="2" opacity="0">
@@ -134,13 +135,14 @@
     <text x="1190" y="421" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">National College</text>
     <text x="1190" y="446" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Math Competition</text>
     <text x="1190" y="471" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Third Prize</text>
-    <g transform="translate(1190 510)">
+    <g transform="translate(1190 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="1.44s" repeatCount="indefinite"/>
       <circle r="8" fill="#a47759" stroke="#cfaa91" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#cfaa91" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="1.9s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">3</text>
-    </g>
+    </g></g>
     <circle cx="1400" cy="250" r="13" fill="#f6f9fc" stroke="#745ac7" stroke-width="3"/>
     <circle cx="1400" cy="250" r="5" fill="#745ac7"/>
     <circle cx="1400" cy="250" r="14" fill="none" stroke="#745ac7" stroke-width="2" opacity="0">
@@ -162,13 +164,14 @@
     <text x="1400" y="437" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Innovative Application</text>
     <text x="1400" y="462" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Skills Competition</text>
     <text x="1400" y="487" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Second Prize</text>
-    <g transform="translate(1400 510)">
+    <g transform="translate(1400 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="1.92s" repeatCount="indefinite"/>
       <circle r="8" fill="#9aa8b5" stroke="#d6dfe6" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#d6dfe6" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="2.38s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">2</text>
-    </g>
+    </g></g>
     <circle cx="1600" cy="250" r="13" fill="#f6f9fc" stroke="#745ac7" stroke-width="3"/>
     <circle cx="1600" cy="250" r="5" fill="#745ac7"/>
     <circle cx="1600" cy="250" r="14" fill="none" stroke="#745ac7" stroke-width="2" opacity="0">
@@ -190,12 +193,13 @@
     <text x="1600" y="437" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">College AI Operator</text>
     <text x="1600" y="462" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">Development Challenge</text>
     <text x="1600" y="487" text-anchor="middle" fill="#1d2b43" font-size="15" font-weight="600">First Prize</text>
-    <g transform="translate(1600 510)">
+    <g transform="translate(1600 510)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="2.4s" repeatCount="indefinite"/>
       <circle r="8" fill="#bc954f" stroke="#ecd496" stroke-width="1.4"/>
       <circle r="10" fill="none" stroke="#ecd496" stroke-width="1.5" opacity="0">
         <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="2.86s" repeatCount="indefinite"/>
       </circle>
       <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">1</text>
-    </g>
+    </g></g>
   </g>
 </svg>

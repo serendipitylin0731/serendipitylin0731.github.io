@@ -19,17 +19,11 @@
     <path d="M490 24v10m0 124v10m-72-72h10m124 0h10M139 179l12-6m-2 15 18-9"/>
     <path d="M25 222l62-31h63m393 52 51-18h46m-119 38 54-18h65" stroke-width="1.4"/>
   </g>
-  <path d="M-10 327c149-45 232-104 311-121 110-23 176 41 345-38" fill="none" stroke="#c3ffeb" stroke-width="3" stroke-linecap="round" stroke-dasharray="39 700">
-    <animate attributeName="stroke-dashoffset" values="39;-710" dur="4.7s" repeatCount="indefinite"/>
-  </path>
   <g fill="#a9fff0" opacity="0">
     <path d="M-9-2h15l4 2-4 2H-9z"/>
     <animateMotion path="M-10 342c149-45 232-104 311-121 110-23 176 41 345-38" rotate="auto" dur="4.7s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.87;1" dur="4.7s" repeatCount="indefinite"/>
   </g>
-  <path d="M73 319c101-41 181-88 229-98m43-7c67-2 124 26 185 7" fill="none" stroke="#aaffee" stroke-opacity=".68" stroke-width="2" stroke-dasharray="14 25">
-    <animate attributeName="stroke-dashoffset" values="0;-78" dur="4.7s" repeatCount="indefinite"/>
-  </path>
   <g transform="translate(350 92)" stroke-width="1.4" fill="none">
     <circle cx="112" cy="73" r="7" stroke="#cab8fd" opacity="0">
       <animate attributeName="r" values="6;14" dur="3.9s" repeatCount="indefinite"/>
@@ -39,5 +33,25 @@
       <animate attributeName="r" values="6;14" dur="3.9s" begin="1.9s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.12;.52;1" dur="3.9s" begin="1.9s" repeatCount="indefinite"/>
     </circle>
+  </g>
+  <g transform="translate(350 92)" fill="#acffed">
+    <path d="M25 75h4v16h-4zM19 81h16v4H19z" opacity="0">
+      <animate attributeName="opacity" values="0;.83;.3;0;0" keyTimes="0;.12;.24;.32;1" begin="-.9s" dur="4.7s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g transform="translate(52 157)">
+    <rect width="102" height="25" rx="10" fill="#0f2037" stroke="#9acfe3" stroke-opacity=".45"/>
+    <g fill="#93ecd7">
+      <rect x="12" y="8" width="16" height="9" rx="3"/>
+      <rect x="34" y="8" width="16" height="9" rx="3" opacity=".36">
+        <animate attributeName="opacity" values=".3;.3;1;1;.3" keyTimes="0;.25;.34;.83;1" dur="4.7s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="56" y="8" width="16" height="9" rx="3" opacity=".26">
+        <animate attributeName="opacity" values=".2;.2;1;1;.2" keyTimes="0;.46;.53;.83;1" dur="4.7s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="78" y="8" width="12" height="9" rx="3" opacity=".2">
+        <animate attributeName="opacity" values=".18;.18;1;.18" keyTimes="0;.65;.77;1" dur="4.7s" repeatCount="indefinite"/>
+      </rect>
+    </g>
   </g>
 </svg>
