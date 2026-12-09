@@ -334,13 +334,12 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'carousel-dot';
-      button.addEventListener('click', () => { lastAdvance = Date.now(); show(index); });
+      button.addEventListener('click', () => select(index));
       dots.append(button);
       return button;
     });
     let current = 0;
-    let lastAdvance = Date.now();
-    let wasActive = false;
+    let autoplayTimer = 0;
     let touchStart = null;
     let lastWheel = 0;
     function setPreview(button, index, direction) {
@@ -358,6 +357,7 @@
       const direction = index < current ? 'previous' : 'next';
       stage.querySelectorAll('.project-card-snapshot').forEach(element => element.remove());
       const activeCard = cards[current];
+      const nextIndex = (index + cards.length) % cards.length;
       const scroller = carousel.closest('.story-page-scroll');
       if (notify && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
           activeCard.getClientRects().length === 1 && (!scroller || scroller.scrollLeft < 2)) {
@@ -379,7 +379,10 @@
           window.setTimeout(() => snapshot.remove(), 1200);
         }
       }
-      current = (index + cards.length) % cards.length;
+      if (nextIndex !== current && activeCard.contains(document.activeElement)) {
+        viewport.focus({ preventScroll: true });
+      }
+      current = nextIndex;
       cards.forEach((card, i) => {
         card.hidden = i !== current;
         card.inert = i !== current;
@@ -407,10 +410,16 @@
         }
       }
     }
-    function change(direction) {
-      lastAdvance = Date.now();
-      show(current + direction);
+    function restartAutoplay() {
+      clearInterval(autoplayTimer);
+      if (document.hidden || carousel.closest('[hidden], [inert]')) return;
+      autoplayTimer = window.setInterval(() => show(current + 1), 5000);
     }
+    function select(index) {
+      show(index);
+      restartAutoplay();
+    }
+    const change = direction => select(current + direction);
     previousButton.addEventListener('click', () => change(-1));
     nextButton.addEventListener('click', () => change(1));
     left.addEventListener('click', () => change(-1));
@@ -438,26 +447,16 @@
       }
     }, { passive: false });
     new MutationObserver(() => show(current, false)).observe(root, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
-    window.setInterval(() => {
+    // The deck wraps the projects section in its page before DOMContentLoaded.
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new MutationObserver(restartAutoplay);
       const page = carousel.closest('.story-page');
-      const scroller = page && page.querySelector('.story-page-scroll');
-      const active = !!page && page.classList.contains('is-active') && !carousel.closest('[hidden]');
-      if (!active || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        wasActive = false;
-        return;
-      }
-      if (!wasActive) {
-        wasActive = true;
-        lastAdvance = Date.now();
-        return;
-      }
-      const focused = document.activeElement;
-      const keyboardReading = focused && focused.matches(':focus-visible') &&
-        (carousel.contains(focused) || bar.contains(focused));
-      if (keyboardReading || (scroller && (scroller.scrollLeft > 2 || scroller.scrollTop > 8)) || Date.now() - lastAdvance < 5000) return;
-      lastAdvance = Date.now();
-      show(current + 1);
-    }, 1000);
+      const overview = carousel.closest('.project-overview');
+      if (page) observer.observe(page, { attributeFilter: ['inert'] });
+      if (overview) observer.observe(overview, { attributeFilter: ['hidden'] });
+      document.addEventListener('visibilitychange', restartAutoplay);
+      restartAutoplay();
+    }, { once: true });
     show(0, false);
   }
   function setupProjectViews() {

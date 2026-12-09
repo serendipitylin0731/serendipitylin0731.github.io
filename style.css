@@ -764,7 +764,7 @@ html[data-theme="light"]{color-scheme:only light}
 .project-catalog .featured-carousel .project-viewport .project-card{grid-area:1 / 1}
 .project-catalog .featured-carousel .project-viewport .project-card[hidden]{display:flex!important;visibility:hidden}
 .project-catalog .featured-carousel .project-card-snapshot > .project-card{height:100%}
-.project-catalog .featured-carousel .project-preview{top:24px;max-height:calc(100% - 36px)}
+.project-catalog .featured-carousel .project-preview{top:50%;translate:0 -50%;max-height:calc(100% - 36px)}
 .project-catalog .featured-carousel .project-preview img{height:auto;aspect-ratio:5/3;object-fit:contain}
 .project-catalog .featured-carousel .project-art img{object-fit:contain}
 /* Let illustrations retain their full 600 × 360 composition at every width. */
@@ -781,7 +781,6 @@ html[data-theme="light"]{color-scheme:only light}
  .project-gateway .gateway-cover{width:100%;height:auto;margin:0 0 4px;aspect-ratio:5/3}
  .project-gateway .gateway-arrow{right:10px;bottom:17px}
  .project-catalog .featured-carousel .project-stage{padding-block:8px}
- .project-catalog .featured-carousel .project-preview{top:18px}
 }
 /* Repository rows retain a complete illustration alongside the full description. */
 .repository-row{display:grid;grid-template-columns:minmax(180px,28%) minmax(0,1fr);gap:26px;align-items:start}
