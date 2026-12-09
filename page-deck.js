@@ -268,7 +268,7 @@
   function showPage(index, options = {}) {
     if (index < 0 || index >= pages.length) return;
     const destination = pages[index];
-    resetProjectExit();
+    resetBoundaryProgress();
     if (options.target === 'skills') document.getElementById('project-tab-skills')?.click();
     if (index === current) {
       measurePage(destination);
@@ -299,6 +299,7 @@
       : options.fromEnd && direction < 0 ? destination.readCount - 1 : 0;
     readPage(destination, readingIndex, false, false);
     if (options.target) scrollToMobileSection(destination, options.target);
+    else if (options.fromEnd && direction < 0 && verticalReader(destination)) destination.scroller.scrollTo({ left: 0, top: destination.scroller.scrollHeight, behavior: 'auto' });
     writeHash(options.target || destination.id, options.history || 'replace');
     updateLabels(true);
     if (focusWasInside || options.focus) destination.scroller.focus({ preventScroll: true });
@@ -321,45 +322,67 @@
     else showPage(current + direction, { fromEnd: direction < 0 });
   }
 
-  const projectExit = document.createElement('div');
-  projectExit.className = 'project-exit-hint';
-  projectExit.hidden = true;
-  projectExit.innerHTML = '<span></span><div class="project-exit-track"><i></i></div>';
-  main.append(projectExit);
-  let projectExitAmount = 0;
-  let projectExitLast = 0;
-  let projectBottomSince = 0;
-  function projectAtBottom() {
-    const scroller = pages[current].scroller;
-    return pages[current].id === 'projects' && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
+  const boundaryHint = document.createElement('div');
+  boundaryHint.className = 'project-exit-hint';
+  boundaryHint.hidden = true;
+  boundaryHint.innerHTML = '<span></span><div class="project-exit-track"><i></i></div>';
+  main.append(boundaryHint);
+  // Native vertical readers switch sections only after an intentional extra scroll.
+  let edgeAmount = 0;
+  let edgeLast = 0;
+  let edgeSince = 0;
+  let edgeDirection = 0;
+  const verticalReader = page => mobileLayout() || page.id === 'projects';
+  function atReadingEdge(direction) {
+    const page = pages[current];
+    if (!verticalReader(page) || current + direction < 0 || current + direction >= pages.length) return false;
+    const scroller = page.scroller;
+    return direction < 0 ? scroller.scrollTop <= 3
+      : scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
   }
-  function resetProjectExit() {
-    projectExitAmount = 0; projectExitLast = 0; projectBottomSince = 0;
-    projectExit.hidden = true;
+  function resetBoundaryProgress() {
+    edgeAmount = 0; edgeLast = 0; edgeSince = 0; edgeDirection = 0;
+    boundaryHint.hidden = true;
   }
-  function pushProjectExit(amount) {
+  function primeReadingEdge(direction) {
+    if (edgeDirection === direction && edgeSince) return;
+    resetBoundaryProgress(); edgeDirection = direction; edgeSince = performance.now();
+  }
+  function syncReadingEdge() {
+    if (atReadingEdge(-1)) primeReadingEdge(-1);
+    else if (atReadingEdge(1)) primeReadingEdge(1);
+    else resetBoundaryProgress();
+  }
+  function pushReadingEdge(direction, amount) {
     const now = performance.now();
-    if (!projectAtBottom() || amount <= 0 || moving) { resetProjectExit(); return; }
-    if (!projectBottomSince) { projectBottomSince = now; return; }
-    if (now - projectBottomSince < 220) return;
-    if (now - projectExitLast > 1000) projectExitAmount = 0;
-    projectExitLast = now;
-    projectExitAmount += Math.min(amount, 100);
-    projectExit.querySelector('span').textContent = english() ? 'Keep scrolling to Beyond code' : '继续向下，进入代码之外';
-    projectExit.querySelector('i').style.width = `${Math.min(100, projectExitAmount / 2.6)}%`;
-    projectExit.hidden = false;
-    if (projectExitAmount >= 260) { resetProjectExit(); showPage(current + 1, { history: 'replace' }); }
+    if (!atReadingEdge(direction) || amount <= 0 || moving) { resetBoundaryProgress(); return; }
+    primeReadingEdge(direction);
+    if (now - edgeSince < 220) return;
+    if (now - edgeLast > 1000) edgeAmount = 0;
+    edgeLast = now; edgeAmount += Math.min(amount, 100);
+    const destination = nameOf(pages[current + direction]);
+    boundaryHint.querySelector('span').textContent = english()
+      ? `Keep scrolling ${direction < 0 ? 'up' : 'down'} · ${destination}`
+      : `继续向${direction < 0 ? '上' : '下'}，进入${destination}`;
+    boundaryHint.querySelector('i').style.width = `${Math.min(100, edgeAmount / 2.6)}%`;
+    boundaryHint.hidden = false;
+    if (edgeAmount >= 260) {
+      wheelLast = now; wheelDirection = direction; wheelConsumed = true; wheelAmount = 0;
+      resetBoundaryProgress();
+      showPage(current + direction, { history: 'replace', fromEnd: direction < 0 });
+    }
   }
   function handleWheel(event) {
-    if (pages[current].id === 'projects') {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-      if (projectAtBottom() && event.deltaY > 0) {
+    if (verticalReader(pages[current])) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || !event.deltaY) return;
+      initialAnchorPending = false;
+      const direction = Math.sign(event.deltaY);
+      if (atReadingEdge(direction)) {
         event.preventDefault();
-        pushProjectExit(event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pages[current].scroller.clientHeight : 1));
-      } else resetProjectExit();
+        pushReadingEdge(direction, Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pages[current].scroller.clientHeight : 1));
+      } else resetBoundaryProgress();
       return;
     }
-    if (mobileLayout()) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || !event.deltaY) return;
     initialAnchorPending = false;
     event.preventDefault();
@@ -386,7 +409,7 @@
     const source = object || event.target;
     const locked = Boolean(source && source.closest && source.closest('.project-carousel, .timeline-frame, .project-tabs, .beyond-tabs, .main-nav'));
     touch = { x: point.clientX, y: point.clientY, object, timeline, locked,
-      projectBottom: projectAtBottom(), pageTop: pages[current].scroller.scrollTop, left: timeline ? timeline.scrollLeft : 0 };
+      readingStart: atReadingEdge(-1), readingEnd: atReadingEdge(1), pageTop: pages[current].scroller.scrollTop, left: timeline ? timeline.scrollLeft : 0 };
   }
 
   function moveEmbeddedTouch(event) {
@@ -408,9 +431,15 @@
     const dx = event.changedTouches[0].clientX - touch.x;
     const dy = event.changedTouches[0].clientY - touch.y;
     const locked = touch.locked;
-    const startedAtBottom = touch.projectBottom;
+    const startedAtTop = touch.readingStart;
+    const startedAtBottom = touch.readingEnd;
     touch = null;
-    if (pages[current].id === 'projects' && startedAtBottom && dy < -45 && Math.abs(dy) > Math.abs(dx) * 1.35) { pushProjectExit(-dy); return; }
+    if (verticalReader(pages[current]) && Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.35) {
+      const direction = dy < 0 ? 1 : -1;
+      if (direction < 0 ? startedAtTop : startedAtBottom) pushReadingEdge(direction, Math.abs(dy));
+      else resetBoundaryProgress();
+      return;
+    }
     if (mobileLayout() || pages[current].id === 'projects') {
       if (!locked && !moving && Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.35) showPage(current + (dx < 0 ? 1 : -1), { history: 'replace' });
     } else if (!moving && Math.abs(dy) > 75 && Math.abs(dy) > Math.abs(dx) * 1.35) advance(dy < 0 ? 1 : -1);
@@ -422,9 +451,9 @@
     if (!embedded || !embedded.documentElement || embedded.documentElement.dataset.deckBound === 'true') return;
     embedded.documentElement.dataset.deckBound = 'true';
     embedded.addEventListener('wheel', event => {
-      if (mobileLayout() && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        event.preventDefault();
-        pages[current].scroller.scrollBy({ top: event.deltaY, behavior: 'auto' });
+      if (verticalReader(pages[current]) && !event.ctrlKey && !event.metaKey && !event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        if (atReadingEdge(Math.sign(event.deltaY))) handleWheel(event);
+        else { event.preventDefault(); pages[current].scroller.scrollBy({ top: event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pages[current].scroller.clientHeight : 1), behavior: 'auto' }); }
       } else handleWheel(event);
     }, { passive: false });
     embedded.addEventListener('touchstart', event => startTouch(event, object), { passive: true });
@@ -438,7 +467,7 @@
     setAvailable(page, index === current);
     page.scroller.addEventListener('scroll', () => {
       if (mobileLayout() || page.id === 'projects') {
-        if (index === current && page.id === 'projects') { if (projectAtBottom()) { if (!projectBottomSince) projectBottomSince = performance.now(); } else resetProjectExit(); }
+        if (index === current) syncReadingEdge();
         if (index === current) updateLabels();
         return;
       }
