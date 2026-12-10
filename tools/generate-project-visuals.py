@@ -23,6 +23,8 @@ ACCENTS = {
     "rail": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
     "cp-tester": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
     "sunson-oj": (("#f2bc65", "#5de4c7"), ("#a45e19", "#167c74")),
+    "yunxi-gaming": (("#5de4c7", "#f2bc65"), ("#167c74", "#9b5618")),
+    "desktop-pet": (("#f6a9bc", "#b8a4fc"), ("#a94f71", "#674aa7")),
     "evidenceflow": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
     "canvas-helper": (("#5de4c7", "#a78bfa"), ("#167c74", "#7555b9")),
     "shizi": (("#5de4c7", "#59d4e7"), ("#167c74", "#147e96")),
@@ -644,6 +646,92 @@ def scene_sunson_oj(p, a, b):
     return "\n".join(parts)
 
 
+def scene_yunxi(p, a, b):
+    parts = [
+        text(73, 120, "QQ SPEED MOBILE / TEAM DASHBOARD", p["muted"], 10, 700, spacing=1),
+        rect(73, 135, 212, 137, p["sub"], stroke=p["stroke"]),
+        text(88, 156, "TRACK DRAW", a, 11, 800),
+        f'<path d="M102 217q44-48 82-24t64-23" fill="none" stroke="{p["soft"]}" stroke-width="14" stroke-linecap="round"/>',
+        f'<path d="M102 217q44-48 82-24t64-23" fill="none" stroke="{a}" stroke-width="2" stroke-dasharray="3 5"/>',
+        f'<circle cx="248" cy="170" r="4" fill="{b}"/>',
+        rect(87, 230, 184, 27, p["panel"], rx=6),
+        f'<clipPath id="track-draw">{rect(87, 230, 184, 27, "white", rx=6)}</clipPath>',
+        '<g clip-path="url(#track-draw)"><g>'
+        + move("translate", "0 0;0 -27;0 -54;0 -54;0 -81", "0;.12;.24;.88;1", 6.8)
+        + "".join(text(101, 248 + i * 27, name, color, 10, 800)
+                  for i, (name, color) in enumerate((("DRAWING", p["muted"]), ("TRACK 02", p["text"]),
+                                                   ("TRACK 03 / SELECTED", a), ("DRAWING", p["muted"]))))
+        + '</g></g>',
+        rect(300, 135, 227, 137, p["sub"], stroke=p["stroke"]),
+        text(316, 156, "MATCH SCORE", p["muted"], 10, 700),
+        text(325, 182, "TEAM A", a, 9, 800),
+        text(467, 182, "TEAM B", b, 9, 800),
+        text(490, 213, "03", b, 24, 800, anchor="middle"),
+        text(413, 209, ":", p["muted"], 16, 800, anchor="middle"),
+        f'<g>{animate("opacity", "1;0;0;1", "0;.44;.95;1", 6.8, discrete=True)}'
+        f'{text(348, 213, "04", a, 24, 800, anchor="middle")}</g>',
+        f'<g opacity="0">{animate("opacity", "0;1;1;0", "0;.44;.95;1", 6.8, discrete=True)}'
+        f'{text(348, 213, "05", a, 24, 800, anchor="middle")}</g>',
+        rect(316, 229, 196, 29, p["panel"], rx=6),
+        f'<g opacity="0">{move("translate", "0 7;0 7;0 0;0 0;0 7", "0;.50;.59;.92;1", 6.8)}'
+        f'{animate("opacity", "0;0;1;1;0", "0;.50;.59;.92;1", 6.8)}'
+        f'{rect(321, 233, 186, 21, b, rx=5, opacity=".2")}'
+        f'{text(414, 247, "PNG RACE REPORT", b, 10, 800, anchor="middle")}</g>',
+        text(73, 295, "ROSTER REVIEW  /  WEEKLY CHALLENGES  /  TRACK LIBRARY", p["muted"], 10, 700),
+    ]
+    return "\n".join(parts)
+
+
+def scene_desktop_pet(p, a, b):
+    skin = "#ffcbb5"
+    hair = "#513b51"
+    parts = [
+        text(73, 120, "PORTRAIT / ANIMATE / DEPLOY", p["muted"], 10, 700, spacing=1),
+        rect(73, 135, 130, 137, p["sub"], stroke=p["stroke"]),
+        rect(220, 135, 153, 137, p["sub"], stroke=p["stroke"]),
+        rect(390, 135, 137, 137, p["sub"], stroke=p["stroke"]),
+        text(88, 155, "PORTRAIT", a, 10, 800),
+        text(236, 155, "ACTION FRAMES", b, 10, 800),
+        text(406, 155, "DESKTOP PET", a, 10, 800),
+        rect(89, 171, 98, 71, p["panel"], rx=6),
+        f'<path d="M109 235q4-21 29-21t30 21z" fill="{b}" opacity=".7"/>',
+        f'<circle cx="139" cy="198" r="17" fill="{skin}"/>',
+        f'<path d="M122 198q-4-14 8-18 15-9 24 3l3 13q-10-2-17-10-6 10-18 12z" fill="{hair}"/>',
+        text(137, 257, "PHOTO", p["muted"], 9, 700, anchor="middle"),
+    ]
+    for i, x in enumerate((236, 278, 320)):
+        parts.extend([
+            rect(x, 177, 36, 50, p["panel"], rx=5),
+            f'<circle cx="{x + 18}" cy="194" r="9" fill="{skin}"/>',
+            f'<path d="M{x + 11} 210h14" stroke="{b}" stroke-width="8" stroke-linecap="round"/>',
+            f'<path d="M{x + 25} 209l6 {-2 - i * 5}" stroke="{a}" stroke-width="3" stroke-linecap="round"/>',
+        ])
+    parts.extend([
+        rect(236, 177, 36, 50, a, rx=5, opacity=".18",
+             motion=animate("x", "236;278;320;278;236;236", "0;.17;.34;.51;.68;1", 4.8, -.4, discrete=True)),
+        rect(236, 235, 120, 3, p["stroke"], rx=1.5),
+        rect(236, 232, 3, 9, a, rx=1.5,
+             motion=animate("x", "236;278;320;278;236;236", "0;.17;.34;.51;.68;1", 4.8, -.4, discrete=True)),
+        text(294, 257, "WAVE / PNG", p["muted"], 9, 700, anchor="middle"),
+        rect(405, 167, 106, 89, p["panel"], rx=7),
+        f'<ellipse cx="458" cy="236" rx="27" ry="4" fill="{p["stroke"]}" opacity=".48"/>',
+        f'<path d="M440 229q0-20 18-20t18 20z" fill="{b}"/>',
+        f'<path d="M446 229h7m10 0h7" stroke="{hair}" stroke-width="5" stroke-linecap="round"/>',
+        f'<g>{move("rotate", "0 472 218;-54 472 218;-32 472 218;-61 472 218;-34 472 218;0 472 218;0 472 218", "0;.14;.24;.34;.46;.65;1", 4.8, -.4)}'
+        f'<path d="M471 218l13 2" stroke="{b}" stroke-width="7" stroke-linecap="round"/>'
+        f'<circle cx="487" cy="220" r="4.3" fill="{skin}"/></g>',
+        f'<circle cx="458" cy="194" r="20" fill="{skin}"/>',
+        f'<path d="M438 195q-5-15 7-21 19-9 30 5l3 13q-9-1-16-10-9 10-24 13z" fill="{hair}"/>',
+        f'<path d="M451 197h.5m12 0h.5" stroke="{hair}" stroke-width="3" stroke-linecap="round"/>',
+        f'<path d="M455 204q3 3 6 0" fill="none" stroke="{hair}" stroke-width="1.3" stroke-linecap="round"/>',
+        f'<circle cx="446" cy="202" r="2.2" fill="{a}" opacity=".75"/><circle cx="469" cy="202" r="2.2" fill="{a}" opacity=".75"/>',
+        line(408, 244, 508, 244, p["stroke"], 1),
+        f'<circle cx="502" cy="250" r="2" fill="{a}"/>',
+        text(73, 295, "YINGPET STUDIO  /  OUTFIT CHANGES  /  WINDOWS TRAY", p["muted"], 10, 700),
+    ])
+    return "\n".join(parts)
+
+
 def scene_evidenceflow(p, a, b):
     parts = [
         text(73, 122, "RECORD / TRANSCRIBE / SUMMARIZE", p["muted"], 10, 700, spacing=1),
@@ -669,6 +757,8 @@ SCENES = {
     "rail": ("Trajectory railway planner", "Direct and connecting 12306 routes with ordered stops.", "TRAJECTORY / 12306", scene_rail),
     "cp-tester": ("CP Tester local judge", "C++ sample code with three local test results.", "CP TESTER / LOCAL JUDGE", scene_cp),
     "sunson-oj": ("Sunson Online Judge", "Classroom problems, Python submissions, and test-case results.", "SUNSON / SPARK OJ", scene_sunson_oj),
+    "yunxi-gaming": ("YunXi Gaming", "A QQ Speed Mobile team dashboard with a track draw, match score, and race report.", "YUNXI GAMING", scene_yunxi),
+    "desktop-pet": ("YingPet Studio", "A portrait becomes action frames and a waving Windows desktop pet.", "YINGPET STUDIO", scene_desktop_pet),
     "evidenceflow": ("EvidenceFlow", "Meeting audio, transcription, and AI minutes.", "EVIDENCEFLOW / MEETINGS", scene_evidenceflow),
     "canvas-helper": ("Canvas Helper for SJTU", "Course tasks, weekly timetable, grades, and AI assistance.", "CANVAS HELPER / SJTU", scene_canvas_helper),
     "shizi": ("Shizi", "Image text recognition, editing, and document export.", "SHIZI / OCR", scene_shizi),

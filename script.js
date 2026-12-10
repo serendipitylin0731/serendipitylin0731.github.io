@@ -67,6 +67,8 @@
       shizi: 'Shizi: image text recognition and document export',
       'canvas-helper': 'Canvas Helper: course tasks, weekly timetable, and academic grades',
       'sunson-oj': 'Sunson Online Judge: problem bank, submissions, and test-case judging',
+      'yunxi-gaming': 'YunXi Gaming team dashboard with a track draw, match scores, and a race report',
+      'desktop-pet': 'YingPet Studio with an imported portrait, action frames, and a waving desktop pet',
       evidenceflow: 'EvidenceFlow: meeting recordings, transcripts, and AI minutes',
       zhiye: 'Zhiye: course materials, search and source-linked answers',
       'apk-preview': 'APK Preview: APK installation and phone or tablet preview in VS Code',
@@ -90,6 +92,8 @@
       shizi: '拾字：图片文字识别与文档导出',
       'canvas-helper': 'Canvas Helper：课程待办、周课表与教务成绩',
       'sunson-oj': '星火 OJ：题库、代码提交与测试点评测',
+      'yunxi-gaming': '云曦车队的赛道抽图、赛事计分和战报预览',
+      'desktop-pet': '宠映工坊从人物照片生成动作帧，桌宠在桌面挥手',
       evidenceflow: 'EvidenceFlow：会议录音、转写和 AI 纪要',
       zhiye: '知页：课程资料、检索与带来源的问答',
       'apk-preview': 'APK Preview：在 VS Code 中安装 APK 并预览手机和平板布局',
@@ -139,6 +143,8 @@
     let height = 0;
     let frame = 0;
     let lastFrame = 0;
+    let meteor = null;
+    let nextMeteorAt = 0;
     const pointer = { active: false, x: 0, y: 0 };
     const influenceRadius = 260;
 
@@ -172,6 +178,64 @@
       bind();
     });
 
+    function updateMeteor(now, elapsed) {
+      if (!nextMeteorAt) nextMeteorAt = now + 900 + Math.random() * 1700;
+      if (now >= nextMeteorAt) {
+        const angle = .34 + Math.random() * .48;
+        const scale = Math.min(1, Math.max(.55, width / 800));
+        const duration = 640 + Math.random() * 420;
+        const speed = (.28 + Math.random() * .22) * scale;
+        const direction = Math.random() < .78 ? 1 : -1;
+        meteor = {
+          x: width * (.18 + Math.random() * .55), y: height * (.08 + Math.random() * .43),
+          vx: Math.cos(angle) * speed * direction, vy: Math.sin(angle) * speed,
+          length: (72 + Math.random() * 78) * scale,
+          radius: (1.1 + Math.random() * .65) * scale,
+          age: 0, duration
+        };
+        nextMeteorAt = now + 3200 + Math.random() * 5900;
+      }
+      if (!meteor) return;
+      meteor.age += elapsed;
+      if (meteor.age >= meteor.duration) meteor = null;
+    }
+
+    function drawMeteor(light) {
+      if (!meteor) return;
+      const { x, y, vx, vy, length, radius, age, duration } = meteor;
+      const progress = age / duration;
+      const headX = x + vx * age;
+      const headY = y + vy * age;
+      const tail = length * Math.min(1, progress / .25) * (1 - progress * .28);
+      const speed = Math.hypot(vx, vy);
+      const tailX = headX - vx / speed * tail;
+      const tailY = headY - vy / speed * tail;
+      const opacity = Math.pow(Math.sin(progress * Math.PI), .8);
+      const core = light ? '42,105,143' : '222,255,247';
+      const tint = light ? '108,80,179' : '125,108,241';
+      const trail = context.createLinearGradient(tailX, tailY, headX, headY);
+      trail.addColorStop(0, `rgba(${tint},0)`);
+      trail.addColorStop(.72, `rgba(${tint},.55)`);
+      trail.addColorStop(1, `rgba(${core},.94)`);
+      context.save();
+      context.globalAlpha = opacity * .23;
+      context.strokeStyle = trail;
+      context.lineCap = 'round';
+      context.lineWidth = radius * 4;
+      context.beginPath();
+      context.moveTo(tailX, tailY);
+      context.lineTo(headX, headY);
+      context.stroke();
+      context.globalAlpha = opacity;
+      context.lineWidth = radius;
+      context.stroke();
+      context.fillStyle = `rgb(${core})`;
+      context.beginPath();
+      context.arc(headX, headY, radius * .85, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    }
+
     function draw() {
       context.clearRect(0, 0, width, height);
       const light = currentTheme() === 'light';
@@ -193,6 +257,7 @@
         context.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
         context.fill();
       }
+      drawMeteor(light);
     }
     function resize() {
       const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -207,6 +272,10 @@
           dot.x *= scaleX; dot.homeX *= scaleX;
           dot.y *= scaleY; dot.homeY *= scaleY;
         });
+        if (meteor) {
+          meteor.x = (meteor.x + meteor.vx * meteor.age) * scaleX - meteor.vx * meteor.age;
+          meteor.y = (meteor.y + meteor.vy * meteor.age) * scaleY - meteor.vy * meteor.age;
+        }
       }
       const pixelWidth = Math.round(width * ratio);
       const pixelHeight = Math.round(height * ratio);
@@ -274,6 +343,7 @@
         dot.y = Math.max(0, Math.min(height, dot.y + dot.vy * step));
         dot.phase += .012 * step;
       }
+      updateMeteor(now, step * 16.67);
       draw();
       frame = requestAnimationFrame(animate);
     }
@@ -281,12 +351,20 @@
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       lastFrame = 0;
+      meteor = null;
+      nextMeteorAt = 0;
       resize();
       animate();
     }
     addEventListener('resize', resize);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+      if (document.hidden && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        lastFrame = 0;
+        meteor = null;
+        nextMeteorAt = 0;
+      }
       else if (!document.hidden && !frame) animate();
     });
     motion.addEventListener('change', restart);
@@ -482,7 +560,7 @@
     featured.dataset.labelZh = '代表项目轮播';
     featured.dataset.labelEn = 'Featured projects carousel';
     featured.innerHTML = '<div class="carousel-bar"><p><span data-lang="zh">精选 / FEATURED</span><span data-lang="en">SELECTED / FEATURED</span></p></div><div class="project-viewport" tabindex="0"><div class="project-track"></div></div>';
-    ['sunson-oj', 'canvas-helper', 'markdown', 'rail', 'cp-tester'].forEach(asset => {
+    ['yunxi-gaming', 'desktop-pet', 'sunson-oj', 'canvas-helper', 'markdown', 'rail'].forEach(asset => {
       const card = cards.find(card => card.querySelector(`[data-asset="${asset}"]`));
       if (card) { const clone = card.cloneNode(true); clone.querySelector('.project-number')?.remove(); featured.querySelector('.project-track').append(clone); }
     });

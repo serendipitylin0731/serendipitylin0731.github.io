@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>:root { color-scheme: only dark; }</style>
+  <title id="title">YingPet Studio</title>
+  <desc id="desc">A portrait becomes action frames and a waving Windows desktop pet.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6a9bc"/><stop offset="1" stop-color="#b8a4fc"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f6a9bc" stop-opacity=".17"/><stop offset="1" stop-color="#f6a9bc" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+  </defs>
+  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
+  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
+  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
+  <text x="79" y="75" fill="#f6a9bc" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
+  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">YINGPET STUDIO</text>
+  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
+  <circle cx="535" cy="72" r="4" fill="#f6a9bc"/>
+  <text x="73" y="120" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">PORTRAIT / ANIMATE / DEPLOY</text>
+<rect x="73" y="135" width="130" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
+<rect x="220" y="135" width="153" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
+<rect x="390" y="135" width="137" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
+<text x="88" y="155" fill="#f6a9bc" font-family="monospace" font-size="10" font-weight="800">PORTRAIT</text>
+<text x="236" y="155" fill="#b8a4fc" font-family="monospace" font-size="10" font-weight="800">ACTION FRAMES</text>
+<text x="406" y="155" fill="#f6a9bc" font-family="monospace" font-size="10" font-weight="800">DESKTOP PET</text>
+<rect x="89" y="171" width="98" height="71" rx="6" fill="#152238"/>
+<path d="M109 235q4-21 29-21t30 21z" fill="#b8a4fc" opacity=".7"/>
+<circle cx="139" cy="198" r="17" fill="#ffcbb5"/>
+<path d="M122 198q-4-14 8-18 15-9 24 3l3 13q-10-2-17-10-6 10-18 12z" fill="#513b51"/>
+<text x="137" y="257" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">PHOTO</text>
+<rect x="236" y="177" width="36" height="50" rx="5" fill="#152238"/>
+<circle cx="254" cy="194" r="9" fill="#ffcbb5"/>
+<path d="M247 210h14" stroke="#b8a4fc" stroke-width="8" stroke-linecap="round"/>
+<path d="M261 209l6 -2" stroke="#f6a9bc" stroke-width="3" stroke-linecap="round"/>
+<rect x="278" y="177" width="36" height="50" rx="5" fill="#152238"/>
+<circle cx="296" cy="194" r="9" fill="#ffcbb5"/>
+<path d="M289 210h14" stroke="#b8a4fc" stroke-width="8" stroke-linecap="round"/>
+<path d="M303 209l6 -7" stroke="#f6a9bc" stroke-width="3" stroke-linecap="round"/>
+<rect x="320" y="177" width="36" height="50" rx="5" fill="#152238"/>
+<circle cx="338" cy="194" r="9" fill="#ffcbb5"/>
+<path d="M331 210h14" stroke="#b8a4fc" stroke-width="8" stroke-linecap="round"/>
+<path d="M345 209l6 -12" stroke="#f6a9bc" stroke-width="3" stroke-linecap="round"/>
+<rect x="236" y="177" width="36" height="50" rx="5" fill="#f6a9bc" opacity=".18"><animate attributeName="x" values="236;278;320;278;236;236" keyTimes="0;.17;.34;.51;.68;1" dur="4.8s" begin="-0.4s" repeatCount="indefinite" calcMode="discrete"/></rect>
+<rect x="236" y="235" width="120" height="3" rx="1.5" fill="#4b607c"/>
+<rect x="236" y="232" width="3" height="9" rx="1.5" fill="#f6a9bc"><animate attributeName="x" values="236;278;320;278;236;236" keyTimes="0;.17;.34;.51;.68;1" dur="4.8s" begin="-0.4s" repeatCount="indefinite" calcMode="discrete"/></rect>
+<text x="294" y="257" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">WAVE / PNG</text>
+<rect x="405" y="167" width="106" height="89" rx="7" fill="#152238"/>
+<ellipse cx="458" cy="236" rx="27" ry="4" fill="#4b607c" opacity=".48"/>
+<path d="M440 229q0-20 18-20t18 20z" fill="#b8a4fc"/>
+<path d="M446 229h7m10 0h7" stroke="#513b51" stroke-width="5" stroke-linecap="round"/>
+<g><animateTransform attributeName="transform" type="rotate" values="0 472 218;-54 472 218;-32 472 218;-61 472 218;-34 472 218;0 472 218;0 472 218" keyTimes="0;.14;.24;.34;.46;.65;1" dur="4.8s" begin="-0.4s" repeatCount="indefinite"/><path d="M471 218l13 2" stroke="#b8a4fc" stroke-width="7" stroke-linecap="round"/><circle cx="487" cy="220" r="4.3" fill="#ffcbb5"/></g>
+<circle cx="458" cy="194" r="20" fill="#ffcbb5"/>
+<path d="M438 195q-5-15 7-21 19-9 30 5l3 13q-9-1-16-10-9 10-24 13z" fill="#513b51"/>
+<path d="M451 197h.5m12 0h.5" stroke="#513b51" stroke-width="3" stroke-linecap="round"/>
+<path d="M455 204q3 3 6 0" fill="none" stroke="#513b51" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="446" cy="202" r="2.2" fill="#f6a9bc" opacity=".75"/><circle cx="469" cy="202" r="2.2" fill="#f6a9bc" opacity=".75"/>
+<path d="M408 244L508 244" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round"/>
+<circle cx="502" cy="250" r="2" fill="#f6a9bc"/>
+<text x="73" y="295" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">YINGPET STUDIO  /  OUTFIT CHANGES  /  WINDOWS TRAY</text>
+</svg>
