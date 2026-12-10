@@ -179,38 +179,41 @@
     });
 
     function updateMeteor(now, elapsed) {
-      if (!nextMeteorAt) nextMeteorAt = now + 900 + Math.random() * 1700;
-      if (now >= nextMeteorAt) {
-        const angle = .34 + Math.random() * .48;
-        const scale = Math.min(1, Math.max(.55, width / 800));
-        const duration = 640 + Math.random() * 420;
-        const speed = (.28 + Math.random() * .22) * scale;
-        const direction = Math.random() < .78 ? 1 : -1;
+      if (!meteor) {
+        if (!nextMeteorAt) nextMeteorAt = now + 900 + Math.random() * 1700;
+        if (now < nextMeteorAt) return;
+        const padding = 12;
+        const fromLeft = Math.random() < .68;
+        const x = fromLeft ? -padding : width + padding;
+        const y = height * (.12 + Math.random() * .31);
+        const dx = width + 2 * padding;
+        const dy = height * (.56 + Math.random() * .29) - y;
+        const distance = Math.hypot(dx, dy);
+        const scale = Math.min(1.25, Math.max(.65, Math.min(width, height) / 700));
         meteor = {
-          x: width * (.18 + Math.random() * .55), y: height * (.08 + Math.random() * .43),
-          vx: Math.cos(angle) * speed * direction, vy: Math.sin(angle) * speed,
+          x, y, dx: (fromLeft ? dx : -dx) / distance, dy: dy / distance,
+          speed: (.18 + Math.random() * .09) * scale,
           length: (72 + Math.random() * 78) * scale,
           radius: (1.1 + Math.random() * .65) * scale,
-          age: 0, duration
+          opacity: .72 + Math.random() * .23
         };
-        nextMeteorAt = now + 3200 + Math.random() * 5900;
       }
-      if (!meteor) return;
-      meteor.age += elapsed;
-      if (meteor.age >= meteor.duration) meteor = null;
+      const { dx, dy, speed, length, radius } = meteor;
+      meteor.x += dx * speed * elapsed;
+      meteor.y += dy * speed * elapsed;
+      const tailX = meteor.x - dx * length;
+      // Keep drawing after the head exits until the trail and its glow have cleared the edge.
+      if (dx > 0 ? tailX > width + radius * 2 : tailX < -radius * 2) {
+        meteor = null;
+        nextMeteorAt = now + 1400 + Math.random() * 4200;
+      }
     }
 
     function drawMeteor(light) {
       if (!meteor) return;
-      const { x, y, vx, vy, length, radius, age, duration } = meteor;
-      const progress = age / duration;
-      const headX = x + vx * age;
-      const headY = y + vy * age;
-      const tail = length * Math.min(1, progress / .25) * (1 - progress * .28);
-      const speed = Math.hypot(vx, vy);
-      const tailX = headX - vx / speed * tail;
-      const tailY = headY - vy / speed * tail;
-      const opacity = Math.pow(Math.sin(progress * Math.PI), .8);
+      const { x: headX, y: headY, dx, dy, length, radius, opacity } = meteor;
+      const tailX = headX - dx * length;
+      const tailY = headY - dy * length;
       const core = light ? '42,105,143' : '222,255,247';
       const tint = light ? '108,80,179' : '125,108,241';
       const trail = context.createLinearGradient(tailX, tailY, headX, headY);
@@ -273,8 +276,13 @@
           dot.y *= scaleY; dot.homeY *= scaleY;
         });
         if (meteor) {
-          meteor.x = (meteor.x + meteor.vx * meteor.age) * scaleX - meteor.vx * meteor.age;
-          meteor.y = (meteor.y + meteor.vy * meteor.age) * scaleY - meteor.vy * meteor.age;
+          meteor.x *= scaleX;
+          meteor.y *= scaleY;
+          const dx = meteor.dx * scaleX;
+          const dy = meteor.dy * scaleY;
+          const distance = Math.hypot(dx, dy);
+          meteor.dx = dx / distance;
+          meteor.dy = dy / distance;
         }
       }
       const pixelWidth = Math.round(width * ratio);
