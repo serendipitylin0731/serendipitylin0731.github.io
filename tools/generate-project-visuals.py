@@ -23,6 +23,8 @@ ACCENTS = {
     "rail": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
     "cp-tester": (("#a78bfa", "#5de4c7"), ("#7555b9", "#167c74")),
     "sunson-oj": (("#f2bc65", "#5de4c7"), ("#a45e19", "#167c74")),
+    "canvas-yearly-report": (("#78e6cf", "#f2bc65"), ("#167c74", "#995515")),
+    "yanglegeyang": (("#f8bf83", "#baadf9"), ("#97521d", "#674ba6")),
     "yunxi-gaming": (("#5de4c7", "#f2bc65"), ("#167c74", "#9b5618")),
     "desktop-pet": (("#f6a9bc", "#b8a4fc"), ("#a94f71", "#674aa7")),
     "evidenceflow": (("#59d4e7", "#a78bfa"), ("#147e96", "#7555b9")),
@@ -753,7 +755,56 @@ def scene_evidenceflow(p, a, b):
     return "\n".join(parts)
 
 
+def scene_canvas_yearly_report(p, a, b):
+    route = "M105 230H163V191H225V158H278"
+    return "\n".join([
+        text(73, 121, "SJTU / CANVAS YEAR IN REVIEW", p["muted"], 10, 700, spacing=1),
+        rect(73, 135, 233, 137, p["sub"], stroke=p["stroke"]),
+        rect(99, 151, 42, 38, p["soft"], rx=3),
+        rect(178, 207, 52, 35, p["soft"], rx=3),
+        rect(246, 181, 34, 59, p["soft"], rx=3),
+        f'<path d="{route}" fill="none" stroke="{a}" stroke-width="2.4" stroke-linejoin="round"/>',
+        f'<circle cx="105" cy="230" r="4" fill="{a}"/><circle cx="225" cy="191" r="4" fill="{a}"/><circle cx="278" cy="158" r="4" fill="{b}"/>',
+        f'<g><animateMotion path="{route}" keyPoints="0;0;.54;.54;1;1" keyTimes="0;.07;.36;.48;.72;1" calcMode="linear" dur="7s" repeatCount="indefinite"/>'
+        f'<circle r="7" fill="{b}" opacity=".28"/><circle r="3.2" fill="{b}"/></g>',
+        text(89, 259, "CAMPUS ROUTE", p["muted"], 9, 700),
+        rect(322, 135, 205, 137, p["sub"], stroke=p["stroke"]),
+        text(338, 155, "YEARLY KEEPSAKE", b, 10, 800),
+        f'<g>{move("translate", "0 19;0 19;0 0;0 0;0 19", "0;.64;.77;.92;1", 7)}'
+        f'{rect(367, 169, 116, 72, p["panel"], rx=8, stroke=a)}'
+        f'{rect(379, 180, 23, 23, a, rx=5, opacity=".35")}'
+        f'{bars(413, 183, [53, 39, 49], p["stroke"], gap=9, height=3)}</g>',
+        f'<path d="M350 220l33 14h84l31-14v37H350z" fill="{p["soft"]}" stroke="{p["stroke"]}"/>',
+        text(423, 250, "7 PAGES / OFFLINE", p["text"], 9, 700, anchor="middle"),
+        text(73, 295, "COURSES  /  ASSIGNMENTS  /  YEARLY AVATAR", p["muted"], 10, 700),
+    ])
+
+
+def scene_yanglegeyang(p, a, b):
+    parts = [
+        text(73, 121, "OFFLINE ANDROID PUZZLE", p["muted"], 10, 700, spacing=1),
+        rect(73, 135, 454, 138, p["sub"], stroke=p["stroke"]),
+        text(92, 158, "TILE MATCHING", a, 11, 800),
+        text(500, 158, "MATCH THREE", p["muted"], 10, 700, anchor="end"),
+    ]
+    for i, x in enumerate((157, 241, 325)):
+        parts.append(
+            f'<g>{move("translate", "0 5;0 5;0 -7;0 0;0 0;0 5", "0;.14;.31;.46;.83;1", 5.8, -i * .28)}'
+            f'{rect(x, 203, 63, 44, p["soft"], rx=9, stroke=p["stroke"])}'
+            f'{rect(x, 183, 63, 52, p["panel"], rx=9, stroke=b)}'
+            f'<path d="m{x + 31.5} 194 15 15-15 15-15-15z" fill="{a}" fill-opacity=".78"/></g>'
+        )
+    parts.extend([
+        f'<path d="M423 199v16m-8-8h16m15 11v9m-4-4h8" stroke="{b}" stroke-width="2" stroke-linecap="round" opacity="0">'
+        f'{animate("opacity", "0;0;.85;0;0", "0;.41;.56;.71;1", 5.8)}</path>',
+        text(73, 295, "RANDOMIZED LAYOUTS  /  CUSTOM TILES  /  PASTURE", p["muted"], 10, 700),
+    ])
+    return "\n".join(parts)
+
+
 SCENES = {
+    "canvas-yearly-report": ("SJTU Canvas Yearly Report", "A campus route and an unfolding yearly keepsake.", "CANVAS YEARLY REPORT", scene_canvas_yearly_report),
+    "yanglegeyang": ("Zhu Le Ge Zhu", "An abstract illustration of three matching tiles.", "ZHU LE GE ZHU", scene_yanglegeyang),
     "rail": ("Trajectory railway planner", "Direct and connecting 12306 routes with ordered stops.", "TRAJECTORY / 12306", scene_rail),
     "cp-tester": ("CP Tester local judge", "C++ sample code with three local test results.", "CP TESTER / LOCAL JUDGE", scene_cp),
     "sunson-oj": ("Sunson Online Judge", "Classroom problems, Python submissions, and test-case results.", "SUNSON / SPARK OJ", scene_sunson_oj),

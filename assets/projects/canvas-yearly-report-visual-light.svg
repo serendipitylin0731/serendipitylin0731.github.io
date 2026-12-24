@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>:root { color-scheme: only light; }</style>
+  <title id="title">SJTU Canvas Yearly Report</title>
+  <desc id="desc">A campus route and an unfolding yearly keepsake.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#167c74"/><stop offset="1" stop-color="#995515"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#167c74" stop-opacity=".12"/><stop offset="1" stop-color="#167c74" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
+  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
+  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
+  <text x="79" y="75" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
+  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CANVAS YEARLY REPORT</text>
+  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
+  <circle cx="535" cy="72" r="4" fill="#167c74"/>
+  <text x="73" y="121" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SJTU / CANVAS YEAR IN REVIEW</text>
+<rect x="73" y="135" width="233" height="137" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<rect x="99" y="151" width="42" height="38" rx="3" fill="#e6f1f5"/>
+<rect x="178" y="207" width="52" height="35" rx="3" fill="#e6f1f5"/>
+<rect x="246" y="181" width="34" height="59" rx="3" fill="#e6f1f5"/>
+<path d="M105 230H163V191H225V158H278" fill="none" stroke="#167c74" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="105" cy="230" r="4" fill="#167c74"/><circle cx="225" cy="191" r="4" fill="#167c74"/><circle cx="278" cy="158" r="4" fill="#995515"/>
+<g><animateMotion path="M105 230H163V191H225V158H278" keyPoints="0;0;.54;.54;1;1" keyTimes="0;.07;.36;.48;.72;1" calcMode="linear" dur="7s" repeatCount="indefinite"/><circle r="7" fill="#995515" opacity=".28"/><circle r="3.2" fill="#995515"/></g>
+<text x="89" y="259" fill="#60798f" font-family="monospace" font-size="9" font-weight="700">CAMPUS ROUTE</text>
+<rect x="322" y="135" width="205" height="137" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<text x="338" y="155" fill="#995515" font-family="monospace" font-size="10" font-weight="800">YEARLY KEEPSAKE</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 19;0 19;0 0;0 0;0 19" keyTimes="0;.64;.77;.92;1" dur="7s" begin="0s" repeatCount="indefinite"/><rect x="367" y="169" width="116" height="72" rx="8" fill="#ffffff" stroke="#167c74"/><rect x="379" y="180" width="23" height="23" rx="5" fill="#167c74" opacity=".35"/><rect x="413" y="183" width="53" height="3" rx="3" fill="#b7ccd9"/>
+<rect x="413" y="192" width="39" height="3" rx="3" fill="#b7ccd9"/>
+<rect x="413" y="201" width="49" height="3" rx="3" fill="#b7ccd9"/></g>
+<path d="M350 220l33 14h84l31-14v37H350z" fill="#e6f1f5" stroke="#b7ccd9"/>
+<text x="423" y="250" fill="#1e344d" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">7 PAGES / OFFLINE</text>
+<text x="73" y="295" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">COURSES  /  ASSIGNMENTS  /  YEARLY AVATAR</text>
+</svg>

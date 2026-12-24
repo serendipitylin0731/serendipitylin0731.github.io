@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <style>:root { color-scheme: only light; }</style>
+  <title id="title">Zhu Le Ge Zhu</title>
+  <desc id="desc">An abstract illustration of three matching tiles.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#97521d"/><stop offset="1" stop-color="#674ba6"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#97521d" stop-opacity=".12"/><stop offset="1" stop-color="#97521d" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
+  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
+  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
+  <text x="79" y="75" fill="#97521d" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
+  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ZHU LE GE ZHU</text>
+  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
+  <circle cx="535" cy="72" r="4" fill="#97521d"/>
+  <text x="73" y="121" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">OFFLINE ANDROID PUZZLE</text>
+<rect x="73" y="135" width="454" height="138" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<text x="92" y="158" fill="#97521d" font-family="monospace" font-size="11" font-weight="800">TILE MATCHING</text>
+<text x="500" y="158" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">MATCH THREE</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -7;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="0s" repeatCount="indefinite"/><rect x="157" y="203" width="63" height="44" rx="9" fill="#e6f1f5" stroke="#b7ccd9"/><rect x="157" y="183" width="63" height="52" rx="9" fill="#ffffff" stroke="#674ba6"/><path d="m188.5 194 15 15-15 15-15-15z" fill="#97521d" fill-opacity=".78"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -7;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="-0.28s" repeatCount="indefinite"/><rect x="241" y="203" width="63" height="44" rx="9" fill="#e6f1f5" stroke="#b7ccd9"/><rect x="241" y="183" width="63" height="52" rx="9" fill="#ffffff" stroke="#674ba6"/><path d="m272.5 194 15 15-15 15-15-15z" fill="#97521d" fill-opacity=".78"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -7;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="-0.56s" repeatCount="indefinite"/><rect x="325" y="203" width="63" height="44" rx="9" fill="#e6f1f5" stroke="#b7ccd9"/><rect x="325" y="183" width="63" height="52" rx="9" fill="#ffffff" stroke="#674ba6"/><path d="m356.5 194 15 15-15 15-15-15z" fill="#97521d" fill-opacity=".78"/></g>
+<path d="M423 199v16m-8-8h16m15 11v9m-4-4h8" stroke="#674ba6" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;.85;0;0" keyTimes="0;.41;.56;.71;1" dur="5.8s" begin="0s" repeatCount="indefinite"/></path>
+<text x="73" y="295" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">RANDOMIZED LAYOUTS  /  CUSTOM TILES  /  PASTURE</text>
+</svg>
