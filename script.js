@@ -18,7 +18,7 @@
   function currentTheme() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
   function assetPath(key) {
     const english = currentLang() === 'en' ? '-en' : '';
-    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=sky-1`;
+    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=beyond-2`;
     if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=sky-1`;
     return `assets/projects/${key}-visual-${currentTheme()}.svg?v=sky-1`;
   }
@@ -661,13 +661,17 @@
   }
   function setupBeyondViews() {
     const section = document.getElementById('beyond');
-    const cards = [section.querySelector('.beyond-card-games'), section.querySelector('.beyond-pair')];
+    const cards = [...section.querySelectorAll('.beyond-grid > div')];
     const labels = [['游戏', 'Games'], ['文艺与运动', 'Arts & sports']];
-    if (cards.length !== labels.length || cards.some(card => !card)) return;
+    if (cards.length !== labels.length) return;
+    const icons = [
+      '<path d="M7 5h10c3 0 4 3 5 10 .5 4-2 5-4 3l-3-3H9l-3 3c-2 2-4.5 1-4-3C3 8 4 5 7 5Z"/><path d="M6 10h4M8 8v4m7-1h.1m2.8-2h.1"/>',
+      '<path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.7" cy="17.8" rx="3.3" ry="2.7"/><ellipse cx="17.7" cy="15.8" rx="3.3" ry="2.7"/>'
+    ];
     const tabs = document.createElement('div');
     tabs.className = 'beyond-tabs';
     tabs.setAttribute('role', 'tablist');
-    section.querySelector(':scope > .beyond-intro').after(tabs);
+    section.querySelector('.beyond-grid').before(tabs);
     let selected = 0;
     const buttons = cards.map((card, index) => {
       const button = document.createElement('button');
@@ -676,10 +680,11 @@
       button.id = `beyond-tab-${index}`;
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-controls', `beyond-view-${index}`);
-      button.innerHTML = `<span data-lang="zh">${labels[index][0]}</span><span data-lang="en">${labels[index][1]}</span>`;
+      button.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span data-lang="zh">${labels[index][0]}</span><span data-lang="en">${labels[index][1]}</span>`;
       card.id = `beyond-view-${index}`;
       card.setAttribute('role', 'tabpanel');
       card.setAttribute('aria-labelledby', button.id);
+      card.tabIndex = 0;
       tabs.append(button);
       return button;
     });

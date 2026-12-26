@@ -159,7 +159,7 @@
     page.panel.style.setProperty('--reading-height', `${page.scroller.clientHeight}px`);
     const width = page.scroller.clientWidth;
     if (!width) return;
-    if (mobileLayout() || page.id === 'projects') {
+    if (verticalReader(page)) {
       page.readCount = 1;
       page.readIndex = 0;
       if (reset) page.scroller.scrollTo({ left: 0, top: 0, behavior: 'auto' });
@@ -302,7 +302,8 @@
   let edgeLast = 0;
   let edgeSince = 0;
   let edgeDirection = 0;
-  const verticalReader = page => mobileLayout() || page.id === 'projects';
+  const verticalReader = page => mobileLayout() || page.id === 'projects' ||
+    (page.id === 'beyond' && page.scroller.scrollHeight > page.scroller.clientHeight + 3);
   const readingProjectList = page => page.id === 'projects' && page.panel.querySelector('.project-overview[hidden]');
   function atReadingEdge(direction) {
     const page = pages[current];
@@ -562,7 +563,7 @@
     page.panel.classList.toggle('is-active', index === current);
     setAvailable(page, index === current);
     page.scroller.addEventListener('scroll', () => {
-      if (mobileLayout() || page.id === 'projects') {
+      if (verticalReader(page)) {
         if (index === current) syncReadingEdge();
         if (index === current && page.sections.length > 1) updateLabels();
         return;
@@ -573,7 +574,7 @@
       if (index === current) updateLabels();
     }, { passive: true });
     page.scroller.addEventListener('focusin', event => {
-      if (mobileLayout() || page.id === 'projects' || event.target === page.scroller) return;
+      if (verticalReader(page) || event.target === page.scroller) return;
       const target = event.target.closest('.timeline-frame') || event.target;
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (index !== current || !page.scroller.contains(document.activeElement)) return;
@@ -633,7 +634,7 @@
     });
   });
   document.addEventListener('deck:layoutchange', event => {
-    if (readingProjectList(pages[current])) resetBoundaryProgress();
+    if (event.detail?.reset || readingProjectList(pages[current])) resetBoundaryProgress();
     scheduleRefresh(Boolean(event.detail && event.detail.reset));
   });
   document.addEventListener('toggle', () => scheduleRefresh(), true);
@@ -678,7 +679,7 @@
     const target = event.target;
     if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
     const isControl = target && target.closest && target.closest('button, a, summary');
-    if ((mobileLayout() || pages[current].id === 'projects') && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(event.key)) return;
+    if (verticalReader(pages[current]) && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(event.key)) return;
     let direction = 0;
     if (event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey && !isControl)) direction = 1;
     else if (event.key === 'PageUp' || (event.key === ' ' && event.shiftKey && !isControl)) direction = -1;

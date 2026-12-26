@@ -23,7 +23,7 @@
     <radialGradient id="dawn"><stop stop-color="#89cbff" stop-opacity=".37"/><stop offset="1" stop-color="#89cbff" stop-opacity="0"/></radialGradient>
   </defs>
   <g aria-hidden="true">
-    <rect width="1700" height="565" fill="url(#sky)"/>
+    <rect width="1700" height="565" fill="url(#sky)" fill-opacity=".38"/>
     <ellipse cx="193" cy="500" rx="464" ry="320" fill="url(#dawn)"/>
     <g fill="#c5e0ff" opacity=".42"><circle cx="1478" cy="71" r="1.5"/><circle cx="1097" cy="107" r="0.7"/><circle cx="793" cy="453" r="0.7"/><circle cx="1401" cy="521" r="1"/><circle cx="1198" cy="270" r="1.5"/><circle cx="1124" cy="274" r="1"/><circle cx="1572" cy="125" r="1.5"/><circle cx="823" cy="13" r="1"/><circle cx="1674" cy="216" r="1"/><circle cx="1691" cy="346" r="1"/><circle cx="1377" cy="430" r="1"/><circle cx="1633" cy="512" r="1.5"/><circle cx="247" cy="315" r="1"/><circle cx="652" cy="468" r="1"/><circle cx="103" cy="64" r="1"/><circle cx="738" cy="98" r="0.7"/><circle cx="453" cy="524" r="1"/><circle cx="111" cy="321" r="1.5"/><circle cx="1323" cy="332" r="1.5"/><circle cx="302" cy="322" r="1.5"/><circle cx="554" cy="83" r="1"/><circle cx="936" cy="497" r="1.5"/><circle cx="368" cy="296" r="1.5"/><circle cx="590" cy="168" r="0.7"/><circle cx="1355" cy="324" r="1"/><circle cx="841" cy="240" r="1"/><circle cx="1429" cy="302" r="1"/><circle cx="131" cy="452" r="1.5"/><circle cx="1331" cy="343" r="1.5"/><circle cx="1192" cy="330" r="1"/><circle cx="1317" cy="49" r="1.5"/><circle cx="1604" cy="264" r="1.5"/><circle cx="911" cy="151" r="1"/><circle cx="302" cy="372" r="1.5"/><circle cx="1469" cy="547" r="1.5"/><circle cx="1291" cy="501" r="1.5"/><circle cx="1228" cy="490" r="1.5"/><circle cx="1678" cy="288" r="0.7"/><circle cx="1359" cy="106" r="1.5"/><circle cx="548" cy="311" r="1.5"/><circle cx="1440" cy="348" r="1.5"/><circle cx="162" cy="461" r="1"/><circle cx="1130" cy="78" r="0.7"/><circle cx="1611" cy="242" r="0.7"/><circle cx="816" cy="176" r="0.7"/><circle cx="377" cy="105" r="1"/><circle cx="538" cy="167" r="1"/><circle cx="928" cy="499" r="1.5"/><circle cx="97" cy="560" r="1"/><circle cx="1493" cy="30" r="1.5"/><circle cx="570" cy="199" r="1.5"/><circle cx="606" cy="285" r="1"/><circle cx="1106" cy="161" r="0.7"/><circle cx="41" cy="390" r="1"/><circle cx="638" cy="260" r="1.5"/><circle cx="225" cy="115" r="0.7"/><circle cx="544" cy="172" r="1.5"/><circle cx="1414" cy="96" r="1"/><circle cx="149" cy="180" r="1"/><circle cx="612" cy="255" r="1.5"/><circle cx="332" cy="525" r="0.7"/><circle cx="451" cy="7" r="0.7"/><circle cx="892" cy="328" r="1"/><circle cx="300" cy="445" r="1"/><circle cx="1401" cy="543" r="1"/><circle cx="1410" cy="528" r="0.7"/><circle cx="1414" cy="388" r="1"/><circle cx="770" cy="296" r="0.7"/><circle cx="76" cy="156" r="1"/><circle cx="1247" cy="94" r="1"/><circle cx="846" cy="420" r="1.5"/><circle cx="1583" cy="307" r="1"/><circle cx="215" cy="121" r="1"/><circle cx="1250" cy="460" r="1.5"/><circle cx="406" cy="275" r="0.7"/><circle cx="1124" cy="376" r="1.5"/><circle cx="621" cy="408" r="1.5"/><circle cx="1367" cy="317" r="1"/><circle cx="421" cy="167" r="1"/><circle cx="559" cy="357" r="1"/><circle cx="1566" cy="34" r="1"/><circle cx="527" cy="561" r="1.5"/><circle cx="1030" cy="266" r="1.5"/><circle cx="369" cy="47" r="1.5"/><circle cx="568" cy="352" r="1"/><circle cx="1027" cy="359" r="1"/><circle cx="154" cy="43" r="1.5"/><circle cx="410" cy="354" r="1.5"/><circle cx="92" cy="561" r="1.5"/><circle cx="1049" cy="338" r="1.5"/><circle cx="1466" cy="257" r="1.5"/><circle cx="1581" cy="149" r="0.7"/><circle cx="822" cy="492" r="1.5"/><circle cx="534" cy="370" r="1.5"/><circle cx="1235" cy="174" r="1"/><circle cx="990" cy="393" r="0.7"/><circle cx="1169" cy="509" r="0.7"/><circle cx="1104" cy="506" r="1.5"/><circle cx="1242" cy="491" r="0.7"/><circle cx="998" cy="497" r="1"/><circle cx="594" cy="440" r="0.7"/><circle cx="1313" cy="495" r="1.5"/><circle cx="1498" cy="499" r="0.7"/><circle cx="1671" cy="469" r="0.7"/><circle cx="1567" cy="345" r="1.5"/><circle cx="375" cy="228" r="0.7"/><circle cx="1253" cy="372" r="1"/><circle cx="673" cy="230" r="0.7"/><circle cx="150" cy="320" r="1"/><circle cx="1619" cy="329" r="1.5"/><circle cx="1687" cy="179" r="1"/><circle cx="1256" cy="6" r="1"/><circle cx="27" cy="207" r="0.7"/><circle cx="181" cy="96" r="1.5"/><circle cx="411" cy="462" r="0.7"/><circle cx="1355" cy="228" r="1"/><circle cx="905" cy="239" r="0.7"/><circle cx="812" cy="376" r="0.7"/><circle cx="1495" cy="62" r="1.5"/><circle cx="35" cy="562" r="0.7"/><circle cx="304" cy="119" r="1.5"/><circle cx="458" cy="221" r="1"/><circle cx="1388" cy="60" r="1"/><circle cx="482" cy="176" r="1.5"/><circle cx="1034" cy="472" r="1"/><circle cx="515" cy="104" r="0.7"/><circle cx="794" cy="517" r="0.7"/><circle cx="39" cy="45" r="1.5"/><circle cx="115" cy="11" r="1.5"/><circle cx="306" cy="541" r="1"/><circle cx="393" cy="462" r="0.7"/><circle cx="1492" cy="95" r="1"/><circle cx="815" cy="356" r="1"/><circle cx="341" cy="342" r="1"/><circle cx="1215" cy="248" r="0.7"/><circle cx="1361" cy="407" r="0.7"/><circle cx="98" cy="489" r="1.5"/><circle cx="322" cy="54" r="0.7"/><circle cx="473" cy="372" r="1.5"/><circle cx="541" cy="205" r="1.5"/><circle cx="1684" cy="14" r="0.7"/><circle cx="116" cy="145" r="0.7"/><circle cx="557" cy="189" r="1"/><circle cx="1583" cy="464" r="1.5"/><circle cx="1091" cy="146" r="1.5"/><circle cx="151" cy="415" r="1.5"/><circle cx="688" cy="411" r="0.7"/><circle cx="752" cy="49" r="0.7"/><circle cx="945" cy="117" r="0.7"/><circle cx="1611" cy="50" r="1.5"/></g>
     <g stroke="#c5e0ff" fill="none" stroke-opacity=".23">
@@ -151,7 +151,7 @@
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="2.74s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="2.74s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">2023.09</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="17" font-weight="500"><text y="406" textLength="176" lengthAdjust="spacingAndGlyphs">National High School</text><text y="434">Math Olympiad</text><text y="462">Third Prize</text></g>
@@ -177,7 +177,7 @@
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="3.89s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="3.89s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">2024.03</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="17" font-weight="500"><text y="392" textLength="176" lengthAdjust="spacingAndGlyphs">Taizhou competitions</text><text y="420">Math, Physics,</text><text y="448" textLength="176" lengthAdjust="spacingAndGlyphs">Informatics: First Prizes</text><text y="476" textLength="176" lengthAdjust="spacingAndGlyphs">Chemistry: Second Prize</text></g>
@@ -210,7 +210,7 @@
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="5.03s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="5.03s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">2024.09</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="17" font-weight="500"><text y="406" textLength="176" lengthAdjust="spacingAndGlyphs">National High School</text><text y="434">Physics Competition</text><text y="462">Third Prize</text></g>
@@ -236,7 +236,7 @@
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="6.17s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="6.17s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">2025.11</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="17" font-weight="500"><text y="406">National College</text><text y="434">Math Competition</text><text y="462">Third Prize</text></g>
@@ -262,7 +262,7 @@
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="7.31s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="7.31s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">2026.10</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="17" font-weight="500"><text y="392">CAET “AI+Education”</text><text y="420" textLength="176" lengthAdjust="spacingAndGlyphs">Innovative Application</text><text y="448">Skills Competition</text><text y="476">Second Prize</text></g>
@@ -288,7 +288,7 @@
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="8.45s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="8.45s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">2026.11</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="17" font-weight="500"><text y="392">China Telecom</text><text y="420" textLength="176" lengthAdjust="spacingAndGlyphs">Xingchen Cup College</text><text y="448" textLength="176" lengthAdjust="spacingAndGlyphs">AI Operator Development</text><text y="476" textLength="176" lengthAdjust="spacingAndGlyphs">Challenge: First Prize</text></g>

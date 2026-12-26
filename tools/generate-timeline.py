@@ -60,7 +60,7 @@ def sky(light):
     ground = '#5078b6' if light else '#0a122a'
     dome = '#f6fbff' if light else '#182744'
     return f'''<g aria-hidden="true">
-    <rect width="1700" height="565" fill="url(#sky)"/>
+    <rect width="1700" height="565" fill="url(#sky)" fill-opacity=".38"/>
     <ellipse cx="193" cy="500" rx="464" ry="320" fill="url(#dawn)"/>
     <g fill="{sky_color}" opacity=".42">{field}</g>
     <g stroke="{sky_color}" fill="none" stroke-opacity=".23">
@@ -152,7 +152,7 @@ def award(x, date, lines, ranks, en):
         <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="{TRAVEL_TIME}s" begin="{delay:.2f}s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="{TRAVEL_TIME}s" begin="{delay:.2f}s" repeatCount="indefinite"/>
       </circle>
-      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".9" stroke="currentColor" stroke-opacity=".36"/>
       <text class="month" y="352" fill="currentColor">{date}</text>
       <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
       <g font-size="{17 if en else 19}" font-weight="500">{''.join(text)}</g>
