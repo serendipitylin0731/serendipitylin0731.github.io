@@ -2,6 +2,8 @@
 """Export the site's illustrations to the sibling Markdown profile, without a CDN."""
 import argparse
 import base64
+import re
+import textwrap
 from io import BytesIO
 from pathlib import Path
 from shutil import copyfile, which
@@ -141,6 +143,66 @@ def skills_panel(theme, extras):
     return panel.removesuffix('</svg>\n') + '\n'.join(icons) + '\n</svg>\n'
 
 
+def export_tracks(directory):
+    """Lay out one 4-track column and two 4-track columns in a single request."""
+    page = (ASSETS.parent / 'index.html').read_text(encoding='utf-8')
+    cards = re.findall(r'<a class="track"[^>]*>(.*?)</a>', page, re.S)
+    if len(cards) != 12:
+        raise ValueError('Update the profile track layout for the new track count')
+    thumbs = []
+    for card in cards:
+        path = ASSETS / 'tracks' / re.search(r'src="assets/tracks/(\d+\.webp)"', card)[1]
+        payload = check_output([
+            'ffmpeg', '-v', 'error', '-i', str(path), '-vf', 'scale=232:114:flags=lanczos',
+            '-c:v', 'libwebp', '-quality', '68', '-compression_level', '6',
+            '-f', 'image2pipe', 'pipe:1',
+        ]) if which('ffmpeg') else path.read_bytes()
+        thumbs.append(data_uri(payload, 'image/webp'))
+
+    for lang in ('zh', 'en'):
+        chinese = lang == 'zh'
+        best, favorites = ('个人王图', '偏好地图') if chinese else ('My strongest tracks', 'Favorite tracks')
+        tiles = []
+        for i, (card, uri) in enumerate(zip(cards, thumbs)):
+            col, row = (0, i) if i < 4 else (1 + i % 2, (i - 4) // 2)
+            x, y = (18, 316, 592)[col], 61 + row * 142
+            name = re.search(fr'<span data-lang="{lang}">([^<]+)</span>', card)[1]
+            words = textwrap.wrap(name, width=20)
+            label = ''.join(f'<text x="14" y="{112 - j * 26}">{line}</text>'
+                            for j, line in enumerate(reversed(words)))
+            tiles.append(f'''<g transform="translate({x} {y})" clip-path="url(#tile)">
+      <image width="264" height="130" xlink:href="{uri}"/>
+      <rect width="264" height="130" fill="url(#shade)"/>
+      {label}
+    </g>''')
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="874" height="635" viewBox="0 0 874 635" font-family="Arial, sans-serif" font-weight="bold">
+  <title>QQ Speed · {best} / {favorites}</title>
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop offset=".16" stop-color="#051128" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#051128" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#040d20" stop-opacity=".97"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="264" height="130" rx="12"/></clipPath>
+  </defs>
+  <rect width="874" height="635" rx="22" fill="#101e3a"/>
+  <path d="M299 20V616" stroke="#93bdf8" stroke-opacity=".28"/>
+  <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#ffdfa1" transform="translate(20 18) scale(1.15)" d="M3 7l5 4 4-7 4 7 5-4-2 10H5zM6 20h12"/>
+    <path stroke="#a1d9ff" transform="translate(316 19) scale(1.15)" d="M4 21V4c5-4 11 4 16 0v10c-6 4-11-4-16 0"/>
+  </g>
+  <g font-size="{25 if chinese else 19}">
+    <text x="56" y="41" fill="#ffdfa1">{best}</text>
+    <text x="352" y="41" fill="#a1d9ff">{favorites}</text>
+  </g>
+  <g fill="white" font-size="{26 if chinese else 19.5}">
+    {''.join(tiles)}
+  </g>
+</svg>
+'''
+        (directory / f'tracks-{lang}.svg').write_text(svg, encoding='utf-8')
+
+
 def export(directory):
     (directory / 'projects').mkdir(parents=True, exist_ok=True)
     for theme in ('dark', 'light'):
@@ -151,6 +213,7 @@ def export(directory):
         for name in PROJECTS:
             path = f'projects/{name}-visual-{theme}.svg'
             copyfile(ASSETS / path, directory / path)
+    export_tracks(directory)
     for name in ('games', 'arts', 'sports'):
         copyfile(ASSETS / f'beyond-{name}.svg', directory / f'beyond-{name}.svg')
     for source in ASSETS.glob('timeline-medals-subtle-*.svg'):

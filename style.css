@@ -461,8 +461,9 @@ html[lang=en] .beyond-grid{font-size:clamp(.91rem,min(1.1vw,1.83dvh),1.06rem);li
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.1vw,34px);
   min-height:clamp(430px,59dvh,580px);border-radius:var(--radius)
 }
-.beyond-games{grid-template-columns:1.05fr 1fr}
+.beyond-games{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr)}
 @media(min-width:961px){
+  html[lang=en] .beyond-games{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
   /* Reserve the taller panel so the tabs stay put while switching. */
   .beyond-grid>[role=tabpanel]{grid-area:1/1}
   .beyond-grid>[role=tabpanel][hidden]{display:grid!important;visibility:hidden;pointer-events:none}
@@ -489,24 +490,45 @@ html[lang=en] .beyond-grid{font-size:clamp(.91rem,min(1.1vw,1.83dvh),1.06rem);li
 .beyond-visual h3{font-size:clamp(1.6rem,2.25vw,2.2rem);letter-spacing:.02em}
 html[lang=en] .beyond-visual h3{font-size:clamp(1.35rem,2vw,2rem);letter-spacing:-.02em}
 .racing-profile,.beyond-pair .beyond-list{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:var(--space) var(--inset)}
-.racing-profile{gap:.62em}
-.racing-meta{display:flex;align-items:center;gap:.85em;flex-wrap:wrap;color:var(--muted);font-size:.88em;font-weight:550}
-.racing-meta code{font-family:var(--mono);color:var(--text);letter-spacing:.035em;user-select:all}
-.racing-meta>span{border-left:1px solid var(--outline);padding-left:.85em;line-height:1.1}
-.racing-meta a{display:inline-flex;align-items:center;gap:.28em;margin-left:auto}
-.racing-meta a:hover{text-decoration:underline;text-underline-offset:4px}
-.track-group{color:var(--accent);margin-top:.4em}
-.strongest{color:var(--gold)}
-.track-group h4{display:flex;align-items:center;gap:.48em;font-size:.94em;margin-bottom:.55em}
-.track-group h4::after{content:"";height:1px;flex:1;background:var(--line);margin-left:.3em}
-.track-list{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(max-content,1fr);
-  gap:.42em .55em;color:var(--body);font-size:.92em;line-height:1.52
+.racing .beyond-visual{
+  min-height:clamp(114px,14dvh,154px);padding-block:12px;
+  background:linear-gradient(110deg,#183364,#0b1937 64%)
 }
-.track-list li{display:flex;align-items:baseline;gap:.5em;text-wrap:pretty}
-.track-list li::before{content:"";flex:none;width:.32em;height:.32em;background:var(--accent);rotate:45deg;align-self:flex-start;margin-top:.58em;opacity:.75}
-.strongest li::before{background:var(--gold)}
-html[lang=en] .track-list{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);line-height:1.35;gap:.38em 1em}
+.racing .beyond-visual>div{max-width:none}
+.racing .beyond-visual-label{margin-bottom:4px}
+.racing-meta{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;margin-top:9px;font-size:.82em;font-weight:550;color:#c5d6f1}
+.racing-meta code{font-family:var(--mono);letter-spacing:.035em;user-select:all}
+.racing-meta>span{border-left:1px solid #ffffff52;padding-left:.8em;line-height:1.1}
+.racing-meta a{display:inline-flex;align-items:center;gap:.28em;color:#a1d9ff}
+.racing-meta a:hover{text-decoration:underline;text-underline-offset:4px}
+.racing .track-preview{
+  max-width:none;width:min(54%,100% - 254px);object-fit:cover;object-position:center;
+  mask-image:linear-gradient(90deg,transparent,#000 38%);background:#0b1937
+}
+.racing-profile{gap:.83em}
+.track-group{--highlight:var(--accent);color:var(--highlight)}
+.strongest{--highlight:var(--gold)}
+.track-group h4{display:flex;align-items:center;gap:.48em;font-size:.94em;margin-bottom:.5em}
+.track-group h4::after{content:"";height:1px;flex:1;background:var(--line);margin-left:.3em}
+.track-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.65vw,10px)}
+.track{
+  position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;
+  min-height:clamp(62px,8.4dvh,92px);height:100%;padding:8px 10px;
+  border-radius:10px;background:#102240;color:white;font-weight:600;
+  font-size:clamp(.8rem,1vw,.94rem);line-height:1.32;text-wrap:balance;
+  box-shadow:0 2px 8px #040c221f;transition:box-shadow .2s
+}
+.track img,.track::before{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.track img{z-index:-2}
+.track::before{
+  content:"";background:linear-gradient(0deg,#030c22eb,rgba(4,11,29,.68) 23%,rgba(5,14,34,.04) 78%);
+  box-shadow:inset 0 0 0 1px #ffffff24;border-radius:inherit
+}
+.track span{text-shadow:0 1px 4px #000,0 0 12px #0009}
+.track:is(:hover,:focus-visible){color:#fff;box-shadow:0 0 0 2px var(--highlight)}
+
+html[lang=en] .track{font-size:clamp(.76rem,.96vw,.9rem);line-height:1.2;padding:7px 8px}
+html[lang=en] .track::before{background:linear-gradient(0deg,#030c22f2,rgba(4,11,29,.68) 38%,rgba(5,14,34,.08) 94%)}
 .beyond-list li+li{border-top:1px solid var(--line)}
 .beyond-list :is(h3,h4){color:var(--text)}
 .beyond-list p,.racing-profile p{text-wrap:pretty}
@@ -531,7 +553,12 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .beyond-grid{line-height:1.62}
   html[lang=en] .beyond-grid{line-height:1.48}
   .beyond-games,.beyond-pair{min-height:60dvh}
-  .racing-profile{gap:.5em}
+  .racing .beyond-visual{min-height:98px;padding-block:9px}
+  .racing-meta{margin-top:4px}
+  .racing-profile{gap:.6em}
+  .other-games li{gap:.38em}
+  html[lang=en] .other-games{--space:.65em}
+  .track-group h4{margin-bottom:.4em}
   .beyond-pair li{padding-block:.72em}
 }
 @media(max-width:1100px){
@@ -542,23 +569,23 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .beyond-visual-label::before{width:16px}
   .beyond-pair li,html[lang=en] .beyond-pair li{grid-template-columns:1fr;gap:.25em}
 }
+@media(min-width:961px) and (max-height:710px){
+  #beyond{row-gap:12px;--space:10px}
+  #beyond h2{font-size:2rem}
+  .racing .beyond-visual{min-height:88px;padding-block:6px}
+  .racing-profile{gap:.45em}
+}
 @media(max-width:960px){
   #beyond{--banner:clamp(99px,14.2vw,136px)}
   .beyond-intro{font-size:.93rem}
   .beyond-games,.beyond-pair{min-height:0}
-  .track-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .beyond-games{grid-template-columns:1fr}
   .other-games li{gap:.45em}
   .other-games h3{font-size:1.16em}
   .beyond-pair .beyond-visual h3{font-size:1.38rem}
 }
 @media(min-width:681px) and (max-width:960px){
-  .racing{display:grid;grid-template-columns:32% minmax(0,1fr)}
   .beyond-visual{padding-block:10px}
-  .racing .beyond-visual{align-items:flex-start;padding-top:var(--inset);border:0}
-  .racing .beyond-visual>div{max-width:none}
-  .racing .beyond-visual img{bottom:0;width:100%;max-width:none;height:auto;mask-image:linear-gradient(transparent,#000 22%)}
-  .track-list{grid-template-columns:repeat(3,1fr) max-content;font-size:.86em}
   .other-games{grid-template-columns:1fr 1fr;gap:0 24px}
   .other-games li{align-content:start;padding:12px 0 0}
   .other-games li:first-child{grid-column:1/-1;padding-bottom:14px}
@@ -572,10 +599,15 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .beyond-visual-label{font-size:.59rem;letter-spacing:.15em;margin-bottom:6px}
   .beyond-visual h3,.beyond-pair .beyond-visual h3{font-size:1.35rem}
   html[lang=en] .beyond-visual h3{font-size:1.17rem}
-  .racing-meta{font-size:.81em;gap:.6em}
-  .racing-meta>span{padding-left:.6em}
-  .track-list{row-gap:.56em;font-size:.94em}
-  html[lang=en] .track-list{font-size:.9em;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:.65em}
+  .racing .beyond-visual{min-height:var(--banner)}
+  .racing .beyond-visual>div{max-width:max(54%,161px)}
+  .racing .beyond-visual img{width:min(51%,100% - 151px);object-fit:cover;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 35%)}
+  .racing-meta{font-size:clamp(.7rem,3vw,.8rem);gap:.45em .55em}
+  .racing-meta>span{padding-left:.65em}
+  .racing-meta a{flex-basis:100%}
+  .track-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .track{min-height:clamp(70px,18vw,100px);font-size:.86rem}
+  html[lang=en] .track{font-size:.8rem}
   .beyond-pair li{padding-block:.8em}
 }
 

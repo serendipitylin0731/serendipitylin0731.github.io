@@ -31,6 +31,8 @@ python3 -m http.server 8000
 
 原有技术图标已从简介使用的 skillicons.dev 保存为本地 SVG，避免页面加载时依赖第三方服务。新增图标也保存在本地：WSL（Windows 图标）、GCC、Jupyter、LabVIEW 来自 [Devicon](https://github.com/devicons/devicon)；Mermaid 来自 [Simple Icons](https://github.com/simple-icons/simple-icons)；Origin 使用官网 favicon；GeoGebra 使用其[官方 SVG](https://github.com/geogebra/images/blob/main/geogebra-logo.svg)。各名称与标志归其权利人所有；GeoGebra 图标按其[许可说明](https://www.geogebra.org/license)使用。
 
-## 赛道译名
+## 赛道图鉴与译名
+
+「个人王图」和「偏好地图」的 12 张场景图取自腾讯 [QQ 飞车手游赛道图鉴](https://speedm.qq.com/web201712/map_list.shtml)，使用云曦车队项目已有的 WebP 版本。文件名对应[图鉴数据](https://speedm.qq.com/zlkdatasys/data/map_list/list.json)中的 `dtid_87`，原图取自 `slt_3c`。图片及游戏标识归相应权利人所有。每张图链接到对应的官方赛道页。导出 Markdown 时，每种语言合成一张图，避免为这些缩略图单独发起 12 次请求。
 
 「代码之外」的 10 个英文赛道名依据[亚洲杯越南赛区公告](https://zingspeedm.vnggames.com/su-kien/giai-dau-asian-cup-2026/thong-tin-2622.html)所附的[三语对照表](https://docs.google.com/spreadsheets/d/1BgTr-8dAe3lr6EeiQEtlJd1H4YVizDHs/edit?usp=sharing)核对。「踏雪寻春」采用[海外服实机](https://www.youtube.com/watch?v=txMJmIE9tko)和[中英同框的玩家录像](https://www.youtube.com/watch?v=kJkk3ft96ZA)所用的 Spring’s Footsteps。「八闽山海」暂译为 Mountains and Seas of Fujian。

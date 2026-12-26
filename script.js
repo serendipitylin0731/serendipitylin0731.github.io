@@ -672,6 +672,22 @@
   function setupBeyondViews() {
     const section = document.getElementById('beyond');
     const cards = [...section.querySelectorAll('.beyond-grid > div')];
+    // Reuse the banner for a larger view without covering nearby track names.
+    const preview = section.querySelector('.track-preview');
+    const racing = section.querySelector('.racing');
+    function previewTrack(event) {
+      const track = event.target.closest('.track');
+      if (!track || event.pointerType === 'touch') return;
+      const src = track.querySelector('img').src;
+      if (preview.src !== src) preview.src = src;
+      preview.hidden = false;
+    }
+    racing.addEventListener('pointerover', previewTrack);
+    racing.addEventListener('focusin', previewTrack);
+    racing.addEventListener('pointerout', event => {
+      if (!event.relatedTarget?.closest?.('.track-list')) preview.hidden = true;
+    });
+    racing.addEventListener('focusout', () => { preview.hidden = true; });
     const labels = [['游戏', 'Games'], ['文艺与运动', 'Arts & sports']];
     if (cards.length !== labels.length) return;
     const icons = [
