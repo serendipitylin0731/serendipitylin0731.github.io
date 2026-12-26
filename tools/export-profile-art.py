@@ -86,10 +86,13 @@ def banner(light):
 
 
 def export(directory):
+    (directory / 'projects').mkdir(parents=True, exist_ok=True)
     for theme in ('dark', 'light'):
         hero = 'hero-light.svg' if theme == 'light' else 'hero.svg'
         (directory / hero).write_text(banner(theme == 'light'), encoding='utf-8')
-        copyfile(ASSETS / f'skills-{theme}.svg', directory / f'skills-{theme}.svg')
+        skills = ASSETS / f'skills-{theme}.svg'
+        lines = skills.read_text(encoding='utf-8').strip().splitlines()
+        (directory / skills.name).write_text('\n'.join(line.rstrip() for line in lines) + '\n', encoding='utf-8')
         for name in PROJECTS:
             path = f'projects/{name}-visual-{theme}.svg'
             copyfile(ASSETS / path, directory / path)
