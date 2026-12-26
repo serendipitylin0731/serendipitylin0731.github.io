@@ -25,7 +25,7 @@ python3 -m http.server 8000
 - 项目和资料分享使用 600 × 360 的动态 SVG，运行 `python3 tools/generate-project-visuals.py` 可生成明暗两套插图。中英文时间轴运行 `python3 tools/generate-timeline.py` 生成，嵌入的 SVG 支持直接点击校名。
 - 字体保存在 `assets/fonts/`，拉丁字母使用 [Cormorant Garamond](assets/fonts/cormorant-LICENSE.txt) 和 [DM Sans](assets/fonts/dm-sans-LICENSE.txt)。中文沿用系统字体。
 
-将插画同步到 Markdown 主页时，运行 `python3 tools/export-profile-art.py ../serendipitylin0731`。中英文项目分组默认折叠，时间轴保留独立底色。导出程序会将个人主页仓库 `assets/skills-extra/` 中的图标嵌入技术图标面板，减少浏览器请求。
+将插画同步到 Markdown 主页时，运行 `python3 tools/export-profile-art.py ../serendipitylin0731`。中英文主页直接展示精选项目、近期项目、资料分享和技术与工具。项目栏目中仅 VS Code 插件与软件列表默认折叠。时间轴保留独立底色。导出程序会将个人主页仓库 `assets/skills-extra/` 中的图标嵌入技术图标面板，减少浏览器请求。
 
 封面内嵌日夜插画与 Cormorant 字体。建议导出环境提供支持 libwebp 的 FFmpeg 和 Python 包 `fonttools[woff]`，用于压缩封面背景、只嵌入姓名所用字形。缺少相应工具时使用原图或完整字体，导出的封面会更大。
 
