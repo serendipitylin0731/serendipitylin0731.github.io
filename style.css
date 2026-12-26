@@ -353,9 +353,9 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .featured-carousel{position:relative}
 .carousel-bar{color:var(--accent);font-size:.78rem;margin-bottom:16px;letter-spacing:.16em}
 .project-stage{display:grid;position:relative;grid-template-columns:12% 76% 12%;align-items:center;perspective:1500px;overflow:clip;padding:10px 0}
-.project-viewport{grid-column:2;grid-row:1;z-index:2;touch-action:pan-y;outline-offset:-2px;border-radius:var(--radius)}
+.project-viewport{grid-column:2;grid-row:1;min-width:0;overflow:clip;z-index:2;touch-action:pan-y;outline-offset:-2px;border-radius:var(--radius)}
 .project-track{display:grid;gap:18px}
-.featured-carousel .project-track{grid-template-columns:minmax(0,1fr);gap:0;perspective:1300px}
+.featured-carousel .project-track{grid-template-columns:minmax(0,1fr);gap:0}
 .featured-carousel .project-card[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
 .project-card{display:grid;grid-template-columns:51% minmax(0,1fr);align-items:center;background:color-mix(in srgb,var(--solid) 34%,var(--glass))}
 .featured-carousel .project-card{grid-area:1/1}
@@ -376,15 +376,8 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .project-preview :is(img,span){display:block;width:100%;min-width:0}
 .project-preview-title{padding:16px;font-size:.85rem;font-weight:500;color:var(--body);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .project-preview:hover{opacity:1;scale:1.04}
-.project-card-snapshot{position:absolute;z-index:3;pointer-events:none;animation:departure .58s ease-in both}
-.project-stage{--dir:1}
-.project-preview-previous{margin-left:5%;mask-image:linear-gradient(90deg,#000 40%,transparent 53%)}
-.project-preview-next{margin-right:5%;mask-image:linear-gradient(270deg,#000 40%,transparent 53%)}
-.project-stage[data-direction=previous]{--dir:-1}
-.is-turning .project-viewport .project-card:not([hidden]){animation:arrival .72s var(--ease) both}
-.is-turning .project-preview img{animation:appear .72s var(--ease) both}
-@keyframes departure{to{opacity:0;transform:translate3d(calc(-30% * var(--dir)),0,-200px) rotateY(calc(32deg * var(--dir))) scale(.85)}}
-@keyframes arrival{from{opacity:0;transform:translate3d(calc(30% * var(--dir)),0,-200px) rotateY(calc(-32deg * var(--dir))) scale(.85)}}
+.project-preview-previous{margin-left:5%;mask-image:linear-gradient(90deg,#000 30%,transparent 45%)}
+.project-preview-next{margin-right:5%;mask-image:linear-gradient(270deg,#000 30%,transparent 45%)}
 .carousel-navigation,.carousel-dots{display:flex;align-items:center;justify-content:center}
 .carousel-navigation{gap:18px;padding-top:10px}
 .carousel-arrow{border:1px solid var(--line);width:41px;height:41px}

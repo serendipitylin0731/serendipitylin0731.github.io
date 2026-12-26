@@ -2,23 +2,62 @@
 """Export the site's illustrations to the sibling Markdown profile, without a CDN."""
 import argparse
 import base64
+from io import BytesIO
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, which
+from subprocess import check_output
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 PROJECTS = ('yunxi-gaming', 'desktop-pet', 'sunson-oj', 'canvas-helper',
             'markdown', 'rail', 'guides', 'documents')
 
 
-def data_uri(path, mime):
-    return f'data:{mime};base64,' + base64.b64encode((ASSETS / path).read_bytes()).decode('ascii')
+def data_uri(payload, mime):
+    return f'data:{mime};base64,' + base64.b64encode(payload).decode('ascii')
+
+
+def banner_sky(light):
+    sky = ASSETS / 'sky' / ('day.webp' if light else 'night.webp')
+    # Export only the visible part of the 1200 × 600 landscape at y = -42.
+    if which('ffmpeg'):
+        payload = check_output([
+            'ffmpeg', '-v', 'error', '-i', str(sky),
+            '-vf', 'scale=1200:600:flags=lanczos,crop=1200:472:0:42',
+            '-c:v', 'libwebp', '-quality', '84', '-compression_level', '6',
+            # The webp muxer cannot backfill RIFF sizes on a non-seekable pipe.
+            '-f', 'image2pipe', 'pipe:1',
+        ])
+        height, y = 472, 0
+    else:
+        payload = sky.read_bytes()
+        height, y = 600, -42
+    src = data_uri(payload, 'image/webp')
+    return f'<image xlink:href="{src}" width="1200" height="{height}" y="{y}"/>'
+
+
+def title_font(style, text):
+    path = ASSETS / 'fonts' / f'cormorant-600-{style}.woff2'
+    # Optional fonttools[woff] keeps only the glyphs needed for the name.
+    try:
+        from fontTools.subset import Subsetter
+        from fontTools.ttLib import TTFont, woff2
+    except ImportError:
+        woff2 = None
+    if not woff2 or not woff2.haveBrotli:
+        return data_uri(path.read_bytes(), 'font/woff2')
+    output = BytesIO()
+    with TTFont(path, recalcTimestamp=False) as font:
+        subset = Subsetter()
+        subset.populate(text=text)
+        subset.subset(font)
+        font.save(output)
+    return data_uri(output.getvalue(), 'font/woff2')
 
 
 def banner(light):
     # SVGs loaded by Markdown readers cannot rely on external image or font requests.
-    photo = data_uri('sky/day.webp' if light else 'sky/night.webp', 'image/webp')
-    roman = data_uri('fonts/cormorant-600-normal.woff2', 'font/woff2')
-    italic = data_uri('fonts/cormorant-600-italic.woff2', 'font/woff2')
+    roman = title_font('normal', 'Hanfeng ')
+    italic = title_font('italic', 'Lin')
     logo = (ASSETS / 'logo-motion.svg').read_text(encoding='utf-8')
     compass = logo[logo.index('<defs>'):logo.index('</svg>')]
     paper, ink, accent, blue = (
@@ -53,7 +92,7 @@ def banner(light):
   </defs>
   <g clip-path="url(#cover)" fill="{ink}">
     <rect width="1200" height="472" fill="{paper}"/>
-    <image xlink:href="{photo}" width="1200" height="600" y="-42"/>
+    {banner_sky(light)}
     <rect width="1200" height="472" fill="url(#haze)"/>
     <g transform="rotate(-20 894 139)" fill="{accent}">
       <circle r="8" opacity=".35"><animateMotion dur="28s" repeatCount="indefinite" path="M589 139a305 66 0 1 0 610 0a305 66 0 1 0-610 0"/></circle>
@@ -85,14 +124,30 @@ def banner(light):
 '''
 
 
+def skills_panel(theme, extras):
+    source = (ASSETS / f'skills-{theme}.svg').read_text(encoding='utf-8')
+    panel = '\n'.join(line.rstrip() for line in source.strip().splitlines()) + '\n'
+    if not extras.is_dir():
+        return panel
+    # Pack the profile's seven standalone icons into a centered third row.
+    icons = []
+    for i, name in enumerate(('windows11', 'gcc', 'jupyter', 'origin', 'labview', 'geogebra', 'mermaid')):
+        path = extras / (name + ('.png' if name == 'origin' else '.svg'))
+        if theme == 'dark' and (dark := extras / f'{name}-dark.svg').is_file():
+            path = dark
+        uri = data_uri(path.read_bytes(), 'image/png' if path.suffix == '.png' else 'image/svg+xml')
+        icons.append(f'  <image x="{188 + 300 * i}" y="640" width="180" height="180" xlink:href="{uri}"/>')
+    panel = panel.replace('height="104.25" viewBox="0 0 2356 556"', 'height="156" viewBox="0 0 2356 832"', 1)
+    return panel.removesuffix('</svg>\n') + '\n'.join(icons) + '\n</svg>\n'
+
+
 def export(directory):
     (directory / 'projects').mkdir(parents=True, exist_ok=True)
     for theme in ('dark', 'light'):
         hero = 'hero-light.svg' if theme == 'light' else 'hero.svg'
         (directory / hero).write_text(banner(theme == 'light'), encoding='utf-8')
-        skills = ASSETS / f'skills-{theme}.svg'
-        lines = skills.read_text(encoding='utf-8').strip().splitlines()
-        (directory / skills.name).write_text('\n'.join(line.rstrip() for line in lines) + '\n', encoding='utf-8')
+        panel = skills_panel(theme, directory / 'skills-extra')
+        (directory / f'skills-{theme}.svg').write_text(panel, encoding='utf-8')
         for name in PROJECTS:
             path = f'projects/{name}-visual-{theme}.svg'
             copyfile(ASSETS / path, directory / path)

@@ -7,7 +7,7 @@
 - 响应式布局：适配桌面和手机；手机上可横向滚动查看完整学习时间轴。
 - 分页浏览：“关于我”和“学习经历”合为一部分。桌面使用滚轮或键盘逐屏切换；手机左右滑动切换主题，各主题内部可上下滚动。项目页和手机端各主题触顶或触底后，继续滚动一段会切换到相邻主题；边界缓冲避免意外跳页。关闭 JavaScript 时保留普通纵向浏览。
 - 项目页为可纵向阅读的总览：精选项目轮播、插件与软件入口、近期项目、资料分享和技术工具。分类列表按 GitHub 仓库创建时间倒序排列，逐项显示介绍图和完整介绍，并直接链接仓库。
-- 精选项目轮播支持自动切换、左右按钮、圆点、键盘方向键和横向滑动；离开项目页、打开分类列表或将网页切至后台时暂停自动切换。
+- 精选项目轮播支持自动切换、左右按钮、圆点、键盘方向键和横向滑动。切换时两张卡片保持固定间距，连续操作会在本轮结束后切到最后选中的项目。离开项目页、打开分类列表或将网页切至后台时暂停自动切换。
 - 代码之外分为「游戏」和「文艺与运动」。手机上向下阅读时，分类栏会留在顶部。屏幕放不下全部内容时，滚动到边界后继续滑动才会切换章节。
 
 本地预览：
@@ -25,7 +25,9 @@ python3 -m http.server 8000
 - 项目和资料分享使用 600 × 360 的动态 SVG，运行 `python3 tools/generate-project-visuals.py` 可生成明暗两套插图。中英文时间轴运行 `python3 tools/generate-timeline.py` 生成，嵌入的 SVG 支持直接点击校名。
 - 字体保存在 `assets/fonts/`，拉丁字母使用 [Cormorant Garamond](assets/fonts/cormorant-LICENSE.txt) 和 [DM Sans](assets/fonts/dm-sans-LICENSE.txt)。中文沿用系统字体。
 
-将插画同步到 Markdown 主页时，运行 `python3 tools/export-profile-art.py ../serendipitylin0731`。封面内嵌日夜插画与 Cormorant 字体，时间轴在 Markdown 里保留独立底色。
+将插画同步到 Markdown 主页时，运行 `python3 tools/export-profile-art.py ../serendipitylin0731`。中英文项目分组默认折叠，时间轴保留独立底色。导出程序会将个人主页仓库 `assets/skills-extra/` 中的图标嵌入技术图标面板，减少浏览器请求。
+
+封面内嵌日夜插画与 Cormorant 字体。建议导出环境提供支持 libwebp 的 FFmpeg 和 Python 包 `fonttools[woff]`，用于压缩封面背景、只嵌入姓名所用字形。缺少相应工具时使用原图或完整字体，导出的封面会更大。
 
 原有技术图标已从简介使用的 skillicons.dev 保存为本地 SVG，避免页面加载时依赖第三方服务。新增图标也保存在本地：WSL（Windows 图标）、GCC、Jupyter、LabVIEW 来自 [Devicon](https://github.com/devicons/devicon)；Mermaid 来自 [Simple Icons](https://github.com/simple-icons/simple-icons)；Origin 使用官网 favicon；GeoGebra 使用其[官方 SVG](https://github.com/geogebra/images/blob/main/geogebra-logo.svg)。各名称与标志归其权利人所有；GeoGebra 图标按其[许可说明](https://www.geogebra.org/license)使用。
 

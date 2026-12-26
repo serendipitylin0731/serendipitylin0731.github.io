@@ -475,33 +475,45 @@
         ? `${direction === 'previous' ? 'Previous project' : 'Next project'}: ${name}`
         : `${direction === 'previous' ? '上一个项目' : '下一个项目'}：${name}`);
     }
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let turn = null;
+    let queuedIndex = null;
+    function animateTurn(outgoing, incoming, direction) {
+      // The two inner edges travel together, while the outer edges tilt away.
+      // Animate the real grid cells so resizing never leaves an offset snapshot.
+      const timing = { duration: 680, easing: 'cubic-bezier(.42,0,.22,1)' };
+      const face = (side, away) => ({
+        visibility: 'visible',
+        transformOrigin: side > 0 ? 'left center' : 'right center',
+        transform: away
+          ? `translateX(calc(${side * 100}% + ${side * 12}px)) perspective(1100px) rotateY(${side * 32}deg) scale(.84)`
+          : 'translateX(0%) perspective(1100px) rotateY(0deg) scale(1)',
+        opacity: away ? .25 : 1
+      });
+      const previewFrames = [{ opacity: 0 }, { opacity: 0, offset: .5 }, {}];
+      turn = [
+        outgoing.animate([face(-direction, false), face(-direction, true)], timing),
+        incoming.animate([face(direction, true), face(direction, false)], timing),
+        left.animate(previewFrames, timing),
+        right.animate(previewFrames, timing)
+      ];
+      Promise.allSettled(turn.map(animation => animation.finished)).then(() => {
+        turn = null;
+        if (queuedIndex === null) return;
+        const target = queuedIndex;
+        queuedIndex = null;
+        show(target);
+      });
+    }
     function show(index, notify = true) {
-      if (notify && current === index) return;
-      const direction = index < current ? 'previous' : 'next';
-      stage.querySelectorAll('.project-card-snapshot').forEach(element => element.remove());
-      const activeCard = cards[current];
-      const nextIndex = (index + cards.length) % cards.length;
-      const scroller = carousel.closest('.story-page-scroll');
-      if (notify && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          activeCard.getClientRects().length === 1 && (!scroller || scroller.scrollLeft < 2)) {
-        const rect = activeCard.getBoundingClientRect();
-        const stageRect = stage.getBoundingClientRect();
-        if (rect.width && rect.height) {
-          const snapshot = document.createElement('div');
-          snapshot.className = 'project-track project-card-snapshot';
-          snapshot.dataset.direction = direction;
-          snapshot.setAttribute('aria-hidden', 'true');
-          snapshot.inert = true;
-          snapshot.style.left = `${rect.left - stageRect.left}px`;
-          snapshot.style.top = `${rect.top - stageRect.top}px`;
-          snapshot.style.width = `${rect.width}px`;
-          snapshot.style.height = `${rect.height}px`;
-          snapshot.append(activeCard.cloneNode(true));
-          stage.append(snapshot);
-          snapshot.addEventListener('animationend', () => snapshot.remove(), { once: true });
-          window.setTimeout(() => snapshot.remove(), 1200);
-        }
+      if (notify && turn) {
+        queuedIndex = index;
+        return;
       }
+      const nextIndex = ((index % cards.length) + cards.length) % cards.length;
+      if (notify && current === nextIndex) return;
+      const direction = index < current ? -1 : 1;
+      const activeCard = cards[current];
       if (nextIndex !== current && activeCard.contains(document.activeElement)) {
         viewport.focus({ preventScroll: true });
       }
@@ -523,26 +535,24 @@
       });
       setPreview(left, (current + cards.length - 1) % cards.length, 'previous');
       setPreview(right, (current + 1) % cards.length, 'next');
-      if (notify) {
-        stage.dataset.direction = direction;
-        stage.classList.remove('is-turning');
-        void stage.offsetWidth;
-        stage.classList.add('is-turning');
-        if (!carousel.classList.contains('featured-carousel')) {
-          document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } }));
-        }
+      if (notify && !motion.matches && viewport.animate) {
+        animateTurn(activeCard, cards[current], direction);
       }
     }
     function restartAutoplay() {
       clearInterval(autoplayTimer);
-      if (document.hidden || carousel.closest('[hidden], [inert]')) return;
+      if (document.hidden || carousel.closest('[hidden], [inert]')) {
+        queuedIndex = null;
+        turn?.forEach(animation => animation.finish());
+        return;
+      }
       autoplayTimer = window.setInterval(() => show(current + 1), 5000);
     }
     function select(index) {
       show(index);
       restartAutoplay();
     }
-    const change = direction => select(current + direction);
+    const change = direction => select((queuedIndex ?? current) + direction);
     previousButton.addEventListener('click', () => change(-1));
     nextButton.addEventListener('click', () => change(1));
     left.addEventListener('click', () => change(-1));
