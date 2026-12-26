@@ -1,37 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
   <style>:root { color-scheme: only light; }</style>
   <title id="title">VS Code extensions</title>
-  <desc id="desc">Editor tools for testing, previewing and improving code.</desc>
+  <desc id="desc">Code modules snapping into the editor toolkit.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7555b9"/><stop offset="1" stop-color="#167c74"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#7555b9" stop-opacity=".12"/><stop offset="1" stop-color="#7555b9" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cbfa"/><stop offset=".6" stop-color="#e4efff"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#574cab"/><stop offset="1" stop-color="#06736e"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#f5f9ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#574cab" stop-opacity=".3"/><stop offset="1" stop-color="#06736e" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#574cab" stop-opacity=".35"/><stop offset="1" stop-color="#574cab" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#06736e" stop-opacity=".35"/><stop offset="1" stop-color="#06736e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
-  <text x="79" y="75" fill="#7555b9" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">EXTENSIONS / TOOLKIT</text>
-  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#7555b9"/>
-  <rect x="73" y="119" width="216" height="161" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="92" y="147" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">EDITOR / EXTENSIONS</text>
-<g><animateTransform attributeName="transform" type="translate" values="-8 0;1 0;0 0;0 0;-8 0" keyTimes="0;.29;.38;.86;1" dur="6.1s" begin="-0.7s" repeatCount="indefinite"/><text x="95" y="196" fill="#7555b9" font-family="monospace" font-size="38" font-weight="800">{</text></g>
-<g><animateTransform attributeName="transform" type="translate" values="9 0;-1 0;0 0;0 0;9 0" keyTimes="0;.29;.38;.86;1" dur="6.1s" begin="-0.7s" repeatCount="indefinite"/><text x="186" y="196" fill="#7555b9" font-family="monospace" font-size="38" font-weight="800">}</text></g>
-<g><animateTransform attributeName="transform" type="translate" values="45 -14;0 0;0 0;45 -14" keyTimes="0;.29;.86;1" dur="6.1s" begin="-0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".24;1;1;.24" keyTimes="0;.29;.86;1" dur="6.1s" begin="-0.7s" repeatCount="indefinite"/><path d="M132 171h12a5 5 0 0 1 10 0h14v12a5 5 0 0 1 0 10v12h-36v-12a5 5 0 0 0 0-10z" fill="#167c74" fill-opacity=".24" stroke="#167c74" stroke-width="2" stroke-linejoin="round"/></g>
-<text x="94" y="225" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">main.cpp</text>
-<text x="94" y="243" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">notes.md</text>
-<text x="94" y="261" fill="#60798f" font-family="monospace" font-size="10" font-weight="500">workspace / src</text>
-<rect x="311" y="119" width="216" height="72" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="331" y="145" fill="#167c74" font-family="monospace" font-size="12" font-weight="700">TEST / PREVIEW</text>
-<text x="331" y="174" fill="#7555b9" font-family="monospace" font-size="19" font-weight="800">✓  ✓  ✓</text>
-<rect x="311" y="207" width="216" height="73" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="331" y="235" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">BUILD YOUR WORKFLOW</text>
-<text x="331" y="258" fill="#60798f" font-family="monospace" font-size="10" font-weight="500">Editor checks &amp; export</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M278 165h.1M55 178h.1M332 163h.1M442 194h.1M271 77h.1M381 87h.1M481 228h.1M154 236h.1M329 35h.1M101 203h.1M302 45h.1M333 108h.1M437 58h.1M346 236h.1M407 37h.1M27 116h.1M93 92h.1M384 108h.1M546 86h.1M355 64h.1M199 206h.1M373 108h.1M318 116h.1M553 192h.1M512 120h.1M536 148h.1M145 21h.1M309 211h.1M278 223h.1M259 99h.1M367 200h.1M325 226h.1M308 82h.1M315 175h.1M260 106h.1M427 212h.1M273 134h.1M7 131h.1M369 187h.1M335 200h.1M301 235h.1M319 212h.1M166 54h.1M92 13h.1M306 238h.1M130 221h.1M315 113h.1M261 205h.1M77 190h.1M324 129h.1M113 236h.1M491 15h.1M324 204h.1M378 169h.1M300 179h.1M294 42h.1M430 91h.1M158 138h.1M26 188h.1M104 95h.1M273 236h.1M249 53h.1M201 141h.1M353 94h.1M277 117h.1M15 11h.1M200 189h.1M337 205h.1M214 143h.1M557 33h.1M445 153h.1M443 114h.1" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M24 65h.1M83 232h.1M164 56h.1M53 193h.1M492 69h.1M245 34h.1M48 204h.1M521 2h.1M26 37h.1M291 33h.1M592 202h.1M425 153h.1M300 12h.1M185 72h.1M103 22h.1M305 129h.1M417 143h.1M205 53h.1M85 124h.1M561 83h.1M334 121h.1M471 43h.1M392 199h.1M475 190h.1M280 88h.1M53 110h.1M332 124h.1M46 33h.1M270 92h.1M274 46h.1M419 86h.1M326 52h.1M358 40h.1M99 8h.1M456 6h.1M440 86h.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M232 15h.1M429 159h.1M52 214h.1M32 136h.1M465 177h.1M59 229h.1M28 70h.1M403 92h.1M524 39h.1M41 137h.1M273 59h.1M101 119h.1M495 149h.1M505 103h.1M552 167h.1M78 54h.1M262 91h.1M262 30h.1M153 33h.1M509 102h.1M318 185h.1M272 17h.1M499 85h.1M106 168h.1" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="113" y="45" fill="#ffffff"/>
+<use href="#glint" x="555" y="66" fill="#ffffff"/>
+<path d="M-10 236 4 237 33 234 47 220 76 212 90 214 119 236 133 240 162 226 176 219 205 198 219 205 248 205 262 208 291 202 305 205 334 219 348 218 377 212 391 210 420 200 434 221 463 239 477 226 506 224 520 234 549 244 563 238 592 242 606 222 635 194V360H-10Z" fill="#9bbdec" opacity=".84"/>
+<path d="M-10 236 4 237 33 234 47 220 76 212 90 214 119 236 133 240 162 226 176 219 205 198 219 205 248 205 262 208 291 202 305 205 334 219 348 218 377 212 391 210 420 200 434 221 463 239 477 226 506 224 520 234 549 244 563 238 592 242 606 222 635 194" fill="none" stroke="#ffffff" opacity=".36"/>
+<path d="M-10 259 4 251 33 257 47 247 76 244 90 245 119 271 133 278 162 271 176 286 205 290 219 276 248 266 262 274 291 289 305 278 334 280 348 275 377 291 391 283 420 277 434 266 463 267 477 269 506 291 520 268 549 234 563 251 592 279 606 258 635 237V360H-10Z" fill="#789cd4" opacity=".84"/>
+<path d="M-10 327 4 326 33 298 47 302 76 328 90 309 119 293 133 310 162 328 176 315 205 290 219 288 248 305 262 304 291 280 305 287 334 280 348 302 377 337 391 329 420 314 434 316 463 311 477 304 506 284 520 306 549 332 563 335 592 334 606 325 635 330V360H-10Z" fill="#f5f9ff" opacity=".84"/>
+  <defs><linearGradient id="block" x2=".25" y2="1"><stop stop-color="#c9daff"/><stop offset="1" stop-color="#818efb"/></linearGradient>
+<linearGradient id="plug" x2=".25" y2="1"><stop stop-color="#c5fffe"/><stop offset="1" stop-color="#5fe2db"/></linearGradient></defs>
+<ellipse cx="307" cy="206" rx="222" ry="123" fill="url(#aura)"/>
+<ellipse cx="300" cy="211" rx="230" ry="90" fill="none" stroke="#ffffff" stroke-dasharray="2 5" opacity=".82"/>
+<path d="M92 202 300 96 508 202 300 313Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M92 202 300 313 508 202V214L300 325 92 214Z" fill="#2f4b87"/>
+<g transform="translate(300 115)">
+<path d="M-88 0 0 45V85L-88 39Z" fill="#4b5dd6"/>
+<path d="M88 0 0 45V85L88 39Z" fill="#303b9f"/>
+<path d="M-88 0 0-45 88 0 0 45Z" fill="url(#block)" stroke="#ccefff" stroke-linejoin="round" stroke-width="2"/>
+<path d="M-74 23 -46 38M-74 30-62 37" stroke="#aecbff" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 52 55 34" stroke="#c9eaff" stroke-width="5" stroke-linecap="round"/>
+<g transform="matrix(1 .5 -.7 .63 0 0)">
+<text x="0" y="13" fill="#163574" font-family="monospace" font-size="44" font-weight="900" text-anchor="middle">{}</text>
+</g>
+</g>
+<g transform="translate(204 165)">
+<path d="M-88 0 0 45V85L-88 39Z" fill="#4b5dd6"/>
+<path d="M88 0 0 45V85L88 39Z" fill="#303b9f"/>
+<path d="M-88 0 0-45 88 0 0 45Z" fill="url(#block)" stroke="#ccefff" stroke-linejoin="round" stroke-width="2"/>
+<path d="M-74 23 -46 38M-74 30-62 37" stroke="#aecbff" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 52 55 34" stroke="#c9eaff" stroke-width="5" stroke-linecap="round"/>
+<g transform="matrix(1 .5 -.7 .63 0 0)">
+<text x="0" y="13" fill="#163574" font-family="monospace" font-size="44" font-weight="900" text-anchor="middle">#</text>
+</g>
+</g>
+<g transform="translate(396 165)">
+<path d="M-84 30 0 73 84 30 0-13Z" stroke="#70e5fc" stroke-dasharray="5 4" fill="#0e1935"/><path d="M-68 29V-55M68 29V-55" stroke="#a7f8ff" stroke-width="2" stroke-dasharray="3 4"/><g><animateTransform attributeName="transform" type="translate" values="0 -64;0 -74;0 0;0 -5;0 0;0 0;0 -64" keyTimes="0;.13;.37;.41;.45;.74;1" dur="5.7s" begin="0s" repeatCount="indefinite"/>
+<path d="M-88 0 0 45V85L-88 39Z" fill="#398dc0"/>
+<path d="M88 0 0 45V85L88 39Z" fill="#22629e"/>
+<path d="M-88 0 0-45 88 0 0 45Z" fill="url(#plug)" stroke="#ccefff" stroke-linejoin="round" stroke-width="2"/>
+<path d="M-74 23 -46 38M-74 30-62 37" stroke="#aecbff" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 52 55 34" stroke="#c9eaff" stroke-width="5" stroke-linecap="round"/>
+<g transform="matrix(1 .5 -.7 .63 0 0)">
+<text x="0" y="13" fill="#163574" font-family="monospace" font-size="44" font-weight="900" text-anchor="middle">+</text>
+</g>
+</g>
+</g>
+<g transform="translate(300 216)">
+<path d="M-88 0 0 45V85L-88 39Z" fill="#4b5dd6"/>
+<path d="M88 0 0 45V85L88 39Z" fill="#303b9f"/>
+<path d="M-88 0 0-45 88 0 0 45Z" fill="url(#block)" stroke="#ccefff" stroke-linejoin="round" stroke-width="2"/>
+<path d="M-74 23 -46 38M-74 30-62 37" stroke="#aecbff" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 52 55 34" stroke="#c9eaff" stroke-width="5" stroke-linecap="round"/>
+<g transform="matrix(1 .5 -.7 .63 0 0)">
+<text x="0" y="13" fill="#163574" font-family="monospace" font-size="44" font-weight="900" text-anchor="middle">&gt;_</text>
+</g>
+</g>
+<g transform="translate(69 206)"><g><animateTransform attributeName="transform" type="rotate" values="-3 0 0;3 0 0;-3 0 0" keyTimes="0;.5;1" dur="5.7s" begin="0s" repeatCount="indefinite"/><text x="0" y="0" fill="#ffffff" font-family="monospace" font-size="64" font-weight="700" text-anchor="middle">{</text></g></g><g transform="translate(531 206)"><g><animateTransform attributeName="transform" type="rotate" values="3;-3;3" keyTimes="0;.5;1" dur="5.7s" begin="0s" repeatCount="indefinite"/><text x="0" y="0" fill="#ffffff" font-family="monospace" font-size="64" font-weight="700" text-anchor="middle">}</text></g></g>
 </svg>

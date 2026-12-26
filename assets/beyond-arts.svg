@@ -1,29 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="棋盘、鼓槌与拼豆组成的抽象画面">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 360" role="img" aria-label="夜色中的军鼓与国际象棋骑士">
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#2c274b"/><stop offset="1" stop-color="#493351"/></linearGradient>
-    <linearGradient id="piece" x2="1" y2="1"><stop stop-color="#f2d8c0"/><stop offset="1" stop-color="#bb9ed1"/></linearGradient>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#eac8ef" opacity=".18"/></pattern>
+    <radialGradient id="sky" cx=".4" cy=".62" r=".78">
+      <stop stop-color="#df98b9"/><stop offset=".24" stop-color="#935da6"/><stop offset=".55" stop-color="#383b7e"/><stop offset="1" stop-color="#0c1d41"/>
+    </radialGradient>
+    <linearGradient id="ivory" x2=".92" y2=".45"><stop stop-color="#fff"/><stop offset=".5" stop-color="#cee5ff"/><stop offset=".77" stop-color="#96ade3"/><stop offset="1" stop-color="#6571ac"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2=".12"><stop stop-color="#ffbf88"/><stop offset=".28" stop-color="#fff3c3"/><stop offset=".7" stop-color="#ffbe80"/><stop offset="1" stop-color="#ae6180"/></linearGradient>
+    <linearGradient id="blue" x2="1" y2=".1"><stop stop-color="#233679"/><stop offset=".24" stop-color="#649aeb"/><stop offset=".49" stop-color="#4363bc"/><stop offset=".75" stop-color="#182858"/><stop offset="1" stop-color="#4c4692"/></linearGradient>
+    <linearGradient id="board" x2="0" y2="1"><stop stop-color="#bda6f6"/><stop offset="1" stop-color="#52539c"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffeec6"/><stop offset=".24" stop-color="#fee6e1" stop-opacity=".6"/><stop offset="1" stop-color="#dda3ff" stop-opacity="0"/></radialGradient>
+    <pattern id="dust" width="199" height="95" patternUnits="userSpaceOnUse">
+      <path d="M21 38h.1m93-16h.1m40 48h.1M75 80h.1" stroke="#bbcfff" stroke-linecap="round" stroke-width="1.5"/>
+      <path d="M4 77h.1m13-63h.1m70 50h.1m57-30h.1M60 39h.1m32-25h.1m42 66h.1" stroke="#fff" stroke-linecap="round"/>
+    </pattern>
+    <path id="star" d="M0-11Q.5-.5 8 0 .5.5 0 11-.5.5-8 0-.5-.5 0-11Z" fill="#fff2d2"/>
+    <g id="quaver" fill="#ffe6b0">
+      <ellipse rx="7" ry="5" transform="rotate(-20)"/>
+      <path d="M4 1v-28c4 7 14 8 10 19-1-7-6-7-7-10V0Z"/>
+    </g>
+    <g id="pair" fill="#eae4ff">
+      <ellipse rx="7" ry="5" transform="rotate(-20)"/><ellipse cx="22" cy="-6" rx="7" ry="5" transform="rotate(-20 22 -6)"/>
+      <path d="M4 1v-26l25-7v25h-3v-16L7-18V0Z"/>
+    </g>
+    <g id="clip" stroke-linecap="round"><path d="M0 0v48" stroke="#0b1d43" stroke-width="8"/><path d="M0 0v48" stroke="#b2cff7" stroke-width="3"/><path d="M0-1v7m0 35v8" stroke="#edf6ff" stroke-width="7"/></g>
+    <path id="line" d="M-20 165Q97 51 214 93T455 98Q578 44 691 127" fill="none" stroke="#ece0ff"/>
   </defs>
-  <path fill="url(#bg)" d="M0 0h640v360H0z"/><path fill="url(#dots)" d="M0 0h640v360H0z"/>
-  <circle cx="520" cy="62" r="118" fill="#e9b8c0" opacity=".06"/>
-  <g transform="translate(78 51) rotate(-9 150 145)"><rect width="300" height="300" rx="20" fill="#1b1937" stroke="#d7b7d6" stroke-opacity=".55" stroke-width="2"/><path fill="#9a719f" fill-opacity=".42" d="M18 18h66v66H18zm132 0h66v66h-66zM84 84h66v66H84zm132 0h66v66h-66zM18 150h66v66H18zm132 0h66v66h-66zM84 216h66v66H84zm132 0h66v66h-66z"/><path fill="none" stroke="#e1c2dc" stroke-opacity=".3" d="M84 18v264m66-264v264m66-264v264M18 84h264M18 150h264M18 216h264"/><circle cx="152" cy="151" r="70" fill="#281f42" stroke="#e7c9db" stroke-width="4"/><text x="152" y="188" text-anchor="middle" font-family="serif" font-size="108" fill="url(#piece)">♞<animateTransform attributeName="transform" type="translate" values="0 0;0 -22;22 -26;27 0;27 0;0 0" keyTimes="0;.18;.30;.47;.81;1" dur="4.8s" repeatCount="indefinite"/></text></g>
-  <g transform="translate(458 84) rotate(26)"><g><animateTransform attributeName="transform" type="rotate" values="-3;6;-3" dur="2.9s" repeatCount="indefinite"/><path d="M0 0v175" stroke="#f2d3ad" stroke-width="10" stroke-linecap="round"/><path d="M0 0v26" stroke="#b48b66" stroke-width="16" stroke-linecap="round"/></g></g>
-  <g transform="translate(556 65) rotate(-20)"><path d="M0 0v178" stroke="#f2d3ad" stroke-width="10" stroke-linecap="round"/><path d="M0 0v26" stroke="#b48b66" stroke-width="16" stroke-linecap="round"/></g>
-  <g fill="#e9accb"><circle cx="471" cy="272" r="13"/><circle cx="506" cy="282" r="13"/><circle cx="541" cy="272" r="13"/></g><g fill="#ad9df2"><circle cx="489" cy="310" r="13"/><circle cx="524" cy="318" r="13"/><circle cx="559" cy="310" r="13"/></g>
-  <g transform="translate(78 51) rotate(-9 150 145)" fill="none" stroke="#ebc8ee">
-    <path d="M118 251h132m-132-66h66m0 0v66" stroke-opacity=".38" stroke-dasharray="3 7"/>
-    <circle cx="152" cy="151" r="77" stroke-opacity=".45" stroke-dasharray="2 8"/>
-    <circle cx="217" cy="251" r="14" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="12;25" dur="3.9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.75;0;0" keyTimes="0;.1;.62;1" dur="3.9s" repeatCount="indefinite"/>
+  <path d="M0 0h640v360H0z" fill="url(#sky)"/>
+  <path d="M0 0h640v222H0z" fill="url(#dust)" opacity=".76"/>
+  <circle cx="328" cy="146" r="173" fill="url(#aura)" opacity=".4"/>
+  <g fill="none" stroke="#e5d5ff" opacity=".34" transform="rotate(-10 320 150)">
+    <ellipse cx="320" cy="150" rx="265" ry="85"/>
+    <ellipse cx="320" cy="150" rx="282" ry="92" stroke-dasharray="1 5"/>
+  </g>
+  <g opacity=".29">
+    <use xlink:href="#line" y="-30"/><use xlink:href="#line" y="-22"/><use xlink:href="#line" y="-14"/><use xlink:href="#line" y="-6"/><use xlink:href="#line" y="2"/>
+  </g>
+  <path fill="#36407f" d="M0 131l35 22 23-6 77 32 46-19 58 34 54-27 22-2 42-30 66 41 40-4 36-23 22 2 32-23 24 7 63-32v140H0z"/>
+  <path fill="#897bc0" d="M310 171l47-36 66 41-66-28-18 14 4-8zm222-25 21-18 24 7 63-32-39 37 1-8-25 13-22-9z"/>
+  <path fill="#192b59" d="M0 158l55 13 23 18 64 10 30 17 59-21 82 14 82-21 68 4 94-26 39 2 44-18v110H0z"/>
+  <path d="M0 221h640v139H0Z" fill="#0c163a"/>
+  <!-- Perspective chessboard -->
+  <g fill="url(#board)" opacity=".58">
+    <path d="M0 221h57l-22 18H0zm144 0h88l-8 18H130zm176 0h88l8 18h-96zm176 0h87l22 18h-95zM35 239h95l-22 28H0zm189 0h96v28H214zm192 0h94l22 28H426zm189 0h35v28zM108 267h106l-16 43H76zm212 0h106l16 43H320zm212 0h108v43h-76zM0 310h76l-39 50H0zm198 0h122v50H179zm244 0h122l39 50H461z"/>
+  </g>
+  <g stroke="#a9bbff" stroke-opacity=".35" fill="none">
+    <path d="M0 221h640M0 239h640M0 267h640M0 310h640M57 221 0 267m144-46L37 360m195-139-53 139m141-139v139m88-139 53 139m35-139 107 139m-20-139 57 46"/>
+  </g>
+  <use xlink:href="#star" x="92" y="89"/>
+  <use xlink:href="#star" x="385" y="51"/>
+  <use xlink:href="#star" x="326" y="174"><animate attributeName="opacity" values=".18;1;.18" dur="2.2s" repeatCount="indefinite"/></use>
+  <g transform="translate(73 160) rotate(12)">
+    <use xlink:href="#pair">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -11;0 0" dur="3.1s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <g transform="translate(222 71) rotate(-12)">
+    <use xlink:href="#quaver"><animateTransform attributeName="transform" type="rotate" values="-8;17;-8" dur="2.8s" repeatCount="indefinite"/></use>
+  </g>
+  <g transform="translate(333 111) rotate(5)">
+    <use xlink:href="#pair"><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="2.7s" repeatCount="indefinite"/></use>
+  </g>
+  <g transform="translate(556 121) rotate(22)">
+    <use xlink:href="#quaver"><animateTransform attributeName="transform" type="translate" values="0 0;0 -11;0 0" dur="3.3s" repeatCount="indefinite"/></use>
+  </g>
+
+  <!-- Lacquered knight -->
+  <ellipse cx="439" cy="264" rx="101" ry="13" fill="#080f28" opacity=".85"/>
+  <g transform="translate(442 157)">
+    <circle r="106" stroke="#ffe6c8" fill="none" stroke-dasharray="15 6 1 6" opacity=".54">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="35s" repeatCount="indefinite"/>
     </circle>
+    <circle r="98" fill="none" stroke="#ffd197" opacity=".75"/>
   </g>
-  <g fill="none" stroke="#f2c9e9" stroke-linecap="round" stroke-width="2.5">
-    <path d="M410 179h16l9-17 12 36 14-56 12 38h22l7-8 13 16 11-9h66" opacity=".4"/>
+  <g>
+    <path d="M391 227q-8-17 15-45l28-36-37 15-9 12-24-6-5-15 35-52 15-10 4-23 14 14q64-12 87 69l9 47-22-17 10 29-26-10 4 28Z" fill="url(#ivory)" stroke="#e1f7ff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M426 82q61-10 86 68l10 44-28-27 14 40-26-17 4 31-26-17q20-80-34-122" fill="url(#blue)"/>
+    <path d="M436 84q25 11 38 47l-1-19 17 16-20-28 23 21-1-11c-17-21-39-28-56-26z" fill="#a6c8fe"/>
+    <path d="M436 145l18-25q-5 45-34 72l-13 22 57-10-4 17-67 2c-5-12 8-31 22-50z" fill="#667ebf"/>
+    <path d="M361 151l36-50 15-11-15 21-11 27 18-5-16 16-2 12-17-1z" fill="#f5feff"/>
+    <path d="M370 151l10-5-6 8zm32-39 16-7-6 10-8 1zm11-23 2-14 8 11z" fill="#1a2c5f"/>
+    <path d="M366 161l20 3m-2-37 15 17 36-12" fill="none" stroke="#455795" stroke-width="3"/>
+    <path d="M390 215h97l5 11-7 9h-94l-6-9z" fill="url(#gold)" stroke="#fff3ce" stroke-width="2"/>
+    <path d="M391 235h96l16 12v12H374v-12z" fill="url(#ivory)" stroke="#deeeff" stroke-width="2"/>
+    <path d="M376 249h124m-128 12h134" stroke="#637bc3" stroke-width="4" stroke-linecap="round"/>
+    <use xlink:href="#star" x="396" y="225"><animate attributeName="opacity" values=".1;1;.15;.1" dur="3.6s" repeatCount="indefinite"/></use>
   </g>
-  <g fill="#fbdeec">
-    <circle cx="471" cy="272" r="4" opacity="0"><animate attributeName="opacity" values="0;.86;0;0" keyTimes="0;.22;.5;1" dur="4.8s" repeatCount="indefinite"/></circle>
-    <circle cx="506" cy="282" r="4" opacity="0"><animate attributeName="opacity" values="0;.86;0;0" keyTimes="0;.22;.5;1" begin=".46s" dur="4.8s" repeatCount="indefinite"/></circle>
-    <circle cx="541" cy="272" r="4" opacity="0"><animate attributeName="opacity" values="0;.86;0;0" keyTimes="0;.22;.5;1" begin=".92s" dur="4.8s" repeatCount="indefinite"/></circle>
+
+  <!-- Snare body, head vibration and alternating stick strokes -->
+  <ellipse cx="206" cy="272" rx="110" ry="13" fill="#080f28" opacity=".85"/>
+  <g transform="translate(206 186) rotate(-8)">
+    <path d="M-93 0v66a93 25 0 0 0 186 0V0Z" fill="url(#blue)" stroke="#cce8ff" stroke-width="2"/>
+    <path d="M-93 61a93 25 0 0 0 186 0v10a93 25 0 0 1-186 0Z" fill="url(#gold)" stroke="#ffe1b0" stroke-width="1.8"/>
+    <path d="M-88 35l24 36 40-30 47 38 40-43 24 25" stroke="#a4caff" stroke-width="3" fill="none" opacity=".5"/>
+    <use xlink:href="#clip" x="-87" y="20"/><use xlink:href="#clip" x="-59" y="31"/><use xlink:href="#clip" x="-20" y="35"/><use xlink:href="#clip" x="23" y="35"/><use xlink:href="#clip" x="63" y="30"/><use xlink:href="#clip" x="87" y="20"/>
+    <path d="M-93 0a93 25 0 0 0 186 0v10a93 25 0 0 1-186 0Z" fill="url(#gold)" stroke="#ffe2ad" stroke-width="2"/>
+    <ellipse rx="93" ry="25" fill="url(#ivory)" stroke="#fff1d0" stroke-width="4"/>
+    <ellipse rx="84" ry="20" fill="#e2efff" stroke="#8ba5d4" stroke-width="2"/>
+    <g transform="translate(-33)" fill="none" stroke="#7198ea" stroke-width="2">
+      <ellipse rx="20" ry="6"><animate attributeName="rx" values="6;45;45" keyTimes="0;.24;1" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;0" keyTimes="0;.24;1" dur="1.8s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <g transform="translate(39)" fill="none" stroke="#7198ea" stroke-width="2">
+      <ellipse rx="20" ry="6"><animate attributeName="rx" values="6;45;45" keyTimes="0;.24;1" dur="1.8s" begin="-.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;0" keyTimes="0;.24;1" dur="1.8s" begin="-.9s" repeatCount="indefinite"/></ellipse>
+    </g>
+  </g>
+  <g stroke-linecap="round">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 82 95;-19 82 95;-11 82 95;-25 82 95;0 82 95" keyTimes="0;.14;.31;.82;1" dur="1.8s" repeatCount="indefinite"/>
+      <path transform="translate(173 188)" d="M-4-3l-83-95-8 7 88 90z" fill="url(#gold)" stroke="#ffebb7"/>
+      <ellipse rx="8" ry="5" fill="#ffc88c" stroke="#fff0ce" transform="translate(173 188) rotate(44)"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 322 77;19 322 77;11 322 77;25 322 77;0 322 77" keyTimes="0;.14;.31;.82;1" dur="1.8s" begin="-.9s" repeatCount="indefinite"/>
+      <path d="M243 181l76-111 9 7-81 108z" fill="url(#gold)" stroke="#ffebb7"/>
+      <ellipse cx="244" cy="182" rx="8" ry="5" fill="#ffc88c" stroke="#fff0ce" transform="rotate(-51 244 182)"/>
+    </g>
   </g>
 </svg>

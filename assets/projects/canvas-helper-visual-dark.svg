@@ -1,57 +1,84 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
   <style>:root { color-scheme: only dark; }</style>
   <title id="title">Canvas Helper for SJTU</title>
-  <desc id="desc">Course tasks, weekly timetable, grades, and AI assistance.</desc>
+  <desc id="desc">A spiral-bound course planner and a checklist of tasks.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de4c7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#5de4c7" stop-opacity=".17"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#79e0db"/><stop offset="1" stop-color="#b4acff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#79e0db" stop-opacity=".3"/><stop offset="1" stop-color="#b4acff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#b4acff" stop-opacity=".45"/><stop offset="1" stop-color="#b4acff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CANVAS HELPER / SJTU</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
-  <text x="73" y="122" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">COURSES / TASKS / TIMETABLE</text>
-<rect x="74" y="140" width="198" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="92" y="164" fill="#5de4c7" font-family="monospace" font-size="11" font-weight="700">TODAY / TO DO</text>
-<rect x="92" y="180" width="12" height="12" rx="3" fill="#5de4c7"/>
-<text x="117" y="190" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="600">Programming lab</text>
-<text x="117" y="205" fill="#9caec8" font-family="monospace" font-size="9" font-weight="500">Assignment due</text>
-<rect x="92" y="222" width="12" height="12" rx="3" fill="#a78bfa"/>
-<text x="117" y="232" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="600">Course reading</text>
-<text x="117" y="247" fill="#9caec8" font-family="monospace" font-size="9" font-weight="500">Review materials</text>
-<rect x="293" y="140" width="233" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="312" y="164" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700">WEEKLY SCHEDULE</text>
-<path d="M312 184L312 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<text x="331" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">M</text>
-<path d="M350 184L350 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<text x="369" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">T</text>
-<path d="M388 184L388 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<text x="407" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">W</text>
-<path d="M426 184L426 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<text x="445" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">T</text>
-<path d="M464 184L464 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<text x="483" y="181" fill="#9caec8" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">F</text>
-<path d="M312 181L506 181" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M312 205L506 205" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M312 229L506 229" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<path d="M312 253L506 253" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".5"/>
-<rect x="316" y="185" width="30" height="38" rx="4" fill="#5de4c7" opacity=".5"/>
-<rect x="354" y="209" width="30" height="38" rx="4" fill="#a78bfa" opacity=".5"/>
-<rect x="430" y="185" width="30" height="61" rx="4" fill="#5de4c7" opacity=".3"/>
-<text x="331" y="205" fill="#5de4c7" font-family="monospace" font-size="8" font-weight="800" text-anchor="middle">CS</text>
-<text x="369" y="231" fill="#a78bfa" font-family="monospace" font-size="8" font-weight="800" text-anchor="middle">LAB</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;38 0;38 0;114 0;114 0" keyTimes="0;.17;.27;.5;.68;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;.8;0" keyTimes="0;.88;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><path d="M331 187v65" stroke="#5de4c7" stroke-width="1" stroke-dasharray="2 4"/><circle cx="331" cy="187" r="2.5" fill="#5de4c7"/></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.23;.91;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><text x="98" y="189" fill="#152238" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">✓</text></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.49;.57;.94;1" dur="8s" begin="-0.65s" repeatCount="indefinite"/><text x="98" y="231" fill="#152238" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">✓</text></g>
-<text x="73" y="296" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CANVAS  /  GRADES  /  AI ASSISTANT</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M97 200h.1M58 156h.1M479 173h.1M239 158h.1M394 84h.1M310 206h.1M219 119h.1M306 212h.1M284 229h.1M278 106h.1M232 23h.1M496 19h.1M142 20h.1M229 9h.1M573 90h.1M555 109h.1M451 53h.1M525 90h.1M374 227h.1M398 5h.1M421 39h.1M313 149h.1M60 85h.1M11 107h.1M76 11h.1M419 165h.1M306 16h.1M535 80h.1M279 69h.1M511 39h.1M196 40h.1M509 124h.1M431 175h.1M580 40h.1M533 135h.1M232 195h.1M334 54h.1M377 123h.1M356 220h.1M87 12h.1M569 74h.1M424 103h.1M304 127h.1M89 211h.1M591 59h.1M209 54h.1M390 56h.1M525 135h.1M470 214h.1M84 0h.1M432 152h.1M6 120h.1M532 36h.1M78 198h.1M178 200h.1M168 73h.1M30 148h.1M201 214h.1M481 125h.1M93 96h.1M204 13h.1M489 8h.1M275 198h.1M221 226h.1M291 142h.1M5 204h.1M168 51h.1M276 91h.1M526 201h.1M469 180h.1M491 145h.1M556 59h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M500 233h.1M41 139h.1M490 204h.1M1 223h.1M515 159h.1M278 29h.1M341 138h.1M365 197h.1M183 196h.1M295 88h.1M537 202h.1M408 177h.1M552 91h.1M58 115h.1M331 29h.1M540 206h.1M254 174h.1M292 31h.1M82 238h.1M557 206h.1M184 214h.1M399 111h.1M14 31h.1M175 196h.1M532 182h.1M535 50h.1M212 112h.1M470 50h.1M305 42h.1M586 206h.1M100 70h.1M87 193h.1M217 6h.1M245 118h.1M5 75h.1M231 13h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M481 93h.1M592 70h.1M572 175h.1M167 162h.1M173 211h.1M463 17h.1M245 81h.1M478 64h.1M150 21h.1M383 29h.1M244 10h.1M383 168h.1M218 36h.1M292 189h.1M49 97h.1M228 186h.1M360 81h.1M589 42h.1M599 5h.1M67 129h.1M11 31h.1M256 67h.1M373 129h.1M504 116h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="78" y="63" fill="#e1efff"/>
+<use href="#glint" x="565" y="116" fill="#e1efff"/>
+<path d="M-10 243 4 235 33 224 47 222 76 207 90 206 119 213 133 213 162 227 176 229 205 222 219 219 248 209 262 210 291 218 305 226 334 217 348 222 377 246 391 237 420 203 434 212 463 217 477 225 506 223 520 223 549 212 563 228 592 240 606 243 635 246V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 243 4 235 33 224 47 222 76 207 90 206 119 213 133 213 162 227 176 229 205 222 219 219 248 209 262 210 291 218 305 226 334 217 348 222 377 246 391 237 420 203 434 212 463 217 477 225 506 223 520 223 549 212 563 228 592 240 606 243 635 246" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 259 4 262 33 286 47 276 76 269 90 281 119 292 133 279 162 244 176 254 205 277 219 258 248 236 262 234 291 247 305 243 334 238 348 242 377 265 391 265 420 241 434 260 463 285 477 290 506 277 520 274 549 286 563 294 592 287 606 281 635 267V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 331 4 330 33 333 47 320 76 323 90 317 119 296 133 307 162 307 176 298 205 290 219 303 248 313 262 317 291 325 305 306 334 282 348 287 377 281 391 277 420 289 434 280 463 280 477 275 506 294 520 287 549 301 563 291 592 283 606 284 635 285V360H-10Z" fill="#101b37" opacity=".84"/>
+  <circle cx="139" cy="109" r="63" fill="url(#planet)"/>
+<g transform="rotate(-7 315 185)">
+<rect x="141" y="72" width="331" height="225" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+<rect x="141" y="61" width="331" height="224" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+<rect x="142" y="62" width="329" height="63" rx="19" fill="url(#accent)" opacity=".33"/>
+<rect x="142" y="102" width="329" height="24" rx="0" fill="#192c50"/>
+<text x="170" y="118" fill="#f0f6ff" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1">WEEKLY SCHEDULE</text>
+<circle cx="191" cy="82" r="7" fill="#101b37"/>
+<rect x="187" y="44" width="8" height="41" rx="4" fill="#e1efff"/>
+<rect x="187" y="50" width="5" height="33" rx="3" fill="#89cbff" opacity=".55"/>
+<text x="191" y="149" fill="#afc1e2" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">M</text>
+<rect x="169" y="160" width="44" height="101" rx="8" fill="#254068" opacity=".7"/>
+<circle cx="248" cy="82" r="7" fill="#101b37"/>
+<rect x="244" y="44" width="8" height="41" rx="4" fill="#e1efff"/>
+<rect x="244" y="50" width="5" height="33" rx="3" fill="#89cbff" opacity=".55"/>
+<text x="248" y="149" fill="#afc1e2" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">T</text>
+<rect x="226" y="160" width="44" height="101" rx="8" fill="#254068" opacity=".7"/>
+<circle cx="305" cy="82" r="7" fill="#101b37"/>
+<rect x="301" y="44" width="8" height="41" rx="4" fill="#e1efff"/>
+<rect x="301" y="50" width="5" height="33" rx="3" fill="#89cbff" opacity=".55"/>
+<text x="305" y="149" fill="#afc1e2" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">W</text>
+<rect x="283" y="160" width="44" height="101" rx="8" fill="#254068" opacity=".7"/>
+<circle cx="362" cy="82" r="7" fill="#101b37"/>
+<rect x="358" y="44" width="8" height="41" rx="4" fill="#e1efff"/>
+<rect x="358" y="50" width="5" height="33" rx="3" fill="#89cbff" opacity=".55"/>
+<text x="362" y="149" fill="#afc1e2" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">T</text>
+<rect x="340" y="160" width="44" height="101" rx="8" fill="#254068" opacity=".7"/>
+<circle cx="419" cy="82" r="7" fill="#101b37"/>
+<rect x="415" y="44" width="8" height="41" rx="4" fill="#e1efff"/>
+<rect x="415" y="50" width="5" height="33" rx="3" fill="#89cbff" opacity=".55"/>
+<text x="419" y="149" fill="#afc1e2" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">F</text>
+<rect x="397" y="160" width="44" height="101" rx="8" fill="#254068" opacity=".7"/>
+<rect x="170" y="162" width="42" height="54" rx="7" fill="#79e0db" opacity=".22"/>
+<text x="191" y="183" fill="#79e0db" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">CS</text>
+<rect x="227" y="187" width="42" height="68" rx="7" fill="#b4acff" opacity=".22"/>
+<text x="248" y="208" fill="#b4acff" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">LAB</text>
+<rect x="284" y="162" width="42" height="34" rx="7" fill="#ffdca0" opacity=".22"/>
+<text x="305" y="183" fill="#ffdca0" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">ML</text>
+<rect x="341" y="168" width="42" height="63" rx="7" fill="#79e0db" opacity=".22"/>
+<text x="362" y="189" fill="#79e0db" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">AI</text>
+<rect x="398" y="196" width="42" height="56" rx="7" fill="#b4acff" opacity=".22"/>
+<text x="419" y="217" fill="#b4acff" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">OS</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;57 0;57 0;114 0;114 0;171 0;171 0" keyTimes="0;.14;.22;.38;.46;.62;.7;1" dur="7.2s" begin="-1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="7.2s" begin="-1.4s" repeatCount="indefinite"/><path d="M191 157v105" stroke="#79e0db" stroke-width="2" stroke-dasharray="3 5"/><circle cx="191" cy="156" r="4" fill="#79e0db"/></g></g>
+<g transform="rotate(5 446 240)">
+<rect x="344" y="196" width="199" height="114" rx="16" fill="url(#glass)" stroke="url(#rim)"/>
+<text x="364" y="224" fill="#f0f6ff" font-family="monospace" font-size="14" font-weight="800" letter-spacing="2">TO DO</text>
+<text x="522" y="224" fill="#afc1e2" font-family="monospace" font-size="12" font-weight="700" text-anchor="end">TODAY</text>
+<rect x="365" y="238" width="15" height="15" rx="4" fill="#254068" stroke="#79e0db"/>
+<text x="393" y="250" fill="#f0f6ff" font-family="monospace" font-size="14" font-weight="600">Programming lab</text>
+<path d="M369 245l3 4 9-11" fill="none" stroke="#79e0db" stroke-width="3" stroke-linecap="round" stroke-dasharray="22"><animate attributeName="stroke-dashoffset" values="22;22;0;0;22" keyTimes="0;.21;.29;.94;1" dur="7.2s" begin="-1.4s" repeatCount="indefinite"/></path>
+<rect x="365" y="268" width="15" height="15" rx="4" fill="#254068" stroke="#b4acff"/>
+<text x="393" y="280" fill="#f0f6ff" font-family="monospace" font-size="14" font-weight="600">Course reading</text>
+<path d="M369 275l3 4 9-11" fill="none" stroke="#b4acff" stroke-width="3" stroke-linecap="round" stroke-dasharray="22"><animate attributeName="stroke-dashoffset" values="22;22;0;0;22" keyTimes="0;.21;.29;.94;1" dur="7.2s" begin="-5.1s" repeatCount="indefinite"/></path>
+</g><g transform="rotate(-30 116 215)">
+<g><animateTransform attributeName="transform" type="translate" values="0 -4;0 8;0 -4" keyTimes="0;.5;1" dur="4.8s" begin="0s" repeatCount="indefinite"/>
+<rect x="102" y="123" width="28" height="155" rx="9" fill="url(#planet)"/>
+<path d="M102 151H130V277H102Z" fill="#94c3ff"/><path d="M103 151H113V277H103Z" fill="#c7e3ff"/><path d="M102 277H130L116 311Z" fill="#ffdeba"/><path d="M111 299H121L116 311Z" fill="#202650"/><path d="M102 146H130" stroke="#fbeaff" stroke-width="9"/></g></g>
 </svg>

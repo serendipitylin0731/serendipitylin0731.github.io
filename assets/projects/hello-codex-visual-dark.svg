@@ -3,42 +3,55 @@
   <title id="title">Hello Codex quota launcher</title>
   <desc id="desc">A five-hour quota status card beside daily schedule and manual send controls.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#59d4e7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#59d4e7" stop-opacity=".17"/><stop offset="1" stop-color="#59d4e7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#89cbff"/><stop offset="1" stop-color="#b4acff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#89cbff" stop-opacity=".3"/><stop offset="1" stop-color="#b4acff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#89cbff" stop-opacity=".45"/><stop offset="1" stop-color="#89cbff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#b4acff" stop-opacity=".45"/><stop offset="1" stop-color="#b4acff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#59d4e7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">HELLO! CODEX</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#59d4e7"/>
-  <text x="75" y="121" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">QUOTA / FIVE-HOUR WINDOW</text>
-<rect x="75" y="136" width="286" height="138" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="93" y="161" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">CODEX STATUS</text>
-<text x="93" y="207" fill="#eff5ff" font-family="monospace" font-size="38" font-weight="800">5h</text>
-<text x="159" y="207" fill="#59d4e7" font-family="monospace" font-size="14" font-weight="800">WINDOW</text>
-<circle cx="314" cy="186" r="17" fill="#152238" stroke="#a78bfa" stroke-width="1.6"/>
-<path d="M314 186v-10" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 314 186;360 314 186" keyTimes="0;1" dur="7.2s" begin="-1s" repeatCount="indefinite"/></path>
-<path d="M314 186h6" stroke="#59d4e7" stroke-width="2.4" stroke-linecap="round"/>
-<rect x="93" y="223" width="250" height="9" rx="4" fill="#213550"/>
-<rect x="93" y="223" width="157" height="9" rx="4" fill="#59d4e7"/>
-<text x="93" y="258" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">RESET / SCHEDULED</text>
-<rect x="378" y="136" width="148" height="138" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="395" y="160" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">TODAY</text>
-<rect x="395" y="178" width="114" height="14" rx="7" fill="#213550"/>
-<rect x="395" y="178" width="68" height="14" rx="7" fill="#a78bfa" opacity=".7"/>
-<rect x="474" y="178" width="35" height="14" rx="7" fill="#59d4e7" opacity=".8"/>
-<text x="395" y="212" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700">ACTIVE HOURS</text>
-<rect x="395" y="226" width="114" height="29" rx="8" fill="#59d4e7" opacity=".18"/>
-<text x="447" y="245" fill="#59d4e7" font-family="monospace" font-size="11" font-weight="800" text-anchor="middle">SEND NOW</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-4 2;12 -15;19 -20;0 0" keyTimes="0;.24;.34;.51;.57;1" dur="6.3s" begin="-0.45s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.9;0;0;.9" keyTimes="0;.45;.57;.84;1" dur="6.3s" begin="-0.45s" repeatCount="indefinite"/><path d="m483 242 10-5-4 10-2-4-4-1z" fill="#59d4e7"/></g>
-<text x="75" y="295" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">AUTO MONITOR  /  TRAY  /  MANUAL</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M576 63h.1M125 34h.1M184 53h.1M39 24h.1M323 187h.1M422 48h.1M420 61h.1M171 94h.1M379 33h.1M415 181h.1M536 0h.1M495 51h.1M263 175h.1M594 200h.1M175 178h.1M239 64h.1M279 55h.1M431 64h.1M57 180h.1M130 6h.1M560 56h.1M519 8h.1M73 72h.1M447 32h.1M477 207h.1M344 5h.1M39 218h.1M114 140h.1M23 111h.1M152 180h.1M477 90h.1M534 104h.1M443 49h.1M0 175h.1M339 226h.1M527 122h.1M520 52h.1M275 28h.1M170 1h.1M257 22h.1M69 149h.1M465 185h.1M595 184h.1M468 113h.1M426 147h.1M559 44h.1M402 12h.1M517 84h.1M21 18h.1M573 96h.1M263 47h.1M268 121h.1M419 141h.1M162 155h.1M508 24h.1M296 238h.1M296 212h.1M448 90h.1M59 225h.1M398 234h.1M331 67h.1M345 228h.1M443 197h.1M70 71h.1M263 134h.1M590 154h.1M137 141h.1M467 26h.1M140 101h.1M210 187h.1M436 124h.1M91 42h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M401 16h.1M200 10h.1M565 106h.1M349 100h.1M383 235h.1M197 41h.1M210 134h.1M183 27h.1M86 167h.1M305 174h.1M289 34h.1M192 77h.1M366 119h.1M279 87h.1M318 86h.1M426 134h.1M173 44h.1M330 51h.1M398 172h.1M381 113h.1M311 45h.1M55 117h.1M15 42h.1M306 87h.1M253 168h.1M287 219h.1M535 220h.1M530 102h.1M276 137h.1M391 135h.1M45 89h.1M205 100h.1M138 142h.1M405 231h.1M487 103h.1M482 151h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M12 37h.1M538 123h.1M398 154h.1M559 209h.1M63 187h.1M369 150h.1M34 165h.1M259 116h.1M192 125h.1M56 129h.1M290 176h.1M527 183h.1M437 95h.1M499 190h.1M382 78h.1M230 200h.1M298 123h.1M241 141h.1M99 14h.1M517 216h.1M350 10h.1M594 54h.1M585 200h.1M543 18h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="73" y="42" fill="#e1efff"/>
+<use href="#glint" x="523" y="74" fill="#e1efff"/>
+<path d="M-10 231 4 227 33 209 47 195 76 192 90 191 119 213 133 223 162 245 176 237 205 211 219 223 248 224 262 219 291 200 305 200 334 205 348 202 377 200 391 208 420 199 434 208 463 242 477 221 506 190 520 200 549 237 563 234 592 208 606 207 635 225V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 231 4 227 33 209 47 195 76 192 90 191 119 213 133 223 162 245 176 237 205 211 219 223 248 224 262 219 291 200 305 200 334 205 348 202 377 200 391 208 420 199 434 208 463 242 477 221 506 190 520 200 549 237 563 234 592 208 606 207 635 225" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 247 4 245 33 252 47 263 76 266 90 253 119 255 133 251 162 249 176 246 205 260 219 249 248 253 262 258 291 260 305 253 334 264 348 255 377 259 391 255 420 249 434 254 463 260 477 260 506 253 520 266 549 292 563 293 592 287 606 273 635 269V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 330 4 319 33 283 47 293 76 317 90 312 119 301 133 315 162 324 176 314 205 282 219 288 248 313 262 299 291 296 305 294 334 294 348 307 377 336 391 327 420 333 434 332 463 317 477 328 506 336 520 328 549 303 563 298 592 317 606 309 635 292V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#89cbff"/>
+      <circle cx="93" cy="92" r="4" fill="#b4acff"/>
+      <circle cx="108" cy="92" r="4" fill="#ffdca0"/>
+      <text x="300" y="96" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">HELLO! CODEX</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#afc1e2" fill="none" stroke-width="1.5"/>
+      <text x="75" y="121" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">QUOTA / FIVE-HOUR WINDOW</text>
+<rect x="75" y="136" width="286" height="138" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="93" y="161" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700">CODEX STATUS</text>
+<text x="93" y="207" fill="#f0f6ff" font-family="monospace" font-size="38" font-weight="800">5h</text>
+<text x="159" y="207" fill="#89cbff" font-family="monospace" font-size="14" font-weight="800">WINDOW</text>
+<circle cx="314" cy="186" r="17" fill="#101b37" stroke="#b4acff" stroke-width="1.6"/>
+<path d="M314 186v-10" stroke="#b4acff" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 314 186;360 314 186" keyTimes="0;1" dur="7.2s" begin="-1s" repeatCount="indefinite"/></path>
+<path d="M314 186h6" stroke="#89cbff" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="93" y="223" width="250" height="9" rx="4" fill="#254068"/>
+<rect x="93" y="223" width="157" height="9" rx="4" fill="#89cbff"/>
+<text x="93" y="258" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700">RESET / SCHEDULED</text>
+<rect x="378" y="136" width="148" height="138" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="395" y="160" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700">TODAY</text>
+<rect x="395" y="178" width="114" height="14" rx="7" fill="#254068"/>
+<rect x="395" y="178" width="68" height="14" rx="7" fill="#b4acff" opacity=".7"/>
+<rect x="474" y="178" width="35" height="14" rx="7" fill="#89cbff" opacity=".8"/>
+<text x="395" y="212" fill="#afc1e2" font-family="monospace" font-size="9" font-weight="700">ACTIVE HOURS</text>
+<rect x="395" y="226" width="114" height="29" rx="8" fill="#89cbff" opacity=".18"/>
+<text x="447" y="245" fill="#89cbff" font-family="monospace" font-size="11" font-weight="800" text-anchor="middle">SEND NOW</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-4 2;12 -15;19 -20;0 0" keyTimes="0;.24;.34;.51;.57;1" dur="6.3s" begin="-0.45s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.9;0;0;.9" keyTimes="0;.45;.57;.84;1" dur="6.3s" begin="-0.45s" repeatCount="indefinite"/><path d="m483 242 10-5-4 10-2-4-4-1z" fill="#89cbff"/></g>
+<text x="75" y="295" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">AUTO MONITOR  /  TRAY  /  MANUAL</text>
+    </g>
 </svg>

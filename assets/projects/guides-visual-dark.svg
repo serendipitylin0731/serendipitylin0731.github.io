@@ -1,47 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
   <style>:root { color-scheme: only dark; }</style>
   <title id="title">Beginner computing guides</title>
-  <desc id="desc">Illustrated cards for Markdown, Git, and WSL beginner guides.</desc>
+  <desc id="desc">Three animated books for Markdown, Git, and WSL.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2bc65"/><stop offset="1" stop-color="#5de4c7"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#f2bc65" stop-opacity=".17"/><stop offset="1" stop-color="#f2bc65" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#ffdca0"/><stop offset="1" stop-color="#79e0db"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#ffdca0" stop-opacity=".3"/><stop offset="1" stop-color="#79e0db" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffdca0" stop-opacity=".45"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#f2bc65" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">BEGINNER GUIDES</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#f2bc65"/>
-  <text x="74" y="120" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">START HERE / TOOLKIT</text>
-<rect x="70" y="135" width="148" height="141" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<rect x="71" y="135" width="146" height="3" rx="1" fill="#f2bc65"/>
-<text x="82" y="159" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700">01 / WRITE</text>
-<text x="82" y="257" fill="#eff5ff" font-family="monospace" font-size="13" font-weight="800">Markdown</text>
-<rect x="226" y="135" width="148" height="141" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<rect x="227" y="135" width="146" height="3" rx="1" fill="#5de4c7"/>
-<text x="238" y="159" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700">02 / VERSION</text>
-<text x="238" y="257" fill="#eff5ff" font-family="monospace" font-size="13" font-weight="800">Git</text>
-<rect x="382" y="135" width="148" height="141" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<rect x="383" y="135" width="146" height="3" rx="1" fill="#f2bc65"/>
-<text x="394" y="159" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700">03 / BUILD</text>
-<text x="394" y="257" fill="#eff5ff" font-family="monospace" font-size="13" font-weight="800">WSL</text>
-<g><animateTransform attributeName="transform" type="rotate" values="-5 144 210;4 144 210;0 144 210;0 144 210;-5 144 210" keyTimes="0;.13;.27;.82;1" dur="6.8s" begin="-0.8s" repeatCount="indefinite"/><text x="144" y="226" fill="#f2bc65" font-family="monospace" font-size="55" font-weight="800" text-anchor="middle">#</text></g>
-<rect x="246" y="173" width="106" height="60" rx="9" fill="#213550"/>
-<path d="M276 185v31c0 7 6 11 13 11h28M276 201c0 7 6 11 13 11h28" fill="none" stroke="#5de4c7" stroke-width="3" stroke-linecap="round"/>
-<circle cx="276" cy="185" r="5" fill="#1b2c45" stroke="#5de4c7" stroke-width="3"/>
-<circle cx="317" cy="212" r="5" fill="#1b2c45" stroke="#5de4c7" stroke-width="3"/>
-<circle cx="317" cy="227" r="5" fill="#5de4c7" stroke="#5de4c7" stroke-width="3"><animate attributeName="r" values="2;5;5;2" keyTimes="0;.2;.78;1" dur="6.8s" begin="0.2s" repeatCount="indefinite"/></circle>
-<rect x="402" y="173" width="106" height="60" rx="9" fill="#213550"/>
-<text x="414" y="209" fill="#5de4c7" font-family="monospace" font-size="19" font-weight="800">&gt;</text>
-<clipPath id="terminal-input"><rect x="428" y="194" width="0" height="18" rx="0" fill="white"><animate attributeName="width" values="0;41;41;0" keyTimes="0;.26;.88;1" dur="6.8s" begin="1.05s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#terminal-input)"><text x="430" y="208" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="700">wsl</text></g>
-<rect x="457" y="197" width="2" height="13" rx="1" fill="#5de4c7"><animate attributeName="opacity" values=".35;1;.35" keyTimes="0;.4;1" dur="1.3s" begin="0s" repeatCount="indefinite"/></rect>
-<text x="74" y="295" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">READ  /  PRACTICE  /  REFERENCE</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M389 178h.1M472 40h.1M556 190h.1M466 221h.1M545 125h.1M462 22h.1M11 128h.1M121 159h.1M25 137h.1M563 65h.1M177 148h.1M453 207h.1M430 46h.1M539 108h.1M505 47h.1M442 52h.1M341 64h.1M81 70h.1M469 142h.1M320 97h.1M463 119h.1M206 39h.1M495 19h.1M330 38h.1M95 121h.1M527 196h.1M394 197h.1M383 54h.1M483 151h.1M267 195h.1M425 157h.1M447 211h.1M221 236h.1M536 75h.1M194 79h.1M342 176h.1M95 137h.1M244 110h.1M250 86h.1M461 8h.1M511 175h.1M343 2h.1M350 186h.1M508 235h.1M272 174h.1M44 193h.1M357 198h.1M357 99h.1M366 35h.1M245 113h.1M565 239h.1M322 4h.1M523 17h.1M21 11h.1M189 225h.1M454 86h.1M247 58h.1M85 181h.1M548 115h.1M120 4h.1M430 236h.1M291 177h.1M33 202h.1M590 28h.1M165 55h.1M76 233h.1M492 162h.1M47 187h.1M297 183h.1M80 198h.1M369 118h.1M246 173h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M320 229h.1M290 119h.1M338 159h.1M53 72h.1M557 155h.1M338 168h.1M229 93h.1M262 215h.1M304 218h.1M185 193h.1M459 207h.1M340 20h.1M427 83h.1M460 166h.1M457 67h.1M59 108h.1M277 178h.1M500 20h.1M548 111h.1M55 49h.1M330 183h.1M17 112h.1M376 62h.1M79 141h.1M69 138h.1M302 214h.1M340 108h.1M402 237h.1M261 62h.1M598 163h.1M567 89h.1M350 88h.1M195 153h.1M571 129h.1M5 103h.1M309 202h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M466 36h.1M36 208h.1M320 41h.1M390 77h.1M196 138h.1M361 42h.1M85 222h.1M160 34h.1M168 19h.1M346 223h.1M409 19h.1M35 169h.1M539 172h.1M169 221h.1M504 168h.1M295 63h.1M461 164h.1M277 198h.1M317 113h.1M489 34h.1M489 222h.1M441 94h.1M132 93h.1M309 145h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="87" y="49" fill="#e1efff"/>
+<use href="#glint" x="546" y="108" fill="#e1efff"/>
+<path d="M-10 237 4 231 33 201 47 208 76 200 90 209 119 222 133 203 162 191 176 217 205 242 219 241 248 217 262 219 291 216 305 202 334 196 348 196 377 223 391 212 420 204 434 210 463 232 477 223 506 194 520 205 549 246 563 245 592 237 606 245 635 244V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 237 4 231 33 201 47 208 76 200 90 209 119 222 133 203 162 191 176 217 205 242 219 241 248 217 262 219 291 216 305 202 334 196 348 196 377 223 391 212 420 204 434 210 463 232 477 223 506 194 520 205 549 246 563 245 592 237 606 245 635 244" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 234 4 234 33 263 47 275 76 277 90 281 119 283 133 280 162 251 176 250 205 239 219 246 248 240 262 257 291 267 305 258 334 253 348 247 377 264 391 263 420 253 434 265 463 264 477 274 506 279 520 271 549 275 563 257 592 234 606 255 635 289V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 314 4 309 33 314 47 322 76 322 90 323 119 315 133 318 162 326 176 328 205 309 219 305 248 291 262 291 291 282 305 305 334 330 348 309 377 286 391 285 420 309 434 301 463 300 477 296 506 316 520 311 549 290 563 305 592 315 606 319 635 334V360H-10Z" fill="#101b37" opacity=".84"/>
+  <circle cx="184" cy="111" r="55" fill="url(#planet)"/>
+<ellipse cx="300" cy="303" rx="194" ry="14" fill="#14234e" opacity=".38"/>
+<g transform="translate(157 99)">
+<path d="M7 3 29-13H108V185L86 201H0Z" fill="#294282"/>
+<path d="M5 3 28-10H104L84 3Z" fill="#fff3d9"/>
+<path d="M26-6H94M20-3H89" stroke="#bcadd2"/>
+<rect x="0" y="0" width="89" height="201" rx="7" fill="#6fafff"/>
+<rect x="7" y="6" width="75" height="188" rx="6" fill="none" stroke="#e0f8ff" opacity=".62"/>
+<rect x="12" y="15" width="65" height="9" rx="2" fill="#233978"/>
+<rect x="13" y="169" width="63" height="4" rx="2" fill="#233978"/>
+<rect x="13" y="176" width="63" height="2" rx="1" fill="#233978"/>
+<text x="44" y="148" fill="#122355" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">Markdown</text>
+<g><animateTransform attributeName="transform" type="rotate" values="-8 44 82;8 44 82;-8 44 82" keyTimes="0;.5;1" dur="5s" begin="-0.8s" repeatCount="indefinite"/><text x="44" y="106" fill="#192f6a" font-family="monospace" font-size="62" font-weight="800" text-anchor="middle">#</text></g>
+</g>
+<g transform="translate(258 76)">
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -25;0 -25;0 0;0 0" keyTimes="0;.18;.56;.8;1" dur="6.8s" begin="-0.6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0 44 210;-3 44 210;-3 44 210;0 44 210;0 44 210" keyTimes="0;.18;.56;.8;1" dur="6.8s" begin="-0.6s" repeatCount="indefinite"/>
+<path d="M7 3 29-13H108V208L86 224H0Z" fill="#294282"/>
+<path d="M5 3 28-10H104L84 3Z" fill="#fff3d9"/>
+<path d="M26-6H94M20-3H89" stroke="#bcadd2"/>
+<rect x="0" y="0" width="89" height="224" rx="7" fill="#ad99f7"/>
+<rect x="7" y="6" width="75" height="211" rx="6" fill="none" stroke="#e0f8ff" opacity=".62"/>
+<rect x="12" y="15" width="65" height="9" rx="2" fill="#233978"/>
+<rect x="13" y="192" width="63" height="4" rx="2" fill="#233978"/>
+<rect x="13" y="199" width="63" height="2" rx="1" fill="#233978"/>
+<text x="44" y="171" fill="#122355" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">Git</text>
+<path d="M31 76V123M31 106C31 93 59 98 59 81" fill="none" stroke="#192f6a" stroke-width="5"/><circle cx="31" cy="76" r="8" fill="#192f6a"/><circle cx="31" cy="123" r="8" fill="#192f6a"/><circle cx="59" cy="80" r="8" fill="#192f6a"><animate attributeName="r" values="3;8;8;3" keyTimes="0;.2;.78;1" dur="6.8s" begin="0.2s" repeatCount="indefinite"/></circle></g></g>
+</g>
+<g transform="translate(365 93)">
+<path d="M7 3 29-13H108V191L86 207H0Z" fill="#294282"/>
+<path d="M5 3 28-10H104L84 3Z" fill="#fff3d9"/>
+<path d="M26-6H94M20-3H89" stroke="#bcadd2"/>
+<rect x="0" y="0" width="89" height="207" rx="7" fill="#85dfef"/>
+<rect x="7" y="6" width="75" height="194" rx="6" fill="none" stroke="#e0f8ff" opacity=".62"/>
+<rect x="12" y="15" width="65" height="9" rx="2" fill="#233978"/>
+<rect x="13" y="175" width="63" height="4" rx="2" fill="#233978"/>
+<rect x="13" y="182" width="63" height="2" rx="1" fill="#233978"/>
+<text x="44" y="154" fill="#122355" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">WSL</text>
+<clipPath id="terminal"><rect x="16" y="62" width="0" height="60" rx="0" fill="white"><animate attributeName="width" values="0;60;60;0" keyTimes="0;.26;.88;1" dur="6.8s" begin="-1.9s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#terminal)"><text x="44" y="103" fill="#192f6a" font-family="monospace" font-size="45" font-weight="800" text-anchor="middle">&gt;_</text></g>
+</g>
 </svg>

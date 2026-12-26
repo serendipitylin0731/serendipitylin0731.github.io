@@ -3,34 +3,47 @@
   <title id="title">Shizi</title>
   <desc id="desc">Image text recognition, editing, and document export.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de4c7"/><stop offset="1" stop-color="#59d4e7"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#5de4c7" stop-opacity=".17"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#79e0db"/><stop offset="1" stop-color="#89cbff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#79e0db" stop-opacity=".3"/><stop offset="1" stop-color="#89cbff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#89cbff" stop-opacity=".45"/><stop offset="1" stop-color="#89cbff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SHIZI / OCR</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
-  <text x="73" y="122" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">IMAGE / TEXT / EXPORT</text>
-<rect x="74" y="140" width="192" height="132" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<path d="M94 177v-16h16 M246 177v-16h-16 M94 235v16h16 M246 235v16h-16" fill="none" stroke="#5de4c7" stroke-width="3"/>
-<text x="170" y="203" fill="#5de4c7" font-family="monospace" font-size="30" font-weight="800" text-anchor="middle">Aa</text>
-<rect x="122" y="220" width="96" height="4" rx="3" fill="#4b607c"/>
-<rect x="122" y="232" width="80" height="4" rx="3" fill="#4b607c"/>
-<text x="294" y="212" fill="#59d4e7" font-family="monospace" font-size="24" font-weight="800" text-anchor="middle">→</text>
-<rect x="319" y="140" width="207" height="132" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="337" y="166" fill="#eff5ff" font-family="monospace" font-size="11" font-weight="700">EDIT / ORGANIZE</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 77;0 77" keyTimes="0;.44;1" dur="5.8s" begin="-0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;.8;0;0" keyTimes="0;.1;.41;.5;1" dur="5.8s" begin="-0.6s" repeatCount="indefinite"/><rect x="95" y="162" width="150" height="12" rx="3" fill="#5de4c7" opacity=".25"/><path d="M95 170L244 170" fill="none" stroke="#5de4c7" stroke-width="1.6" stroke-linecap="round"/></g>
-<clipPath id="ocr-text"><rect x="336" y="185" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;147;147;0" keyTimes="0;.26;.88;1" dur="5.8s" begin="1.05s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#ocr-text)"><text x="337" y="198" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="700">Recognized text</text></g>
-<clipPath id="ocr-edit"><rect x="335" y="206" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;153;153;0" keyTimes="0;.26;.88;1" dur="5.8s" begin="1.35s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#ocr-edit)"><text x="337" y="220" fill="#9caec8" font-family="monospace" font-size="10" font-weight="500">Ready to edit</text></g>
-<text x="337" y="254" fill="#59d4e7" font-family="monospace" font-size="11" font-weight="700">MD / DOCX / PDF</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M20 187h.1M562 144h.1M384 8h.1M198 67h.1M106 184h.1M479 197h.1M543 12h.1M572 164h.1M25 139h.1M418 174h.1M223 78h.1M92 167h.1M306 58h.1M474 201h.1M440 124h.1M96 137h.1M385 130h.1M311 163h.1M528 181h.1M351 114h.1M388 43h.1M253 185h.1M246 102h.1M294 238h.1M472 226h.1M250 52h.1M85 167h.1M535 83h.1M368 129h.1M556 163h.1M97 209h.1M25 139h.1M476 75h.1M66 63h.1M500 158h.1M241 205h.1M344 210h.1M399 105h.1M216 175h.1M199 64h.1M598 131h.1M37 79h.1M337 69h.1M559 158h.1M464 199h.1M386 56h.1M333 164h.1M475 176h.1M493 164h.1M272 34h.1M380 13h.1M15 198h.1M11 160h.1M484 0h.1M335 184h.1M373 26h.1M300 144h.1M44 170h.1M537 186h.1M29 216h.1M171 231h.1M557 176h.1M52 184h.1M409 234h.1M70 146h.1M106 227h.1M590 1h.1M169 86h.1M434 93h.1M423 68h.1M435 217h.1M359 42h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M578 32h.1M335 2h.1M188 16h.1M68 48h.1M356 63h.1M435 147h.1M241 163h.1M432 104h.1M185 90h.1M375 238h.1M186 205h.1M531 109h.1M271 239h.1M306 6h.1M406 71h.1M30 79h.1M355 122h.1M457 68h.1M327 177h.1M124 2h.1M97 148h.1M141 176h.1M24 100h.1M480 120h.1M591 16h.1M267 220h.1M400 211h.1M459 113h.1M151 32h.1M166 64h.1M434 156h.1M256 207h.1M446 69h.1M100 115h.1M346 104h.1M258 100h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M456 237h.1M396 34h.1M538 58h.1M532 35h.1M65 14h.1M240 39h.1M510 175h.1M19 47h.1M270 19h.1M146 22h.1M305 112h.1M460 199h.1M381 122h.1M143 165h.1M181 26h.1M310 231h.1M74 6h.1M306 19h.1M430 204h.1M355 162h.1M27 75h.1M434 164h.1M564 131h.1M260 21h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="88" y="41" fill="#e1efff"/>
+<use href="#glint" x="479" y="101" fill="#e1efff"/>
+<path d="M-10 198 4 205 33 212 47 208 76 208 90 219 119 241 133 229 162 222 176 228 205 229 219 216 248 193 262 212 291 240 305 221 334 205 348 211 377 196 391 207 420 202 434 209 463 202 477 196 506 201 520 214 549 245 563 231 592 220 606 216 635 225V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 198 4 205 33 212 47 208 76 208 90 219 119 241 133 229 162 222 176 228 205 229 219 216 248 193 262 212 291 240 305 221 334 205 348 211 377 196 391 207 420 202 434 209 463 202 477 196 506 201 520 214 549 245 563 231 592 220 606 216 635 225" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 242 4 234 33 243 47 265 76 290 90 293 119 287 133 270 162 250 176 260 205 278 219 273 248 274 262 265 291 254 305 245 334 234 348 251 377 267 391 278 420 274 434 262 463 267 477 253 506 253 520 265 549 284 563 288 592 272 606 266 635 240V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 310 4 310 33 302 47 317 76 333 90 319 119 279 133 284 162 296 176 299 205 285 219 297 248 327 262 322 291 331 305 323 334 299 348 309 377 306 391 301 420 307 434 317 463 311 477 304 506 310 520 295 549 292 563 293 592 290 606 300 635 293V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#79e0db"/>
+      <circle cx="93" cy="92" r="4" fill="#89cbff"/>
+      <circle cx="108" cy="92" r="4" fill="#ffdca0"/>
+      <text x="300" y="96" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">SHIZI / OCR</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#afc1e2" fill="none" stroke-width="1.5"/>
+      <text x="73" y="122" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">IMAGE / TEXT / EXPORT</text>
+<rect x="74" y="140" width="192" height="132" rx="8" fill="#192c50" stroke="#415f8b"/>
+<path d="M94 177v-16h16 M246 177v-16h-16 M94 235v16h16 M246 235v16h-16" fill="none" stroke="#79e0db" stroke-width="3"/>
+<text x="170" y="203" fill="#79e0db" font-family="monospace" font-size="30" font-weight="800" text-anchor="middle">Aa</text>
+<rect x="122" y="220" width="96" height="4" rx="3" fill="#415f8b"/>
+<rect x="122" y="232" width="80" height="4" rx="3" fill="#415f8b"/>
+<text x="294" y="212" fill="#89cbff" font-family="monospace" font-size="24" font-weight="800" text-anchor="middle">→</text>
+<rect x="319" y="140" width="207" height="132" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="337" y="166" fill="#f0f6ff" font-family="monospace" font-size="11" font-weight="700">EDIT / ORGANIZE</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 77;0 77" keyTimes="0;.44;1" dur="5.8s" begin="-0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;.8;0;0" keyTimes="0;.1;.41;.5;1" dur="5.8s" begin="-0.6s" repeatCount="indefinite"/><rect x="95" y="162" width="150" height="12" rx="3" fill="#79e0db" opacity=".25"/><path d="M95 170L244 170" fill="none" stroke="#79e0db" stroke-width="1.6" stroke-linecap="round"/></g>
+<clipPath id="ocr-text"><rect x="336" y="185" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;147;147;0" keyTimes="0;.26;.88;1" dur="5.8s" begin="1.05s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#ocr-text)"><text x="337" y="198" fill="#f0f6ff" font-family="monospace" font-size="12" font-weight="700">Recognized text</text></g>
+<clipPath id="ocr-edit"><rect x="335" y="206" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;153;153;0" keyTimes="0;.26;.88;1" dur="5.8s" begin="1.35s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#ocr-edit)"><text x="337" y="220" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="500">Ready to edit</text></g>
+<text x="337" y="254" fill="#89cbff" font-family="monospace" font-size="11" font-weight="700">MD / DOCX / PDF</text>
+    </g>
 </svg>

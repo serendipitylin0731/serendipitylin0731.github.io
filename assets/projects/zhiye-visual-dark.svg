@@ -3,34 +3,47 @@
   <title id="title">Zhiye Course TA</title>
   <desc id="desc">Course materials and answers with source links.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#5de4c7"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#a78bfa" stop-opacity=".17"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#b4acff"/><stop offset="1" stop-color="#79e0db"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#b4acff" stop-opacity=".3"/><stop offset="1" stop-color="#79e0db" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#b4acff" stop-opacity=".45"/><stop offset="1" stop-color="#b4acff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#a78bfa" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ZHIYE / COURSE TA</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#a78bfa"/>
-  <text x="73" y="122" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">COURSE / SEARCH / SOURCES</text>
-<rect x="74" y="140" width="177" height="132" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="92" y="164" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700">COURSE FILES</text>
-<rect x="91" y="180" width="142" height="21" rx="5" fill="#213550"/>
-<text x="103" y="195" fill="#eff5ff" font-family="monospace" font-size="9" font-weight="700">LECTURE / PDF</text>
-<rect x="91" y="212" width="142" height="21" rx="5" fill="#213550"/>
-<text x="103" y="227" fill="#eff5ff" font-family="monospace" font-size="9" font-weight="700">NOTES / SLIDES</text>
-<rect x="273" y="140" width="253" height="132" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="292" y="165" fill="#5de4c7" font-family="monospace" font-size="11" font-weight="700">ASK IN YOUR COURSE</text>
-<text x="292" y="193" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="500">Find passages in course files</text>
-<text x="292" y="214" fill="#9caec8" font-family="monospace" font-size="10" font-weight="500">Answers include source links</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 32;0 32;0 0" keyTimes="0;.23;.41;.76;1" dur="6.8s" begin="-0.7s" repeatCount="indefinite"/><circle cx="214" cy="188" r="7" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-width="1.8"/><path d="m219 193 6 6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/></g>
-<g><animate attributeName="opacity" values=".18;.18;1;1;.18" keyTimes="0;.34;.53;.88;1" dur="6.8s" begin="-0.7s" repeatCount="indefinite"/><rect x="286" y="239" width="132" height="21" rx="7" fill="#a78bfa" opacity=".17"/><text x="293" y="253" fill="#a78bfa" font-family="monospace" font-size="10" font-weight="700">↗ SOURCE / PAGE 03</text></g>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M327 25h.1M403 222h.1M80 194h.1M249 37h.1M21 233h.1M84 150h.1M492 21h.1M138 71h.1M151 227h.1M307 105h.1M117 196h.1M373 91h.1M407 192h.1M395 73h.1M327 191h.1M148 126h.1M586 185h.1M453 62h.1M507 114h.1M173 153h.1M282 104h.1M198 215h.1M292 210h.1M590 92h.1M135 129h.1M140 49h.1M339 84h.1M94 80h.1M483 83h.1M441 128h.1M31 216h.1M244 30h.1M364 115h.1M224 89h.1M283 138h.1M203 130h.1M464 0h.1M122 75h.1M456 125h.1M507 137h.1M371 53h.1M81 60h.1M219 184h.1M355 120h.1M475 176h.1M85 197h.1M458 30h.1M113 151h.1M121 13h.1M156 131h.1M490 122h.1M245 181h.1M530 7h.1M173 206h.1M365 56h.1M203 105h.1M565 28h.1M333 30h.1M97 133h.1M303 159h.1M296 217h.1M592 40h.1M115 41h.1M29 183h.1M409 112h.1M580 14h.1M274 154h.1M54 63h.1M153 73h.1M433 94h.1M165 146h.1M17 92h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M587 56h.1M407 159h.1M468 180h.1M227 54h.1M320 200h.1M338 154h.1M480 200h.1M549 22h.1M563 130h.1M58 149h.1M379 30h.1M103 37h.1M54 76h.1M227 231h.1M274 160h.1M426 187h.1M339 227h.1M465 111h.1M352 161h.1M460 175h.1M442 165h.1M255 145h.1M500 198h.1M38 209h.1M425 159h.1M271 96h.1M330 45h.1M528 0h.1M118 11h.1M408 49h.1M233 75h.1M597 130h.1M195 163h.1M317 199h.1M142 40h.1M262 98h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M23 229h.1M221 238h.1M252 229h.1M184 94h.1M597 121h.1M77 222h.1M552 70h.1M330 29h.1M394 237h.1M179 233h.1M374 108h.1M447 161h.1M177 35h.1M74 155h.1M49 155h.1M37 31h.1M152 214h.1M344 200h.1M293 137h.1M258 188h.1M23 221h.1M202 144h.1M500 105h.1M263 12h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="67" y="46" fill="#e1efff"/>
+<use href="#glint" x="528" y="102" fill="#e1efff"/>
+<path d="M-10 201 4 218 33 227 47 218 76 207 90 208 119 194 133 189 162 200 176 205 205 199 219 196 248 205 262 212 291 208 305 201 334 198 348 208 377 220 391 232 420 236 434 233 463 218 477 232 506 239 520 231 549 189 563 206 592 220 606 227 635 222V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 201 4 218 33 227 47 218 76 207 90 208 119 194 133 189 162 200 176 205 205 199 219 196 248 205 262 212 291 208 305 201 334 198 348 208 377 220 391 232 420 236 434 233 463 218 477 232 506 239 520 231 549 189 563 206 592 220 606 227 635 222" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 277 4 281 33 264 47 260 76 253 90 265 119 275 133 260 162 249 176 249 205 240 219 265 248 291 262 292 291 280 305 290 334 290 348 293 377 272 391 260 420 259 434 254 463 258 477 258 506 241 520 251 549 259 563 257 592 234 606 252 635 288V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 290 4 297 33 307 47 298 76 297 90 307 119 301 133 299 162 286 176 276 205 281 219 286 248 314 262 298 291 282 305 306 334 328 348 326 377 331 391 327 420 306 434 297 463 295 477 295 506 299 520 296 549 307 563 292 592 287 606 285 635 304V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#b4acff"/>
+      <circle cx="93" cy="92" r="4" fill="#79e0db"/>
+      <circle cx="108" cy="92" r="4" fill="#ffdca0"/>
+      <text x="300" y="96" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">ZHIYE / COURSE TA</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#afc1e2" fill="none" stroke-width="1.5"/>
+      <text x="73" y="122" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">COURSE / SEARCH / SOURCES</text>
+<rect x="74" y="140" width="177" height="132" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="92" y="164" fill="#b4acff" font-family="monospace" font-size="11" font-weight="700">COURSE FILES</text>
+<rect x="91" y="180" width="142" height="21" rx="5" fill="#254068"/>
+<text x="103" y="195" fill="#f0f6ff" font-family="monospace" font-size="9" font-weight="700">LECTURE / PDF</text>
+<rect x="91" y="212" width="142" height="21" rx="5" fill="#254068"/>
+<text x="103" y="227" fill="#f0f6ff" font-family="monospace" font-size="9" font-weight="700">NOTES / SLIDES</text>
+<rect x="273" y="140" width="253" height="132" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="292" y="165" fill="#79e0db" font-family="monospace" font-size="11" font-weight="700">ASK IN YOUR COURSE</text>
+<text x="292" y="193" fill="#f0f6ff" font-family="monospace" font-size="10" font-weight="500">Find passages in course files</text>
+<text x="292" y="214" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="500">Answers include source links</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 32;0 32;0 0" keyTimes="0;.23;.41;.76;1" dur="6.8s" begin="-0.7s" repeatCount="indefinite"/><circle cx="214" cy="188" r="7" fill="#b4acff" fill-opacity=".12" stroke="#b4acff" stroke-width="1.8"/><path d="m219 193 6 6" stroke="#b4acff" stroke-width="2" stroke-linecap="round"/></g>
+<g><animate attributeName="opacity" values=".18;.18;1;1;.18" keyTimes="0;.34;.53;.88;1" dur="6.8s" begin="-0.7s" repeatCount="indefinite"/><rect x="286" y="239" width="132" height="21" rx="7" fill="#b4acff" opacity=".17"/><text x="293" y="253" fill="#b4acff" font-family="monospace" font-size="10" font-weight="700">↗ SOURCE / PAGE 03</text></g>
+    </g>
 </svg>

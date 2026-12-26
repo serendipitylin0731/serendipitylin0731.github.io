@@ -3,41 +3,54 @@
   <title id="title">3820 strategic analysis</title>
   <desc id="desc">A strategic timeline with sourced question answering and data.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de4c7"/><stop offset="1" stop-color="#59d4e7"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#5de4c7" stop-opacity=".17"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#79e0db"/><stop offset="1" stop-color="#89cbff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#79e0db" stop-opacity=".3"/><stop offset="1" stop-color="#89cbff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#89cbff" stop-opacity=".45"/><stop offset="1" stop-color="#89cbff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">3820 / STRATEGY</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
-  <text x="76" y="121" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">FUZHOU / 1992—2010</text>
-<rect x="75" y="137" width="278" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<path d="M98 239L326 239" fill="none" stroke="#4b607c" stroke-width="2" stroke-linecap="round"/>
-<text x="98" y="260" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">1992</text>
-<text x="326" y="260" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">2010</text>
-<g transform="translate(106 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.7s" repeatCount="indefinite"/><rect x="0" y="-42" width="24" height="42" rx="5" fill="#5de4c7" opacity=".74"/></g></g>
-<g transform="translate(149 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.51s" repeatCount="indefinite"/><rect x="0" y="-64" width="24" height="64" rx="5" fill="#59d4e7" opacity=".74"/></g></g>
-<g transform="translate(192 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.32s" repeatCount="indefinite"/><rect x="0" y="-86" width="24" height="86" rx="5" fill="#5de4c7" opacity=".74"/></g></g>
-<g transform="translate(235 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.13s" repeatCount="indefinite"/><rect x="0" y="-76" width="24" height="76" rx="5" fill="#59d4e7" opacity=".74"/></g></g>
-<g transform="translate(278 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="0.06s" repeatCount="indefinite"/><rect x="0" y="-103" width="24" height="103" rx="5" fill="#5de4c7" opacity=".74"/></g></g>
-<rect x="370" y="137" width="156" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="388" y="162" fill="#5de4c7" font-family="monospace" font-size="11" font-weight="800">SOURCED Q&amp;A</text>
-<rect x="388" y="180" width="113" height="6" rx="3" fill="#4b607c"/>
-<rect x="388" y="198" width="91" height="6" rx="3" fill="#4b607c"/>
-<rect x="388" y="216" width="119" height="6" rx="3" fill="#4b607c"/>
-<rect x="388" y="234" width="68" height="6" rx="3" fill="#4b607c"/>
-<rect x="388" y="250" width="76" height="15" rx="7" fill="#59d4e7" opacity=".18"/>
-<text x="426" y="261" fill="#59d4e7" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">MAP / DATA</text>
-<g opacity="0"><animateTransform attributeName="transform" type="translate" values="-8 0;0 0;0 0" keyTimes="0;.25;1" dur="7.2s" begin="1.15s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.25;.89;1" dur="7.2s" begin="1.15s" repeatCount="indefinite"/><text x="502" y="260" fill="#5de4c7" font-family="monospace" font-size="9" font-weight="800" text-anchor="end">[1]</text></g>
-<text x="75" y="294" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STRATEGY  /  INDICATORS  /  SOURCES</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M211 22h.1M422 146h.1M268 116h.1M157 103h.1M379 149h.1M386 47h.1M185 43h.1M221 236h.1M144 119h.1M466 1h.1M502 62h.1M223 1h.1M528 49h.1M77 61h.1M0 62h.1M121 43h.1M200 76h.1M567 171h.1M558 233h.1M292 15h.1M375 197h.1M11 87h.1M214 106h.1M406 159h.1M425 90h.1M24 45h.1M585 75h.1M394 214h.1M360 44h.1M151 19h.1M277 156h.1M281 39h.1M431 38h.1M120 94h.1M229 191h.1M268 1h.1M51 45h.1M18 220h.1M578 197h.1M574 211h.1M162 2h.1M252 195h.1M243 10h.1M349 8h.1M91 89h.1M407 211h.1M178 189h.1M73 227h.1M332 191h.1M263 175h.1M196 52h.1M417 67h.1M63 93h.1M242 36h.1M145 106h.1M33 100h.1M81 63h.1M140 93h.1M34 120h.1M415 13h.1M49 212h.1M314 112h.1M410 139h.1M13 153h.1M252 80h.1M584 127h.1M90 4h.1M344 4h.1M39 209h.1M393 128h.1M47 162h.1M575 28h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M291 143h.1M306 214h.1M429 178h.1M302 170h.1M319 180h.1M243 122h.1M362 117h.1M561 203h.1M364 106h.1M116 201h.1M272 5h.1M424 39h.1M106 225h.1M401 188h.1M361 155h.1M5 100h.1M40 114h.1M306 226h.1M131 7h.1M421 214h.1M501 138h.1M181 92h.1M472 179h.1M415 126h.1M534 128h.1M235 68h.1M442 99h.1M449 216h.1M141 76h.1M208 204h.1M85 61h.1M237 239h.1M580 36h.1M500 191h.1M173 164h.1M188 210h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M218 81h.1M263 63h.1M24 142h.1M545 225h.1M377 173h.1M76 38h.1M492 221h.1M456 120h.1M214 31h.1M427 51h.1M118 33h.1M459 165h.1M379 196h.1M379 186h.1M486 29h.1M385 53h.1M239 224h.1M119 106h.1M298 136h.1M596 187h.1M340 230h.1M474 103h.1M254 123h.1M96 201h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="51" y="38" fill="#e1efff"/>
+<use href="#glint" x="528" y="90" fill="#e1efff"/>
+<path d="M-10 228 4 240 33 237 47 237 76 219 90 210 119 192 133 194 162 220 176 231 205 236 219 243 248 240 262 222 291 211 305 218 334 211 348 218 377 219 391 206 420 191 434 195 463 205 477 207 506 196 520 210 549 228 563 229 592 233 606 246 635 246V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 228 4 240 33 237 47 237 76 219 90 210 119 192 133 194 162 220 176 231 205 236 219 243 248 240 262 222 291 211 305 218 334 211 348 218 377 219 391 206 420 191 434 195 463 205 477 207 506 196 520 210 549 228 563 229 592 233 606 246 635 246" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 273 4 264 33 263 47 273 76 275 90 266 119 271 133 274 162 274 176 276 205 292 219 289 248 283 262 262 291 241 305 252 334 280 348 285 377 289 391 280 420 276 434 277 463 290 477 275 506 236 520 246 549 261 563 264 592 268 606 278 635 287V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 328 4 322 33 289 47 285 76 291 90 303 119 329 133 313 162 304 176 308 205 297 219 302 248 292 262 290 291 279 305 292 334 336 348 329 377 328 391 315 420 311 434 317 463 323 477 326 506 336 520 337 549 334 563 320 592 285 606 300 635 320V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#79e0db"/>
+      <circle cx="93" cy="92" r="4" fill="#89cbff"/>
+      <circle cx="108" cy="92" r="4" fill="#ffdca0"/>
+      <text x="300" y="96" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">3820 / STRATEGY</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#afc1e2" fill="none" stroke-width="1.5"/>
+      <text x="76" y="121" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">FUZHOU / 1992—2010</text>
+<rect x="75" y="137" width="278" height="137" rx="8" fill="#192c50" stroke="#415f8b"/>
+<path d="M98 239L326 239" fill="none" stroke="#415f8b" stroke-width="2" stroke-linecap="round"/>
+<text x="98" y="260" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700">1992</text>
+<text x="326" y="260" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">2010</text>
+<g transform="translate(106 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.7s" repeatCount="indefinite"/><rect x="0" y="-42" width="24" height="42" rx="5" fill="#79e0db" opacity=".74"/></g></g>
+<g transform="translate(149 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.51s" repeatCount="indefinite"/><rect x="0" y="-64" width="24" height="64" rx="5" fill="#89cbff" opacity=".74"/></g></g>
+<g transform="translate(192 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.32s" repeatCount="indefinite"/><rect x="0" y="-86" width="24" height="86" rx="5" fill="#79e0db" opacity=".74"/></g></g>
+<g transform="translate(235 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="-0.13s" repeatCount="indefinite"/><rect x="0" y="-76" width="24" height="76" rx="5" fill="#89cbff" opacity=".74"/></g></g>
+<g transform="translate(278 238)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 1;1 1;1 .06" keyTimes="0;.27;.89;1" dur="7.2s" begin="0.06s" repeatCount="indefinite"/><rect x="0" y="-103" width="24" height="103" rx="5" fill="#79e0db" opacity=".74"/></g></g>
+<rect x="370" y="137" width="156" height="137" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="388" y="162" fill="#79e0db" font-family="monospace" font-size="11" font-weight="800">SOURCED Q&amp;A</text>
+<rect x="388" y="180" width="113" height="6" rx="3" fill="#415f8b"/>
+<rect x="388" y="198" width="91" height="6" rx="3" fill="#415f8b"/>
+<rect x="388" y="216" width="119" height="6" rx="3" fill="#415f8b"/>
+<rect x="388" y="234" width="68" height="6" rx="3" fill="#415f8b"/>
+<rect x="388" y="250" width="76" height="15" rx="7" fill="#89cbff" opacity=".18"/>
+<text x="426" y="261" fill="#89cbff" font-family="monospace" font-size="8" font-weight="700" text-anchor="middle">MAP / DATA</text>
+<g opacity="0"><animateTransform attributeName="transform" type="translate" values="-8 0;0 0;0 0" keyTimes="0;.25;1" dur="7.2s" begin="1.15s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.25;.89;1" dur="7.2s" begin="1.15s" repeatCount="indefinite"/><text x="502" y="260" fill="#79e0db" font-family="monospace" font-size="9" font-weight="800" text-anchor="end">[1]</text></g>
+<text x="75" y="294" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STRATEGY  /  INDICATORS  /  SOURCES</text>
+    </g>
 </svg>

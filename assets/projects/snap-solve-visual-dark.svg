@@ -3,36 +3,49 @@
   <title id="title">Snap Solve</title>
   <desc id="desc">A screen selection converted into Markdown and an answer.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de4c7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#5de4c7" stop-opacity=".17"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#79e0db"/><stop offset="1" stop-color="#b4acff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#79e0db" stop-opacity=".3"/><stop offset="1" stop-color="#b4acff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#b4acff" stop-opacity=".45"/><stop offset="1" stop-color="#b4acff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SNAP SOLVE</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
-  <text x="72" y="121" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CAPTURE / TRANSCRIBE / SOLVE</text>
-<rect x="72" y="138" width="204" height="129" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="91" y="160" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700">SCREEN SELECTION</text>
-<path d="M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15" fill="none" stroke="#5de4c7" stroke-width="3" stroke-linecap="round"><animate attributeName="d" values="M128 198v-9h15 M220 198v-9h-15 M128 211v9h15 M220 211v9h-15;M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15;M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15" keyTimes="0;.23;1" dur="6.3s" begin="-0.5s" repeatCount="indefinite"/></path>
-<rect x="103" y="178" width="142" height="52" rx="6" fill="#5de4c7" opacity="0"><animate attributeName="opacity" values="0;0;.33;0;0" keyTimes="0;.23;.27;.4;1" dur="6.3s" begin="-0.5s" repeatCount="indefinite"/></rect>
-<text x="174" y="212" fill="#eff5ff" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle">x² + 2x + 1 = 0</text>
-<text x="296" y="211" fill="#5de4c7" font-family="monospace" font-size="23" font-weight="800" text-anchor="middle">→</text>
-<rect x="317" y="138" width="211" height="129" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="336" y="160" fill="#9caec8" font-family="monospace" font-size="9" font-weight="700">MARKDOWN / ANSWER</text>
-<text x="336" y="187" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700">## Solution</text>
-<text x="336" y="207" fill="#eff5ff" font-family="monospace" font-size="11" font-weight="500">(x + 1)² = 0</text>
-<clipPath id="solution"><rect x="335" y="211" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;94;94;0" keyTimes="0;.26;.88;1" dur="6.3s" begin="0.8s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#solution)"><text x="336" y="225" fill="#5de4c7" font-family="monospace" font-size="12" font-weight="800">x = −1</text></g>
-<rect x="336" y="242" width="74" height="13" rx="6" fill="#5de4c7" opacity=".2"/>
-<text x="373" y="252" fill="#5de4c7" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">COPY</text>
-<text x="72" y="294" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SCREENSHOT  /  MARKDOWN  /  AI</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M162 165h.1M303 201h.1M315 8h.1M527 103h.1M315 124h.1M52 63h.1M246 176h.1M309 113h.1M404 54h.1M218 229h.1M0 60h.1M210 111h.1M554 92h.1M251 1h.1M102 134h.1M138 177h.1M497 209h.1M222 163h.1M176 236h.1M55 80h.1M191 112h.1M250 193h.1M331 35h.1M130 26h.1M477 32h.1M313 156h.1M211 111h.1M267 138h.1M407 47h.1M418 115h.1M591 53h.1M325 170h.1M126 127h.1M273 92h.1M344 85h.1M527 80h.1M474 206h.1M299 234h.1M523 151h.1M215 73h.1M592 15h.1M351 57h.1M77 80h.1M147 101h.1M29 57h.1M412 48h.1M117 5h.1M58 54h.1M469 138h.1M59 25h.1M433 25h.1M521 137h.1M97 61h.1M160 139h.1M132 36h.1M276 151h.1M366 29h.1M472 1h.1M272 40h.1M179 155h.1M377 136h.1M596 108h.1M238 21h.1M333 136h.1M595 206h.1M211 234h.1M588 31h.1M281 201h.1M459 75h.1M360 128h.1M540 117h.1M116 109h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M151 215h.1M200 66h.1M195 216h.1M288 23h.1M461 212h.1M216 92h.1M146 145h.1M173 142h.1M184 20h.1M426 47h.1M566 222h.1M122 104h.1M322 96h.1M113 135h.1M466 64h.1M445 186h.1M365 131h.1M69 55h.1M342 41h.1M400 172h.1M167 31h.1M124 57h.1M170 89h.1M568 40h.1M48 101h.1M9 23h.1M324 174h.1M533 19h.1M509 192h.1M462 59h.1M346 62h.1M41 43h.1M305 217h.1M314 125h.1M467 224h.1M178 85h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M75 58h.1M445 184h.1M373 93h.1M174 230h.1M594 153h.1M180 185h.1M372 13h.1M2 5h.1M16 25h.1M231 39h.1M88 28h.1M485 211h.1M587 192h.1M162 62h.1M441 205h.1M476 193h.1M129 125h.1M471 32h.1M88 61h.1M171 5h.1M320 204h.1M420 132h.1M434 84h.1M335 151h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="79" y="42" fill="#e1efff"/>
+<use href="#glint" x="544" y="66" fill="#e1efff"/>
+<path d="M-10 218 4 217 33 208 47 217 76 237 90 231 119 201 133 210 162 228 176 228 205 235 219 227 248 230 262 214 291 205 305 213 334 226 348 236 377 241 391 241 420 215 434 204 463 205 477 204 506 225 520 206 549 190 563 184 592 192 606 195 635 189V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 218 4 217 33 208 47 217 76 237 90 231 119 201 133 210 162 228 176 228 205 235 219 227 248 230 262 214 291 205 305 213 334 226 348 236 377 241 391 241 420 215 434 204 463 205 477 204 506 225 520 206 549 190 563 184 592 192 606 195 635 189" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 290 4 287 33 267 47 264 76 285 90 291 119 285 133 290 162 290 176 276 205 234 219 228 248 241 262 242 291 246 305 249 334 261 348 260 377 279 391 255 420 234 434 228 463 245 477 250 506 235 520 250 549 254 563 262 592 281 606 271 635 258V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 330 4 329 33 328 47 330 76 313 90 322 119 325 133 315 162 299 176 300 205 291 219 295 248 314 262 312 291 307 305 310 334 331 348 329 377 325 391 321 420 307 434 311 463 299 477 287 506 282 520 293 549 289 563 305 592 336 606 340 635 329V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#79e0db"/>
+      <circle cx="93" cy="92" r="4" fill="#b4acff"/>
+      <circle cx="108" cy="92" r="4" fill="#ffdca0"/>
+      <text x="300" y="96" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">SNAP SOLVE</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#afc1e2" fill="none" stroke-width="1.5"/>
+      <text x="72" y="121" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CAPTURE / TRANSCRIBE / SOLVE</text>
+<rect x="72" y="138" width="204" height="129" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="91" y="160" fill="#afc1e2" font-family="monospace" font-size="9" font-weight="700">SCREEN SELECTION</text>
+<path d="M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15" fill="none" stroke="#79e0db" stroke-width="3" stroke-linecap="round"><animate attributeName="d" values="M128 198v-9h15 M220 198v-9h-15 M128 211v9h15 M220 211v9h-15;M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15;M100 184v-9h15 M248 184v-9h-15 M100 224v9h15 M248 224v9h-15" keyTimes="0;.23;1" dur="6.3s" begin="-0.5s" repeatCount="indefinite"/></path>
+<rect x="103" y="178" width="142" height="52" rx="6" fill="#79e0db" opacity="0"><animate attributeName="opacity" values="0;0;.33;0;0" keyTimes="0;.23;.27;.4;1" dur="6.3s" begin="-0.5s" repeatCount="indefinite"/></rect>
+<text x="174" y="212" fill="#f0f6ff" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle">x² + 2x + 1 = 0</text>
+<text x="296" y="211" fill="#79e0db" font-family="monospace" font-size="23" font-weight="800" text-anchor="middle">→</text>
+<rect x="317" y="138" width="211" height="129" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="336" y="160" fill="#afc1e2" font-family="monospace" font-size="9" font-weight="700">MARKDOWN / ANSWER</text>
+<text x="336" y="187" fill="#b4acff" font-family="monospace" font-size="11" font-weight="700">## Solution</text>
+<text x="336" y="207" fill="#f0f6ff" font-family="monospace" font-size="11" font-weight="500">(x + 1)² = 0</text>
+<clipPath id="solution"><rect x="335" y="211" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;94;94;0" keyTimes="0;.26;.88;1" dur="6.3s" begin="0.8s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#solution)"><text x="336" y="225" fill="#79e0db" font-family="monospace" font-size="12" font-weight="800">x = −1</text></g>
+<rect x="336" y="242" width="74" height="13" rx="6" fill="#79e0db" opacity=".2"/>
+<text x="373" y="252" fill="#79e0db" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">COPY</text>
+<text x="72" y="294" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SCREENSHOT  /  MARKDOWN  /  AI</text>
+    </g>
 </svg>

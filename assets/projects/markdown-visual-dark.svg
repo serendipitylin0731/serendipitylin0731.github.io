@@ -3,37 +3,56 @@
   <title id="title">Markdown Preview and Compiler</title>
   <desc id="desc">A source editor beside rendered Markdown and a PDF export badge.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#59d4e7"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#a78bfa" stop-opacity=".17"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#b4acff"/><stop offset="1" stop-color="#89cbff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#b4acff" stop-opacity=".3"/><stop offset="1" stop-color="#89cbff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#b4acff" stop-opacity=".45"/><stop offset="1" stop-color="#b4acff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#89cbff" stop-opacity=".45"/><stop offset="1" stop-color="#89cbff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#a78bfa" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">MARKDOWN / PDF</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#a78bfa"/>
-  <text x="73" y="120" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">EDIT</text>
-<text x="319" y="120" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">PREVIEW</text>
-<path d="M299 112L299 283" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".65"/>
-<rect x="75" y="137" width="202" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="93" y="162" fill="#a78bfa" font-family="monospace" font-size="13" font-weight="800"># Project notes</text>
-<text x="93" y="188" fill="#9caec8" font-family="monospace" font-size="12" font-weight="500">- write</text>
-<text x="93" y="210" fill="#9caec8" font-family="monospace" font-size="12" font-weight="500">- preview</text>
-<clipPath id="edit-line"><rect x="92" y="219" width="0" height="17" rx="0" fill="white"><animate attributeName="width" values="0;100;100;0" keyTimes="0;.26;.88;1" dur="6.4s" begin="-0.65s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#edit-line)"><text x="93" y="232" fill="#a78bfa" font-family="monospace" font-size="12" font-weight="500">- export PDF</text></g>
-<rect x="94" y="219" width="2" height="16" rx="1" fill="#a78bfa"><animate attributeName="x" values="94;182;182;94" keyTimes="0;.26;.88;1" dur="6.4s" begin="-0.65s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;.8;0;0" keyTimes="0;.26;.44;1" dur="6.4s" begin="-0.65s" repeatCount="indefinite"/></rect>
-<rect x="318" y="137" width="207" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="335" y="167" fill="#eff5ff" font-family="monospace" font-size="16" font-weight="800">Project notes</text>
-<path d="M335 177L501 177" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round"/>
-<rect x="336" y="194" width="7" height="7" rx="2" fill="#59d4e7"/><text x="352" y="202" fill="#9caec8" font-family="monospace" font-size="11" font-weight="500">write</text>
-<rect x="336" y="215" width="7" height="7" rx="2" fill="#59d4e7"/><text x="352" y="223" fill="#9caec8" font-family="monospace" font-size="11" font-weight="500">preview</text>
-<g opacity="0"><animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 0" keyTimes="0;.24;1" dur="6.4s" begin="0.18s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.24;.9;1" dur="6.4s" begin="0.18s" repeatCount="indefinite"/><rect x="336" y="236" width="7" height="7" rx="2" fill="#59d4e7"/><text x="352" y="244" fill="#9caec8" font-family="monospace" font-size="11" font-weight="500">export PDF</text></g>
-<g opacity="0"><animateTransform attributeName="transform" type="translate" values="12 0;0 0;0 0" keyTimes="0;.26;1" dur="6.4s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.26;.88;1" dur="6.4s" begin="0.9s" repeatCount="indefinite"/><rect x="432" y="279" width="93" height="22" rx="11" fill="#a78bfa" opacity=".15"/><text x="478" y="294" fill="#a78bfa" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">PDF READY</text></g>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M451 100h.1M572 220h.1M317 52h.1M559 153h.1M120 90h.1M104 57h.1M286 222h.1M273 26h.1M361 67h.1M39 40h.1M120 114h.1M276 131h.1M582 129h.1M410 222h.1M291 161h.1M101 14h.1M227 62h.1M375 2h.1M494 135h.1M506 205h.1M498 97h.1M35 16h.1M342 224h.1M131 67h.1M464 232h.1M241 180h.1M300 82h.1M264 207h.1M359 205h.1M81 184h.1M367 18h.1M432 98h.1M206 53h.1M437 68h.1M393 143h.1M67 223h.1M532 237h.1M10 39h.1M234 10h.1M594 20h.1M34 18h.1M371 70h.1M545 126h.1M64 135h.1M83 197h.1M584 14h.1M580 31h.1M94 9h.1M205 201h.1M263 114h.1M91 127h.1M81 102h.1M263 192h.1M370 218h.1M307 134h.1M294 179h.1M279 221h.1M324 152h.1M52 101h.1M388 81h.1M217 171h.1M219 5h.1M468 157h.1M407 41h.1M131 123h.1M438 39h.1M121 64h.1M366 225h.1M583 171h.1M328 165h.1M386 44h.1M459 35h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M38 180h.1M110 5h.1M357 149h.1M386 9h.1M234 132h.1M130 199h.1M290 192h.1M204 183h.1M202 99h.1M595 42h.1M149 61h.1M289 156h.1M235 47h.1M198 101h.1M546 208h.1M549 207h.1M217 35h.1M395 126h.1M322 131h.1M552 100h.1M262 33h.1M14 159h.1M170 90h.1M111 171h.1M196 132h.1M481 124h.1M77 221h.1M31 21h.1M296 229h.1M571 123h.1M498 186h.1M186 145h.1M558 15h.1M157 18h.1M188 141h.1M331 195h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M265 73h.1M464 155h.1M429 84h.1M101 59h.1M92 93h.1M270 131h.1M563 111h.1M510 148h.1M366 220h.1M339 106h.1M291 139h.1M37 199h.1M539 40h.1M136 207h.1M416 204h.1M409 175h.1M317 198h.1M571 104h.1M561 191h.1M568 84h.1M132 68h.1M404 130h.1M26 39h.1M325 32h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="97" y="59" fill="#e1efff"/>
+<use href="#glint" x="512" y="104" fill="#e1efff"/>
+<path d="M-10 199 4 218 33 239 47 228 76 211 90 215 119 211 133 206 162 204 176 205 205 227 219 227 248 227 262 220 291 230 305 228 334 223 348 214 377 205 391 206 420 234 434 228 463 210 477 213 506 236 520 229 549 212 563 224 592 234 606 229 635 232V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 199 4 218 33 239 47 228 76 211 90 215 119 211 133 206 162 204 176 205 205 227 219 227 248 227 262 220 291 230 305 228 334 223 348 214 377 205 391 206 420 234 434 228 463 210 477 213 506 236 520 229 549 212 563 224 592 234 606 229 635 232" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 259 4 272 33 274 47 259 76 242 90 239 119 246 133 247 162 275 176 265 205 259 219 263 248 264 262 253 291 238 305 256 334 274 348 269 377 273 391 271 420 279 434 277 463 258 477 270 506 292 520 281 549 262 563 269 592 258 606 253 635 236V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 280 4 292 33 294 47 294 76 281 90 292 119 335 133 324 162 295 176 303 205 292 219 305 248 316 262 307 291 292 305 298 334 283 348 291 377 314 391 305 420 291 434 284 463 297 477 291 506 304 520 301 549 281 563 287 592 300 606 291 635 298V360H-10Z" fill="#101b37" opacity=".84"/>
+  <defs>
+      <linearGradient id="paper" x2="1" y2="0"><stop stop-color="#cedcff"/><stop offset=".18" stop-color="#f9fcff"/><stop offset="1" stop-color="#e8efff"/></linearGradient>
+    </defs>
+    <g transform="rotate(-4 301 182)">
+      <path d="M71 77Q190 43 303 87Q390 49 531 78V297Q387 265 303 309Q195 266 71 297Z" fill="#405894" stroke="#a1caff" stroke-width="3"/>
+      <path d="M78 72Q189 39 303 83Q390 44 524 72V285Q387 256 303 298Q195 256 78 285Z" fill="#b4c4e8"/>
+      <path d="M84 64Q210 34 303 80V286Q195 247 84 273Z" fill="#17294c"/>
+      <path d="M303 80Q402 34 518 64V273Q386 248 303 286Z" fill="url(#paper)"/>
+      <text x="113" y="104" fill="#99b6dc" font-family="monospace" font-size="13" font-weight="800" letter-spacing="2">NOTES.MD</text>
+      <text x="113" y="144" fill="#c4baff" font-family="monospace" font-size="17" font-weight="800"># Project notes</text>
+      <text x="113" y="178" fill="#e4f4ff" font-family="monospace" font-size="16" font-weight="600">- write</text>
+      <text x="113" y="205" fill="#e4f4ff" font-family="monospace" font-size="16" font-weight="600">- preview</text>
+      <clipPath id="edit-line"><rect x="112" y="213" width="0" height="25" rx="0" fill="white"><animate attributeName="width" values="0;121;121;0" keyTimes="0;.26;.88;1" dur="6.4s" begin="-2.4s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#edit-line)"><text x="113" y="232" fill="#92dcff" font-family="monospace" font-size="16" font-weight="700">- export PDF</text></g>
+      <rect x="113" y="217" width="2" height="19" rx="1" fill="#92dcff"><animate attributeName="x" values="113;233;233;113" keyTimes="0;.26;.88;1" dur="6.4s" begin="-2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;.8;0;0" keyTimes="0;.26;.44;1" dur="6.4s" begin="-2.4s" repeatCount="indefinite"/></rect>
+      <text x="337" y="118" fill="#293f79" font-family="serif" font-size="23" font-weight="bold">Project notes</text>
+      <path d="M337 134L483 134" fill="none" stroke="#98b3ea" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="343" cy="156" r="4" fill="#728ced"/><text x="358" y="161" fill="#495594" font-family="monospace" font-size="16" font-weight="700">write</text><circle cx="343" cy="184" r="4" fill="#728ced"/><text x="358" y="189" fill="#495594" font-family="monospace" font-size="16" font-weight="700">preview</text>
+      <g><animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 0" keyTimes="0;.21;1" dur="6.4s" begin="-1.62s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.21;.79;1" dur="6.4s" begin="-1.62s" repeatCount="indefinite"/>
+        <circle cx="343" cy="212" r="4" fill="#728ced"/><text x="358" y="217" fill="#495594" font-family="monospace" font-size="16" font-weight="700">export PDF</text>
+      </g>
+      <path d="M458 55V99L475 88 492 99V58Z" fill="#f59a80"/>
+    </g>
+    <g transform="rotate(9 480 258)">
+      <g><animateTransform attributeName="transform" type="translate" values="0 12;0 -4;0 0;0 0;0 12" keyTimes="0;.17;.27;.83;1" dur="6.4s" begin="-0.86s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".28;1;1;.28" keyTimes="0;.2;.82;1" dur="6.4s" begin="-0.86s" repeatCount="indefinite"/>
+        <rect x="429" y="236" width="102" height="58" rx="14" fill="#b64152"/>
+        <rect x="429" y="231" width="102" height="58" rx="14" fill="#e85959" stroke="#ffccb8"/>
+        <text x="480" y="269" fill="#ffffff" font-family="monospace" font-size="28" font-weight="800" text-anchor="middle" letter-spacing="2">PDF</text>
+      </g>
+    </g>
 </svg>

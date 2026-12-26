@@ -1,204 +1,304 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 565">
-  <style>:root { color-scheme: only dark; }</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 565" lang="zh">
   <title>学习经历与竞赛获奖时间轴</title>
   <desc>学校以连续线段表示在校时间：2013.09 至 2019.06 温岭市城东小学；2019.09 至 2022.06 台州椒江北书学校；2022.09 至 2025.06 台州市书生中学；2025.09 至今上海交通大学致远学院。获奖节点：2023.09 全国中学生奥林匹克数学竞赛三等奖；2024.03 台州市数学、物理、信息学竞赛一等奖及化学竞赛二等奖；2024.09 全国中学生物理竞赛三等奖；2025.11 全国大学生数学竞赛三等奖；2026.10 中国教育技术协会“AI+教育”创新应用技能大赛二等奖；2026.11 中国电信星辰杯高校AI算子开发挑战赛一等奖。</desc>
-  <defs><linearGradient id="award-card"><stop offset="0" stop-color="#22213e"/><stop offset="1" stop-color="#22213e"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101728"/><stop offset="1" stop-color="#1b1b33"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern></defs>
-  <rect x="1" y="1" width="1698" height="563" rx="24" fill="url(#bg)" stroke="#465574"/>
-  <rect x="1" y="1" width="1698" height="563" rx="24" fill="url(#grid)"/>
-  <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Inter, sans-serif">
-    <text x="44" y="52" fill="#5de4c7" font-size="24" font-weight="700" letter-spacing="2">学习经历</text>
-    <text x="44" y="391" fill="#a78bfa" font-size="24" font-weight="700" letter-spacing="2">竞赛获奖</text>
-    <path d="M66 250H1665" stroke="#4a5874" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-    <path d="M66 271H1665" stroke="#4a5874" stroke-width="2" stroke-dasharray="2 12" opacity=".6"/>
-    <a href="https://www.baike.com/wikiid/2820791733395514682" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="165" y="172" text-anchor="middle" fill="#5de4c7" font-size="22" font-weight="700" text-decoration="underline">温岭市城东小学</text></a>
-    <text x="165" y="208" text-anchor="middle" fill="#b6c2d9" font-size="17" font-weight="600">2013.09 — 2019.06</text>
-    <path d="M80 250H250" stroke="#5de4c7" stroke-width="11" stroke-linecap="round"/>
-    <a href="https://www.beishu.xin/" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="360" y="172" text-anchor="middle" fill="#5de4c7" font-size="22" font-weight="700" text-decoration="underline">台州椒江北书学校</text></a>
-    <text x="360" y="208" text-anchor="middle" fill="#b6c2d9" font-size="17" font-weight="600">2019.09 — 2022.06</text>
-    <path d="M280 250H440" stroke="#5de4c7" stroke-width="11" stroke-linecap="round"/>
-    <a href="https://baike.baidu.com/item/%E5%8F%B0%E5%B7%9E%E5%B8%82%E4%B9%A6%E7%94%9F%E4%B8%AD%E5%AD%A6/5269059" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="780" y="172" text-anchor="middle" fill="#5de4c7" font-size="22" font-weight="700" text-decoration="underline">台州市书生中学</text></a>
-    <text x="780" y="208" text-anchor="middle" fill="#b6c2d9" font-size="17" font-weight="600">2022.09 — 2025.06</text>
-    <path d="M480 250H1080" stroke="#5de4c7" stroke-width="11" stroke-linecap="round"/>
-    <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="1400" y="151" text-anchor="middle" fill="#5de4c7" font-size="22" font-weight="700" text-decoration="underline">上海交通大学</text></a>
-    <a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer" style="cursor:pointer"><text x="1400" y="180" text-anchor="middle" fill="#5de4c7" font-size="22" font-weight="700" text-decoration="underline">致远学院</text></a>
-    <text x="1400" y="208" text-anchor="middle" fill="#b6c2d9" font-size="17" font-weight="600">2025.09 — 至今</text>
-    <path d="M1120 250H1660" stroke="#5de4c7" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="560" cy="250" r="13" fill="#101728" stroke="#a78bfa" stroke-width="3"/>
-    <circle cx="560" cy="250" r="5" fill="#a78bfa"/>
-    <circle cx="560" cy="250" r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="14;25" dur="4.8s" begin="0s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="0s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M560 265V349" stroke="#a78bfa" stroke-width="2" opacity=".8"/>
-    <circle cx="560" cy="265" r="3" fill="#a78bfa" opacity="0">
-      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="0.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="0.2s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="465" y="349" width="190" height="180" rx="18" fill="url(#award-card)" stroke="#a78bfa" stroke-opacity=".48"/>
-    <path d="M491 392h138" stroke="#a78bfa" stroke-opacity=".26" stroke-width="1"/>
-    <path d="M538 349h44" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0">
-      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="1.55s" repeatCount="indefinite"/>
-    </path>
-    <text x="560" y="381" text-anchor="middle" fill="#a78bfa" font-size="19" font-weight="700">2023.09</text>
-    <text x="560" y="421" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">全国中学生</text>
-    <text x="560" y="446" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">奥林匹克数学竞赛</text>
-    <text x="560" y="471" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">三等奖</text>
-    <g transform="translate(560 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0s" repeatCount="indefinite"/>
-      <circle r="8" fill="#a47759" stroke="#cfaa91" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#cfaa91" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="0.46s" repeatCount="indefinite"/>
+  <style>
+    :root {color-scheme:only dark;user-select:none;cursor:grab}
+    :root:active {cursor:grabbing}
+    text {font-family:Inter,Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+    a {cursor:pointer;transition:color .2s;fill:currentColor}
+    a:hover,a:focus-visible {color:#ffdca0}
+    a:hover rect,a:focus-visible rect {fill:currentColor;fill-opacity:.09}
+    .date,.month {font-family:ui-monospace,Consolas,monospace;letter-spacing:.4px}
+    .date {fill:#c4d3eb;font-size:19px}
+    .month {font-size:22px;font-weight:600}
+    .beacon {animation:twinkle 3.6s ease-in-out infinite alternate}
+    .foam {animation:drift 3s ease-in-out infinite alternate}
+    @keyframes twinkle {from{opacity:.32}to{opacity:1}}
+    @keyframes drift {from{transform:translateX(-3px)}to{transform:translateX(6px)}}
+  </style>
+  <defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#101b37"/><stop offset="1" stop-color="#152849"/></linearGradient><linearGradient id="card" x2="1" y2="1"><stop stop-color="#1e3459"/><stop offset="1" stop-color="#101c37"/></linearGradient><linearGradient id="rank-1" x2="1" y2="1"><stop stop-color="#fff3b5"/><stop offset="1" stop-color="#efb456"/></linearGradient><linearGradient id="rank-2" x2="1" y2="1"><stop stop-color="#f3f9fc"/><stop offset="1" stop-color="#a0b7cf"/></linearGradient><linearGradient id="rank-3" x2="1" y2="1"><stop stop-color="#ffd5ba"/><stop offset="1" stop-color="#d18b61"/></linearGradient>
+    <linearGradient id="track" gradientUnits="userSpaceOnUse" x1="30" x2="1670">
+      <stop stop-color="#89cbff"/><stop offset="1" stop-color="#b4acff"/>
+    </linearGradient>
+    <radialGradient id="dawn"><stop stop-color="#89cbff" stop-opacity=".37"/><stop offset="1" stop-color="#89cbff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g aria-hidden="true">
+    <rect width="1700" height="565" fill="url(#sky)"/>
+    <ellipse cx="193" cy="500" rx="464" ry="320" fill="url(#dawn)"/>
+    <g fill="#c5e0ff" opacity=".42"><circle cx="1478" cy="71" r="1.5"/><circle cx="1097" cy="107" r="0.7"/><circle cx="793" cy="453" r="0.7"/><circle cx="1401" cy="521" r="1"/><circle cx="1198" cy="270" r="1.5"/><circle cx="1124" cy="274" r="1"/><circle cx="1572" cy="125" r="1.5"/><circle cx="823" cy="13" r="1"/><circle cx="1674" cy="216" r="1"/><circle cx="1691" cy="346" r="1"/><circle cx="1377" cy="430" r="1"/><circle cx="1633" cy="512" r="1.5"/><circle cx="247" cy="315" r="1"/><circle cx="652" cy="468" r="1"/><circle cx="103" cy="64" r="1"/><circle cx="738" cy="98" r="0.7"/><circle cx="453" cy="524" r="1"/><circle cx="111" cy="321" r="1.5"/><circle cx="1323" cy="332" r="1.5"/><circle cx="302" cy="322" r="1.5"/><circle cx="554" cy="83" r="1"/><circle cx="936" cy="497" r="1.5"/><circle cx="368" cy="296" r="1.5"/><circle cx="590" cy="168" r="0.7"/><circle cx="1355" cy="324" r="1"/><circle cx="841" cy="240" r="1"/><circle cx="1429" cy="302" r="1"/><circle cx="131" cy="452" r="1.5"/><circle cx="1331" cy="343" r="1.5"/><circle cx="1192" cy="330" r="1"/><circle cx="1317" cy="49" r="1.5"/><circle cx="1604" cy="264" r="1.5"/><circle cx="911" cy="151" r="1"/><circle cx="302" cy="372" r="1.5"/><circle cx="1469" cy="547" r="1.5"/><circle cx="1291" cy="501" r="1.5"/><circle cx="1228" cy="490" r="1.5"/><circle cx="1678" cy="288" r="0.7"/><circle cx="1359" cy="106" r="1.5"/><circle cx="548" cy="311" r="1.5"/><circle cx="1440" cy="348" r="1.5"/><circle cx="162" cy="461" r="1"/><circle cx="1130" cy="78" r="0.7"/><circle cx="1611" cy="242" r="0.7"/><circle cx="816" cy="176" r="0.7"/><circle cx="377" cy="105" r="1"/><circle cx="538" cy="167" r="1"/><circle cx="928" cy="499" r="1.5"/><circle cx="97" cy="560" r="1"/><circle cx="1493" cy="30" r="1.5"/><circle cx="570" cy="199" r="1.5"/><circle cx="606" cy="285" r="1"/><circle cx="1106" cy="161" r="0.7"/><circle cx="41" cy="390" r="1"/><circle cx="638" cy="260" r="1.5"/><circle cx="225" cy="115" r="0.7"/><circle cx="544" cy="172" r="1.5"/><circle cx="1414" cy="96" r="1"/><circle cx="149" cy="180" r="1"/><circle cx="612" cy="255" r="1.5"/><circle cx="332" cy="525" r="0.7"/><circle cx="451" cy="7" r="0.7"/><circle cx="892" cy="328" r="1"/><circle cx="300" cy="445" r="1"/><circle cx="1401" cy="543" r="1"/><circle cx="1410" cy="528" r="0.7"/><circle cx="1414" cy="388" r="1"/><circle cx="770" cy="296" r="0.7"/><circle cx="76" cy="156" r="1"/><circle cx="1247" cy="94" r="1"/><circle cx="846" cy="420" r="1.5"/><circle cx="1583" cy="307" r="1"/><circle cx="215" cy="121" r="1"/><circle cx="1250" cy="460" r="1.5"/><circle cx="406" cy="275" r="0.7"/><circle cx="1124" cy="376" r="1.5"/><circle cx="621" cy="408" r="1.5"/><circle cx="1367" cy="317" r="1"/><circle cx="421" cy="167" r="1"/><circle cx="559" cy="357" r="1"/><circle cx="1566" cy="34" r="1"/><circle cx="527" cy="561" r="1.5"/><circle cx="1030" cy="266" r="1.5"/><circle cx="369" cy="47" r="1.5"/><circle cx="568" cy="352" r="1"/><circle cx="1027" cy="359" r="1"/><circle cx="154" cy="43" r="1.5"/><circle cx="410" cy="354" r="1.5"/><circle cx="92" cy="561" r="1.5"/><circle cx="1049" cy="338" r="1.5"/><circle cx="1466" cy="257" r="1.5"/><circle cx="1581" cy="149" r="0.7"/><circle cx="822" cy="492" r="1.5"/><circle cx="534" cy="370" r="1.5"/><circle cx="1235" cy="174" r="1"/><circle cx="990" cy="393" r="0.7"/><circle cx="1169" cy="509" r="0.7"/><circle cx="1104" cy="506" r="1.5"/><circle cx="1242" cy="491" r="0.7"/><circle cx="998" cy="497" r="1"/><circle cx="594" cy="440" r="0.7"/><circle cx="1313" cy="495" r="1.5"/><circle cx="1498" cy="499" r="0.7"/><circle cx="1671" cy="469" r="0.7"/><circle cx="1567" cy="345" r="1.5"/><circle cx="375" cy="228" r="0.7"/><circle cx="1253" cy="372" r="1"/><circle cx="673" cy="230" r="0.7"/><circle cx="150" cy="320" r="1"/><circle cx="1619" cy="329" r="1.5"/><circle cx="1687" cy="179" r="1"/><circle cx="1256" cy="6" r="1"/><circle cx="27" cy="207" r="0.7"/><circle cx="181" cy="96" r="1.5"/><circle cx="411" cy="462" r="0.7"/><circle cx="1355" cy="228" r="1"/><circle cx="905" cy="239" r="0.7"/><circle cx="812" cy="376" r="0.7"/><circle cx="1495" cy="62" r="1.5"/><circle cx="35" cy="562" r="0.7"/><circle cx="304" cy="119" r="1.5"/><circle cx="458" cy="221" r="1"/><circle cx="1388" cy="60" r="1"/><circle cx="482" cy="176" r="1.5"/><circle cx="1034" cy="472" r="1"/><circle cx="515" cy="104" r="0.7"/><circle cx="794" cy="517" r="0.7"/><circle cx="39" cy="45" r="1.5"/><circle cx="115" cy="11" r="1.5"/><circle cx="306" cy="541" r="1"/><circle cx="393" cy="462" r="0.7"/><circle cx="1492" cy="95" r="1"/><circle cx="815" cy="356" r="1"/><circle cx="341" cy="342" r="1"/><circle cx="1215" cy="248" r="0.7"/><circle cx="1361" cy="407" r="0.7"/><circle cx="98" cy="489" r="1.5"/><circle cx="322" cy="54" r="0.7"/><circle cx="473" cy="372" r="1.5"/><circle cx="541" cy="205" r="1.5"/><circle cx="1684" cy="14" r="0.7"/><circle cx="116" cy="145" r="0.7"/><circle cx="557" cy="189" r="1"/><circle cx="1583" cy="464" r="1.5"/><circle cx="1091" cy="146" r="1.5"/><circle cx="151" cy="415" r="1.5"/><circle cx="688" cy="411" r="0.7"/><circle cx="752" cy="49" r="0.7"/><circle cx="945" cy="117" r="0.7"/><circle cx="1611" cy="50" r="1.5"/></g>
+    <g stroke="#c5e0ff" fill="none" stroke-opacity=".23">
+      <path d="M-15 74Q604-31 1270 26T1800 82 M-80 86Q768-69 1750 65" />
+      <circle cx="190" cy="560" r="212"/>
+      <circle cx="190" cy="560" r="224" stroke-dasharray="1 7" stroke-width="4"/>
+      <path d="M0 361Q211 381 348 565 M20 565Q79 301 519 308" />
+    </g>
+    <g fill="#ffdca0">
+      <path d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" transform="translate(310 334)"/>
+      <path class="beacon" d="M0-8L1-1L6 0L1 1L0 8L-1 1L-6 0L-1-1Z" transform="translate(99 390)"/>
+      <circle r="3"><animateMotion path="M20 565Q79 301 519 308" dur="15s" repeatCount="indefinite"/></circle>
+    </g>
+    <path fill="#263e69" d="M0 414L27 398 58 423 73 420 131 451 165 438 249 464 342 384 360 395 386 382 458 456 475 565H0Z"/>
+    <path fill="#1e3258" d="M0 442L48 426 70 438 89 431 166 475 249 461 317 422 341 436 381 408 460 459 524 565H0Z"/>
+    <path stroke="#c5e0ff" stroke-opacity=".36" fill="none" d="M0 442L48 426 70 438 89 431 166 475 M249 461L317 422 341 436 381 408 415 430"/>
+    <g transform="translate(194 447)" fill="#182744" stroke="#c5e0ff" stroke-linejoin="round" stroke-width="1.6">
+      <g transform="rotate(-36)">
+        <rect x="5" y="-8" width="84" height="16"/>
+        <rect x="78" y="-11" width="8" height="22"/>
+        <path d="M74-8V8M61-8V8"/>
+      </g>
+      <path d="M-49 39V0A49 49 0 0 1 49 0V39Z"/>
+      <path d="M-31 0A31 49 0 0 1 31 0 M-16 0A16 49 0 0 1 16 0 M-43 9V32 M42 9V32 M-54 20H54"/>
+      <rect x="-54" y="0" width="108" height="7"/>
+      <path stroke="#ffdca0" stroke-width="6" stroke-dasharray="5 8" d="M-34 14H35"/>
+      <path d="M-90 31V16H-54V31 M-82 16V-12 M-88 0H-75 M54 34V14H79V34 M65 14V-26 M60-14H70"/>
+      <circle cx="65" cy="-26" r="2.5" class="beacon" fill="#ffdca0" stroke="none"/>
+    </g>
+    <path fill="#0a122a" d="M0 515L60 496 87 493 106 470 138 475 154 468 198 472 254 470 273 477 315 497 357 510 420 507 483 520 513 565H0Z"/>
+    <path fill="none" stroke="#c5e0ff" stroke-width="1.2" opacity=".35"
+        d="M0 515L60 496 87 493 106 470 138 475 154 468 198 472 254 470 273 477 315 497 357 510 420 507
+           M-16 532L88 506 111 485 163 482 M277 496L319 509 345 528 408 521 M308 516L329 533 364 543"/>
+    <path stroke="#ffdca0" stroke-width="2" stroke-dasharray="4 10" opacity=".84" fill="none"
+        d="M45 565C48 524 217 554 209 521S167 503 183 479"/>
+  </g>
+  <g text-anchor="middle" color="#89cbff" fill="#f0f5ff">
+    <g text-anchor="start" font-weight="700" font-size="20" letter-spacing="2">
+      <text x="34" y="42" fill="#89cbff">学习经历</text>
+      <text x="34" y="312" fill="#ffdca0">竞赛获奖</text>
+    </g>
+    <path d="M30 246H1670" stroke="url(#track)" stroke-width="2.5" opacity=".42"/>
+<g transform="translate(130 0)">
+      <g transform="translate(0 85)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+        <path d="M-30 20H30 M-24 20V-3H24V20 M-10 20V-9L0-16 10-9V20 M-4 20V10H4V20
+           M-18 3V5 M-18 11V13 M18 3V5 M18 11V13 M0-16V-28L11-25L0-22"/>
+       <circle r="4"/>
+      </g>
+<a href="https://www.baike.com/wikiid/2820791733395514682" target="_blank" rel="noopener noreferrer" transform="translate(0 0)">
+        <rect x="-97.5" y="126" width="195" height="45" rx="9" fill="transparent"/>
+<text x="-8" y="157" font-size="23" font-weight="700">温岭市城东小学</text>
+<path transform="translate(86.5 145)"
+            d="M-5 5L5-5M-5-5H5V5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </a>
+<text class="date" y="207">2013.09 — 2019.06</text></g>
+<g transform="translate(352 0)">
+      <g transform="translate(0 85)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+        <path d="M-26 10H26L16 19H-15Z M-3-24V5H-23Z M3-17V5H22Z"/>
+       <path class="foam" d="M-30 23Q-26 20-22 23T-14 23T-6 23T2 23T10 23T18 23T26 23"/>
+      </g>
+<a href="https://www.beishu.xin/" target="_blank" rel="noopener noreferrer" transform="translate(0 0)">
+        <rect x="-109" y="126" width="218" height="45" rx="9" fill="transparent"/>
+<text x="-8" y="157" font-size="23" font-weight="700">台州椒江北书学校</text>
+<path transform="translate(98 145)"
+            d="M-5 5L5-5M-5-5H5V5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </a>
+<text class="date" y="207">2019.09 — 2022.06</text></g>
+<g transform="translate(759 0)">
+      <g transform="translate(0 85)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+        <path d="M0 2Q-10-8-24-6V14Q-10 12 0 21Q10 12 24 14V-6Q10-8 0 2V21
+                M-30 1V20Q-17 18-10 21 M30 1V20Q17 18 10 21 M-14-14L-18-18 M14-14L18-18"/>
+       <path class="beacon" fill="currentColor" d="M0-27Q1-17 8-16Q1-15 0-6Q-1-15-8-16Q-1-17 0-27Z"/>
+      </g>
+<a href="https://baike.baidu.com/item/%E5%8F%B0%E5%B7%9E%E5%B8%82%E4%B9%A6%E7%94%9F%E4%B8%AD%E5%AD%A6/5269059" target="_blank" rel="noopener noreferrer" transform="translate(0 0)">
+        <rect x="-97.5" y="126" width="195" height="45" rx="9" fill="transparent"/>
+<text x="-8" y="157" font-size="23" font-weight="700">台州市书生中学</text>
+<path transform="translate(86.5 145)"
+            d="M-5 5L5-5M-5-5H5V5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </a>
+<text class="date" y="207">2022.09 — 2025.06</text></g>
+<g transform="translate(1362 0)">
+      <g transform="translate(0 85)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+        <circle r="20"/>
+       <g transform="rotate(-25)">
+         <path d="M-19-6C-40-4-40 8 0 8S40-4 19-6"/>
+         <circle cx="30" cy="4" r="3" fill="currentColor" stroke="none">
+           <animateMotion path="M0 0 Q-30 9 -60 0 Q-70 -6 -50 -10" dur="6s" repeatCount="indefinite"/>
+           <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.76;.86;1" dur="6s" repeatCount="indefinite"/>
+         </circle>
+       </g>
+       <path d="M-12 -6Q-9 -12-4 -13 M21-24V-14 M16-19H26"/>
+      </g>
+<a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer" transform="translate(-75 0)">
+        <rect x="-87.5" y="126" width="175" height="45" rx="9" fill="transparent"/>
+<text x="-8" y="157" font-size="23" font-weight="700">上海交通大学</text>
+<path transform="translate(76.5 145)"
+            d="M-5 5L5-5M-5-5H5V5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </a>
+<a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer" transform="translate(97 0)">
+        <rect x="-65" y="126" width="130" height="45" rx="9" fill="transparent"/>
+<text x="-8" y="157" font-size="23" font-weight="700">致远学院</text>
+<path transform="translate(54 145)"
+            d="M-5 5L5-5M-5-5H5V5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </a>
+<text class="date" y="207">2025.09 — 至今</text></g>
+<path d="M30 246H229 M245 246H460 M476 246H1042 M1058 246H1670" stroke="url(#track)" stroke-linecap="round" stroke-width="5"/>
+    <g fill="#f0f5ff">
+      <animateMotion path="M30 246H1670" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.96;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="12" opacity=".16"/><circle r="4"/>
+    </g>
+    <g color="#ffdca0">
+<g transform="translate(530 0)">
+      <path d="M0 247V314" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+      <circle cy="246" r="12" fill="url(#card)" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M0 237Q1 245 9 246Q1 247 0 255Q-1 247-9 246Q-1 245 0 237"/>
+      <circle cy="246" r="12" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0">
+        <animate attributeName="r" values="12;27;27" keyTimes="0;.18;1" dur="9s" begin="2.74s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.94;0;0" keyTimes="0;.04;.18;1" dur="9s" begin="2.74s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">3</text>
-    </g></g>
-    <circle cx="770" cy="250" r="13" fill="#101728" stroke="#a78bfa" stroke-width="3"/>
-    <circle cx="770" cy="250" r="5" fill="#a78bfa"/>
-    <circle cx="770" cy="250" r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="14;25" dur="4.8s" begin="0.48s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="0.48s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M770 265V349" stroke="#a78bfa" stroke-width="2" opacity=".8"/>
-    <circle cx="770" cy="265" r="3" fill="#a78bfa" opacity="0">
-      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="0.68s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="0.68s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="675" y="349" width="190" height="180" rx="18" fill="url(#award-card)" stroke="#a78bfa" stroke-opacity=".48"/>
-    <path d="M701 392h138" stroke="#a78bfa" stroke-opacity=".26" stroke-width="1"/>
-    <path d="M748 349h44" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0">
-      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="2.03s" repeatCount="indefinite"/>
-    </path>
-    <text x="770" y="381" text-anchor="middle" fill="#a78bfa" font-size="19" font-weight="700">2024.03</text>
-    <text x="770" y="421" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">台州市数学、物理、</text>
-    <text x="770" y="446" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">信息学竞赛一等奖</text>
-    <text x="770" y="471" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">化学竞赛二等奖</text>
-    <g transform="translate(759 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0.48s" repeatCount="indefinite"/>
-      <circle r="8" fill="#bc954f" stroke="#ecd496" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#ecd496" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="0.94s" repeatCount="indefinite"/>
+      <circle cy="255" r="3.5" fill="currentColor" opacity="0">
+        <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="2.74s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="2.74s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">1</text>
-    </g></g><g transform="translate(781 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0.68s" repeatCount="indefinite"/>
-      <circle r="8" fill="#9aa8b5" stroke="#d6dfe6" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#d6dfe6" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="0.94s" repeatCount="indefinite"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <text class="month" y="352" fill="currentColor">2023.09</text>
+      <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
+      <g font-size="19" font-weight="500"><text y="406">全国中学生</text><text y="434">奥林匹克数学竞赛</text><text y="462">三等奖</text></g>
+      <path stroke="currentColor" stroke-opacity=".35" d="M-72 508H-46 M46 508H72"/>
+      <g transform="translate(0 508)">
+        <circle r="15" fill="url(#rank-3)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">3</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="3.64s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+<g transform="translate(738 0)">
+      <path d="M0 247V314" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+      <circle cy="246" r="12" fill="url(#card)" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M0 237Q1 245 9 246Q1 247 0 255Q-1 247-9 246Q-1 245 0 237"/>
+      <circle cy="246" r="12" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0">
+        <animate attributeName="r" values="12;27;27" keyTimes="0;.18;1" dur="9s" begin="3.89s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.94;0;0" keyTimes="0;.04;.18;1" dur="9s" begin="3.89s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">2</text>
-    </g></g>
-    <circle cx="980" cy="250" r="13" fill="#101728" stroke="#a78bfa" stroke-width="3"/>
-    <circle cx="980" cy="250" r="5" fill="#a78bfa"/>
-    <circle cx="980" cy="250" r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="14;25" dur="4.8s" begin="0.96s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="0.96s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M980 265V349" stroke="#a78bfa" stroke-width="2" opacity=".8"/>
-    <circle cx="980" cy="265" r="3" fill="#a78bfa" opacity="0">
-      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="1.16s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="1.16s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="885" y="349" width="190" height="180" rx="18" fill="url(#award-card)" stroke="#a78bfa" stroke-opacity=".48"/>
-    <path d="M911 392h138" stroke="#a78bfa" stroke-opacity=".26" stroke-width="1"/>
-    <path d="M958 349h44" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0">
-      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="2.51s" repeatCount="indefinite"/>
-    </path>
-    <text x="980" y="381" text-anchor="middle" fill="#a78bfa" font-size="19" font-weight="700">2024.09</text>
-    <text x="980" y="421" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">全国中学生</text>
-    <text x="980" y="446" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">物理竞赛</text>
-    <text x="980" y="471" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">三等奖</text>
-    <g transform="translate(980 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="0.96s" repeatCount="indefinite"/>
-      <circle r="8" fill="#a47759" stroke="#cfaa91" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#cfaa91" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="1.42s" repeatCount="indefinite"/>
+      <circle cy="255" r="3.5" fill="currentColor" opacity="0">
+        <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="3.89s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="3.89s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">3</text>
-    </g></g>
-    <circle cx="1190" cy="250" r="13" fill="#101728" stroke="#a78bfa" stroke-width="3"/>
-    <circle cx="1190" cy="250" r="5" fill="#a78bfa"/>
-    <circle cx="1190" cy="250" r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="14;25" dur="4.8s" begin="1.44s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="1.44s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M1190 265V349" stroke="#a78bfa" stroke-width="2" opacity=".8"/>
-    <circle cx="1190" cy="265" r="3" fill="#a78bfa" opacity="0">
-      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="1.64s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="1.64s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="1095" y="349" width="190" height="180" rx="18" fill="url(#award-card)" stroke="#a78bfa" stroke-opacity=".48"/>
-    <path d="M1121 392h138" stroke="#a78bfa" stroke-opacity=".26" stroke-width="1"/>
-    <path d="M1168 349h44" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0">
-      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="2.99s" repeatCount="indefinite"/>
-    </path>
-    <text x="1190" y="381" text-anchor="middle" fill="#a78bfa" font-size="19" font-weight="700">2025.11</text>
-    <text x="1190" y="421" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">全国大学生</text>
-    <text x="1190" y="446" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">数学竞赛</text>
-    <text x="1190" y="471" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">三等奖</text>
-    <g transform="translate(1190 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="1.44s" repeatCount="indefinite"/>
-      <circle r="8" fill="#a47759" stroke="#cfaa91" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#cfaa91" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="1.9s" repeatCount="indefinite"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <text class="month" y="352" fill="currentColor">2024.03</text>
+      <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
+      <g font-size="19" font-weight="500"><text y="406">台州市数学、物理、</text><text y="434">信息学竞赛一等奖</text><text y="462">化学竞赛二等奖</text></g>
+      <path stroke="currentColor" stroke-opacity=".35" d="M-72 508H-46 M46 508H72"/>
+      <g transform="translate(-19 508)">
+        <circle r="15" fill="url(#rank-1)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">1</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="4.79s" repeatCount="indefinite"/>
+        </path>
+      </g><g transform="translate(19 508)">
+        <circle r="15" fill="url(#rank-2)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">2</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="4.97s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+<g transform="translate(946 0)">
+      <path d="M0 247V314" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+      <circle cy="246" r="12" fill="url(#card)" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M0 237Q1 245 9 246Q1 247 0 255Q-1 247-9 246Q-1 245 0 237"/>
+      <circle cy="246" r="12" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0">
+        <animate attributeName="r" values="12;27;27" keyTimes="0;.18;1" dur="9s" begin="5.03s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.94;0;0" keyTimes="0;.04;.18;1" dur="9s" begin="5.03s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">3</text>
-    </g></g>
-    <circle cx="1400" cy="250" r="13" fill="#101728" stroke="#a78bfa" stroke-width="3"/>
-    <circle cx="1400" cy="250" r="5" fill="#a78bfa"/>
-    <circle cx="1400" cy="250" r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="14;25" dur="4.8s" begin="1.92s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="1.92s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M1400 265V349" stroke="#a78bfa" stroke-width="2" opacity=".8"/>
-    <circle cx="1400" cy="265" r="3" fill="#a78bfa" opacity="0">
-      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="2.12s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="2.12s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="1305" y="349" width="190" height="180" rx="18" fill="url(#award-card)" stroke="#a78bfa" stroke-opacity=".48"/>
-    <path d="M1331 392h138" stroke="#a78bfa" stroke-opacity=".26" stroke-width="1"/>
-    <path d="M1378 349h44" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0">
-      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="3.47s" repeatCount="indefinite"/>
-    </path>
-    <text x="1400" y="381" text-anchor="middle" fill="#a78bfa" font-size="19" font-weight="700">2026.10</text>
-    <text x="1400" y="412" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">中国教育技术协会</text>
-    <text x="1400" y="437" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">“AI+教育”</text>
-    <text x="1400" y="462" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">创新应用技能大赛</text>
-    <text x="1400" y="487" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">二等奖</text>
-    <g transform="translate(1400 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="1.92s" repeatCount="indefinite"/>
-      <circle r="8" fill="#9aa8b5" stroke="#d6dfe6" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#d6dfe6" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="2.38s" repeatCount="indefinite"/>
+      <circle cy="255" r="3.5" fill="currentColor" opacity="0">
+        <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="5.03s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="5.03s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">2</text>
-    </g></g>
-    <circle cx="1600" cy="250" r="13" fill="#101728" stroke="#a78bfa" stroke-width="3"/>
-    <circle cx="1600" cy="250" r="5" fill="#a78bfa"/>
-    <circle cx="1600" cy="250" r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="14;25" dur="4.8s" begin="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;.72;0;0" keyTimes="0;.12;.55;1" dur="4.8s" begin="2.4s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M1600 265V349" stroke="#a78bfa" stroke-width="2" opacity=".8"/>
-    <circle cx="1600" cy="265" r="3" fill="#a78bfa" opacity="0">
-      <animate attributeName="cy" values="265;349;349" keyTimes="0;.36;1" dur="4.8s" begin="2.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;.82;0;0" keyTimes="0;.06;.28;.36;1" dur="4.8s" begin="2.6s" repeatCount="indefinite"/>
-    </circle>
-    <rect x="1505" y="349" width="190" height="180" rx="18" fill="url(#award-card)" stroke="#a78bfa" stroke-opacity=".48"/>
-    <path d="M1531 392h138" stroke="#a78bfa" stroke-opacity=".26" stroke-width="1"/>
-    <path d="M1578 349h44" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0">
-      <animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.16;.48;1" dur="4.8s" begin="3.95s" repeatCount="indefinite"/>
-    </path>
-    <text x="1600" y="381" text-anchor="middle" fill="#a78bfa" font-size="19" font-weight="700">2026.11</text>
-    <text x="1600" y="412" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">中国电信星辰杯</text>
-    <text x="1600" y="437" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">高校 AI 算子开发</text>
-    <text x="1600" y="462" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">挑战赛</text>
-    <text x="1600" y="487" text-anchor="middle" fill="#f3f6ff" font-size="17" font-weight="600">一等奖</text>
-    <g transform="translate(1600 510)"><g>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.23 1;1.15 1;1 1;1 1" keyTimes="0;.34;.43;.53;.59;1" dur="4.8s" begin="2.4s" repeatCount="indefinite"/>
-      <circle r="8" fill="#bc954f" stroke="#ecd496" stroke-width="1.4"/>
-      <circle r="10" fill="none" stroke="#ecd496" stroke-width="1.5" opacity="0">
-        <animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.34;.53;1" dur="4.8s" begin="2.86s" repeatCount="indefinite"/>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <text class="month" y="352" fill="currentColor">2024.09</text>
+      <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
+      <g font-size="19" font-weight="500"><text y="406">全国中学生</text><text y="434">物理竞赛</text><text y="462">三等奖</text></g>
+      <path stroke="currentColor" stroke-opacity=".35" d="M-72 508H-46 M46 508H72"/>
+      <g transform="translate(0 508)">
+        <circle r="15" fill="url(#rank-3)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">3</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="5.93s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+<g transform="translate(1154 0)">
+      <path d="M0 247V314" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+      <circle cy="246" r="12" fill="url(#card)" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M0 237Q1 245 9 246Q1 247 0 255Q-1 247-9 246Q-1 245 0 237"/>
+      <circle cy="246" r="12" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0">
+        <animate attributeName="r" values="12;27;27" keyTimes="0;.18;1" dur="9s" begin="6.17s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.94;0;0" keyTimes="0;.04;.18;1" dur="9s" begin="6.17s" repeatCount="indefinite"/>
       </circle>
-      <text y="3" text-anchor="middle" fill="#273047" font-size="9" font-weight="700">1</text>
-    </g></g>
+      <circle cy="255" r="3.5" fill="currentColor" opacity="0">
+        <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="6.17s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="6.17s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <text class="month" y="352" fill="currentColor">2025.11</text>
+      <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
+      <g font-size="19" font-weight="500"><text y="406">全国大学生</text><text y="434">数学竞赛</text><text y="462">三等奖</text></g>
+      <path stroke="currentColor" stroke-opacity=".35" d="M-72 508H-46 M46 508H72"/>
+      <g transform="translate(0 508)">
+        <circle r="15" fill="url(#rank-3)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">3</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="7.07s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+<g transform="translate(1362 0)">
+      <path d="M0 247V314" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+      <circle cy="246" r="12" fill="url(#card)" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M0 237Q1 245 9 246Q1 247 0 255Q-1 247-9 246Q-1 245 0 237"/>
+      <circle cy="246" r="12" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0">
+        <animate attributeName="r" values="12;27;27" keyTimes="0;.18;1" dur="9s" begin="7.31s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.94;0;0" keyTimes="0;.04;.18;1" dur="9s" begin="7.31s" repeatCount="indefinite"/>
+      </circle>
+      <circle cy="255" r="3.5" fill="currentColor" opacity="0">
+        <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="7.31s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="7.31s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <text class="month" y="352" fill="currentColor">2026.10</text>
+      <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
+      <g font-size="19" font-weight="500"><text y="392">中国教育技术协会</text><text y="420">“AI+教育”</text><text y="448">创新应用技能大赛</text><text y="476">二等奖</text></g>
+      <path stroke="currentColor" stroke-opacity=".35" d="M-72 508H-46 M46 508H72"/>
+      <g transform="translate(0 508)">
+        <circle r="15" fill="url(#rank-2)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">2</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="8.21s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+<g transform="translate(1570 0)">
+      <path d="M0 247V314" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+      <circle cy="246" r="12" fill="url(#card)" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M0 237Q1 245 9 246Q1 247 0 255Q-1 247-9 246Q-1 245 0 237"/>
+      <circle cy="246" r="12" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0">
+        <animate attributeName="r" values="12;27;27" keyTimes="0;.18;1" dur="9s" begin="8.45s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.94;0;0" keyTimes="0;.04;.18;1" dur="9s" begin="8.45s" repeatCount="indefinite"/>
+      </circle>
+      <circle cy="255" r="3.5" fill="currentColor" opacity="0">
+        <animate attributeName="cy" values="255;314;314" keyTimes="0;.1;1" dur="9s" begin="8.45s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;.92;0;0" keyTimes="0;.02;.08;.1;1" dur="9s" begin="8.45s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" stroke="currentColor" stroke-opacity=".36"/>
+      <text class="month" y="352" fill="currentColor">2026.11</text>
+      <path stroke="currentColor" stroke-opacity=".26" d="M-72 364H72"/>
+      <g font-size="19" font-weight="500"><text y="392">中国电信星辰杯</text><text y="420">高校 AI 算子开发</text><text y="448">挑战赛</text><text y="476">一等奖</text></g>
+      <path stroke="currentColor" stroke-opacity=".35" d="M-72 508H-46 M46 508H72"/>
+      <g transform="translate(0 508)">
+        <circle r="15" fill="url(#rank-1)"/>
+        <circle r="12" fill="none" stroke="#fff" opacity=".6"/>
+        <text y="5" font-size="15" font-weight="700" fill="#2c2d43">1</text>
+        <path fill="#fff" opacity="0" d="M9-23Q10-11 19-10Q10-9 9 3Q8-9-1-10Q8-11 9-23">
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.025;.1;1" dur="9s" begin="9.35s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+    </g>
   </g>
 </svg>

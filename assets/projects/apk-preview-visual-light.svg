@@ -3,37 +3,59 @@
   <title id="title">APK Preview</title>
   <desc id="desc">APK installation and interactive preview in VS Code.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#147e96"/><stop offset="1" stop-color="#167c74"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#147e96" stop-opacity=".12"/><stop offset="1" stop-color="#147e96" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cbfa"/><stop offset=".6" stop-color="#e4efff"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#2069a5"/><stop offset="1" stop-color="#06736e"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#f5f9ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#2069a5" stop-opacity=".3"/><stop offset="1" stop-color="#06736e" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#2069a5" stop-opacity=".35"/><stop offset="1" stop-color="#2069a5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#06736e" stop-opacity=".35"/><stop offset="1" stop-color="#06736e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
-  <text x="79" y="75" fill="#147e96" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">APK PREVIEW</text>
-  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#147e96"/>
-  <text x="73" y="122" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">VS CODE / ANDROID RUNTIME</text>
-<rect x="74" y="139" width="246" height="140" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="93" y="165" fill="#1e344d" font-family="monospace" font-size="13" font-weight="700">app-release.apk</text>
-<text x="93" y="192" fill="#60798f" font-family="monospace" font-size="10" font-weight="600">Device  /  Phone or tablet</text>
-<text x="93" y="211" fill="#60798f" font-family="monospace" font-size="10" font-weight="600">Runtime  /  Android</text>
-<rect x="93" y="228" width="130" height="28" rx="7" fill="#147e96" opacity=".18"/>
-<text x="158" y="247" fill="#147e96" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">LOAD PREVIEW</text>
-<text x="342" y="211" fill="#167c74" font-family="monospace" font-size="22" font-weight="800" text-anchor="middle">→</text>
-<rect x="372" y="117" width="112" height="174" rx="17" fill="#e6f1f5" stroke="#b7ccd9"/>
-<rect x="381" y="137" width="94" height="128" rx="8" fill="#ffffff"/>
-<rect x="409" y="125" width="38" height="4" rx="2" fill="#b7ccd9"/>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;124 41;184 41;184 41" keyTimes="0;.22;.41;1" dur="6.9s" begin="-0.55s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.09;.35;.43;1" dur="6.9s" begin="-0.55s" repeatCount="indefinite"/><path d="M226 147h19l6 7v14h-25z" fill="#ffffff" stroke="#167c74" stroke-width="1.8"/><text x="238" y="161" fill="#167c74" font-family="monospace" font-size="7" font-weight="800" text-anchor="middle">APK</text></g>
-<g><animate attributeName="opacity" values=".2;.2;1;1;.2" keyTimes="0;.39;.51;.91;1" dur="6.9s" begin="-0.55s" repeatCount="indefinite"/><text x="428" y="176" fill="#147e96" font-family="monospace" font-size="20" font-weight="800" text-anchor="middle">APP</text><rect x="393" y="188" width="70" height="23" rx="4" fill="#147e96" opacity=".25"/><rect x="393" y="219" width="70" height="4" rx="3" fill="#b7ccd9"/>
-<rect x="393" y="229" width="60" height="4" rx="3" fill="#b7ccd9"/>
-<rect x="393" y="239" width="65" height="4" rx="3" fill="#b7ccd9"/></g>
-<circle cx="428" cy="278" r="4" fill="#167c74"/>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M423 196h.1M334 71h.1M9 150h.1M490 83h.1M582 167h.1M371 1h.1M153 205h.1M418 98h.1M414 157h.1M316 1h.1M97 77h.1M246 194h.1M425 200h.1M315 111h.1M387 113h.1M443 147h.1M430 42h.1M206 152h.1M519 94h.1M323 69h.1M534 71h.1M396 89h.1M514 1h.1M484 164h.1M320 51h.1M500 14h.1M216 99h.1M92 4h.1M240 53h.1M541 3h.1M123 203h.1M484 162h.1M525 86h.1M242 128h.1M153 223h.1M427 13h.1M50 41h.1M168 234h.1M327 133h.1M429 111h.1M193 191h.1M299 77h.1M350 74h.1M110 218h.1M323 60h.1M408 140h.1M548 52h.1M385 42h.1M337 235h.1M430 96h.1M83 111h.1M211 5h.1M437 98h.1M268 15h.1M41 23h.1M456 1h.1M26 210h.1M312 44h.1M242 151h.1M78 144h.1M568 219h.1M282 113h.1M90 27h.1M50 120h.1M388 97h.1M291 72h.1M310 104h.1M305 2h.1M565 12h.1M550 176h.1M299 79h.1M376 63h.1" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M570 79h.1M222 108h.1M592 206h.1M65 167h.1M355 154h.1M180 206h.1M596 93h.1M136 130h.1M469 197h.1M555 233h.1M130 31h.1M225 52h.1M291 174h.1M385 27h.1M406 175h.1M174 131h.1M523 130h.1M360 160h.1M502 82h.1M148 174h.1M433 95h.1M439 237h.1M17 25h.1M145 136h.1M43 189h.1M260 157h.1M334 211h.1M532 131h.1M96 134h.1M182 158h.1M592 178h.1M577 67h.1M27 184h.1M497 121h.1M78 65h.1M334 222h.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M532 152h.1M109 176h.1M10 64h.1M207 192h.1M351 120h.1M0 46h.1M124 170h.1M406 218h.1M338 90h.1M177 62h.1M308 126h.1M466 108h.1M536 70h.1M242 139h.1M102 189h.1M20 127h.1M557 105h.1M13 146h.1M192 184h.1M356 104h.1M450 225h.1M211 142h.1M28 17h.1M326 9h.1" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="67" y="51" fill="#ffffff"/>
+<use href="#glint" x="526" y="97" fill="#ffffff"/>
+<path d="M-10 192 4 190 33 197 47 204 76 222 90 233 119 228 133 227 162 236 176 235 205 207 219 213 248 218 262 205 291 202 305 207 334 199 348 220 377 244 391 251 420 247 434 229 463 215 477 216 506 209 520 225 549 235 563 233 592 236 606 221 635 217V360H-10Z" fill="#9bbdec" opacity=".84"/>
+<path d="M-10 192 4 190 33 197 47 204 76 222 90 233 119 228 133 227 162 236 176 235 205 207 219 213 248 218 262 205 291 202 305 207 334 199 348 220 377 244 391 251 420 247 434 229 463 215 477 216 506 209 520 225 549 235 563 233 592 236 606 221 635 217" fill="none" stroke="#ffffff" opacity=".36"/>
+<path d="M-10 251 4 257 33 271 47 254 76 234 90 232 119 251 133 269 162 283 176 272 205 255 219 243 248 241 262 252 291 272 305 275 334 279 348 270 377 236 391 253 420 269 434 271 463 273 477 269 506 255 520 243 549 240 563 256 592 284 606 286 635 277V360H-10Z" fill="#789cd4" opacity=".84"/>
+<path d="M-10 306 4 322 33 328 47 303 76 281 90 281 119 297 133 290 162 292 176 295 205 318 219 320 248 302 262 292 291 279 305 289 334 323 348 328 377 327 391 330 420 319 434 299 463 283 477 295 506 310 520 305 549 309 563 304 592 287 606 294 635 287V360H-10Z" fill="#f5f9ff" opacity=".84"/>
+  <path d="M77 104Q280 7 504 105" fill="none" stroke="#ffffff" opacity=".7" stroke-dasharray="6 7"/>
+    <rect x="69" y="88" width="288" height="185" rx="17" fill="url(#glass)" stroke="url(#rim)"/>
+    <circle cx="96" cy="110" r="4" fill="#975012"/><circle cx="111" cy="110" r="4" fill="#06736e"/><circle cx="126" cy="110" r="4" fill="#2069a5"/>
+    <text x="339" y="115" fill="#486387" font-family="monospace" font-size="12" font-weight="700" text-anchor="end" letter-spacing="2">VS CODE</text>
+    <path d="M85 127L338 127" fill="none" stroke="#adc5e9" stroke-width="1" stroke-linecap="round"/>
+    <text x="92" y="163" fill="#162e59" font-family="monospace" font-size="20" font-weight="700">app-release.apk</text>
+    <text x="92" y="191" fill="#486387" font-family="monospace" font-size="15" font-weight="600">Android / Emulator</text>
+    <rect x="91" y="212" width="179" height="39" rx="9" fill="#2069a5" opacity=".24"/>
+    <path d="M109 224l12 8-12 8Z" fill="#2069a5"/>
+    <text x="133" y="237" fill="#2069a5" font-family="monospace" font-size="15" font-weight="700">LOAD PREVIEW</text>
+    <g transform="rotate(7 444 180)">
+      <rect x="373" y="46" width="143" height="269" rx="24" fill="#182f5b" stroke="url(#rim)"/>
+      <rect x="379" y="46" width="143" height="269" rx="24" fill="url(#glass)" stroke="#aaccff"/>
+      <rect x="389" y="72" width="123" height="214" rx="13" fill="#e2edfc"/>
+      <rect x="426" y="57" width="48" height="5" rx="3" fill="#adc5e9"/>
+      <rect x="430" y="298" width="40" height="4" rx="2" fill="#adc5e9"/>
+      <g><animate attributeName="opacity" values=".2;.2;1;1;.2" keyTimes="0;.39;.51;.91;1" dur="6.9s" begin="-3.7s" repeatCount="indefinite"/>
+        <rect x="400" y="83" width="101" height="85" rx="11" fill="url(#accent)"/>
+        <path d="M421 132A29 29 0 0 1 479 132Z" fill="#fff"/>
+        <path d="M429 98l9 13m33-13-9 13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="438" cy="121" r="3" fill="#305e94"/><circle cx="462" cy="121" r="3" fill="#305e94"/>
+        <text x="451" y="153" fill="#fff" font-family="monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1">ANDROID</text>
+        <rect x="402" y="181" width="95" height="6" rx="3" fill="#486387"/>
+<rect x="402" y="195" width="81" height="6" rx="3" fill="#486387"/>
+<rect x="402" y="209" width="76" height="6" rx="3" fill="#486387"/>
+        <rect x="401" y="233" width="99" height="37" rx="8" fill="#06736e" opacity=".23"/>
+        <text x="450" y="257" fill="#06736e" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">RUNNING</text>
+      </g>
+    </g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;66 -23;150 15;150 15" keyTimes="0;.22;.41;1" dur="6.9s" begin="-3.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.09;.35;.43;1" dur="6.9s" begin="-3.7s" repeatCount="indefinite"/>
+      <path d="M278 114H313L328 129V167H278Z" fill="#f5f9ff" stroke="#06736e" stroke-width="2"/>
+      <text x="303" y="151" fill="#06736e" font-family="monospace" font-size="17" font-weight="800" text-anchor="middle">APK</text>
+    </g>
 </svg>

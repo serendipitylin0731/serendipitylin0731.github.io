@@ -3,52 +3,65 @@
   <title id="title">CP Tester local judge</title>
   <desc id="desc">C++ sample code with three local test results.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7555b9"/><stop offset="1" stop-color="#167c74"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#7555b9" stop-opacity=".12"/><stop offset="1" stop-color="#7555b9" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cbfa"/><stop offset=".6" stop-color="#e4efff"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#574cab"/><stop offset="1" stop-color="#06736e"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#f5f9ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#574cab" stop-opacity=".3"/><stop offset="1" stop-color="#06736e" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#574cab" stop-opacity=".35"/><stop offset="1" stop-color="#574cab" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#06736e" stop-opacity=".35"/><stop offset="1" stop-color="#06736e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
-  <text x="79" y="75" fill="#7555b9" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CP TESTER / LOCAL JUDGE</text>
-  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#7555b9"/>
-  <text x="73" y="120" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">LOCAL JUDGE / C++</text>
-<rect x="73" y="136" width="269" height="133" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<rect x="362" y="136" width="165" height="133" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="87" y="157" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">main.cpp</text>
-<text x="378" y="157" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">SAMPLE TESTS</text>
-<path d="M103 166L103 251" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".65"/>
-<text x="87" y="188" fill="#60798f" font-family="monospace" font-size="9" font-weight="500">1</text>
-<text x="116" y="188" fill="#7555b9" font-family="monospace" font-size="11" font-weight="600">int main() {</text>
-<text x="87" y="204" fill="#60798f" font-family="monospace" font-size="9" font-weight="500">2</text>
-<text x="116" y="204" fill="#1e344d" font-family="monospace" font-size="11" font-weight="600">  int a, b;</text>
-<text x="87" y="220" fill="#60798f" font-family="monospace" font-size="9" font-weight="500">3</text>
-<text x="116" y="220" fill="#1e344d" font-family="monospace" font-size="11" font-weight="600">  cin &gt;&gt; a &gt;&gt; b;</text>
-<text x="87" y="236" fill="#60798f" font-family="monospace" font-size="9" font-weight="500">4</text>
-<text x="116" y="236" fill="#7555b9" font-family="monospace" font-size="11" font-weight="600">  cout &lt;&lt; a + b;</text>
-<text x="87" y="252" fill="#60798f" font-family="monospace" font-size="9" font-weight="500">5</text>
-<text x="116" y="252" fill="#1e344d" font-family="monospace" font-size="11" font-weight="600">}</text>
-<rect x="377" y="169" width="134" height="22" rx="5" fill="#e6f1f5"/>
-<text x="388" y="184" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">CASE 01</text>
-<g><animate attributeName="opacity" values="1;.95;0;0" keyTimes="0;.16;.26;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/><text x="500" y="184" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">RUN</text></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.29;.92;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="3 0;3 0;0 0;0 0" keyTimes="0;.2;.32;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/><text x="500" y="184" fill="#167c74" font-family="monospace" font-size="10" font-weight="800" text-anchor="end">PASS ✓</text></g>
-<rect x="377" y="198" width="134" height="22" rx="5" fill="#e6f1f5"/>
-<text x="388" y="213" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">CASE 02</text>
-<g><animate attributeName="opacity" values="1;.95;0;0" keyTimes="0;.16;.26;1" dur="6.2s" begin="-0.52s" repeatCount="indefinite"/><text x="500" y="213" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">RUN</text></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.29;.92;1" dur="6.2s" begin="-0.52s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="3 0;3 0;0 0;0 0" keyTimes="0;.2;.32;1" dur="6.2s" begin="-0.52s" repeatCount="indefinite"/><text x="500" y="213" fill="#167c74" font-family="monospace" font-size="10" font-weight="800" text-anchor="end">PASS ✓</text></g>
-<rect x="377" y="227" width="134" height="22" rx="5" fill="#e6f1f5"/>
-<text x="388" y="242" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">CASE 03</text>
-<g><animate attributeName="opacity" values="1;.95;0;0" keyTimes="0;.16;.26;1" dur="6.2s" begin="-0.14s" repeatCount="indefinite"/><text x="500" y="242" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">RUN</text></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.29;.92;1" dur="6.2s" begin="-0.14s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="3 0;3 0;0 0;0 0" keyTimes="0;.2;.32;1" dur="6.2s" begin="-0.14s" repeatCount="indefinite"/><text x="500" y="242" fill="#167c74" font-family="monospace" font-size="10" font-weight="800" text-anchor="end">PASS ✓</text></g>
-<rect x="110" y="177" width="214" height="13" rx="3" fill="#7555b9" opacity=".16"><animate attributeName="y" values="177;193;209;225;241;241" keyTimes="0;.06;.13;.19;.26;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite" calcMode="discrete"/><animate attributeName="opacity" values=".18;.18;0;0" keyTimes="0;.26;.36;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/></rect>
-<text x="73" y="293" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">BUILD → RUN → COMPARE OUTPUT</text>
-<text x="525" y="293" fill="#167c74" font-family="monospace" font-size="11" font-weight="800" text-anchor="end">3 / 3</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M553 178h.1M235 86h.1M20 2h.1M91 60h.1M34 228h.1M153 31h.1M487 121h.1M560 205h.1M436 45h.1M287 202h.1M210 220h.1M421 103h.1M401 47h.1M25 128h.1M443 134h.1M271 138h.1M98 32h.1M0 1h.1M290 56h.1M172 64h.1M348 172h.1M214 77h.1M147 141h.1M367 73h.1M180 218h.1M99 29h.1M213 161h.1M148 150h.1M387 121h.1M342 109h.1M33 6h.1M564 227h.1M280 74h.1M277 83h.1M181 212h.1M428 190h.1M110 94h.1M363 64h.1M470 214h.1M75 177h.1M135 136h.1M62 159h.1M544 15h.1M461 168h.1M548 103h.1M523 104h.1M571 107h.1M297 96h.1M200 229h.1M435 52h.1M332 32h.1M343 158h.1M488 13h.1M289 29h.1M418 56h.1M428 35h.1M544 60h.1M417 127h.1M299 55h.1M349 62h.1M60 214h.1M416 120h.1M535 20h.1M54 25h.1M137 196h.1M396 46h.1M233 236h.1M0 18h.1M269 229h.1M582 107h.1M311 125h.1M476 42h.1" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M17 151h.1M435 104h.1M291 165h.1M327 38h.1M556 119h.1M421 148h.1M46 152h.1M4 200h.1M442 200h.1M145 61h.1M6 129h.1M179 33h.1M7 221h.1M424 213h.1M294 1h.1M13 89h.1M580 105h.1M197 133h.1M322 37h.1M545 154h.1M313 195h.1M269 55h.1M503 208h.1M96 163h.1M67 186h.1M350 12h.1M183 205h.1M246 51h.1M446 77h.1M513 63h.1M438 96h.1M278 226h.1M111 92h.1M255 209h.1M520 147h.1M61 97h.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M577 126h.1M225 92h.1M553 112h.1M309 219h.1M304 175h.1M518 207h.1M321 27h.1M8 12h.1M144 205h.1M183 108h.1M355 161h.1M500 170h.1M378 57h.1M249 21h.1M141 200h.1M481 90h.1M109 77h.1M134 144h.1M161 133h.1M416 126h.1M267 184h.1M559 5h.1M589 19h.1M426 119h.1" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="115" y="46" fill="#ffffff"/>
+<use href="#glint" x="542" y="110" fill="#ffffff"/>
+<path d="M-10 208 4 206 33 208 47 202 76 212 90 224 119 225 133 223 162 209 176 215 205 244 219 223 248 210 262 207 291 223 305 216 334 226 348 223 377 190 391 197 420 189 434 201 463 207 477 207 506 204 520 201 549 193 563 211 592 241 606 229 635 234V360H-10Z" fill="#9bbdec" opacity=".84"/>
+<path d="M-10 208 4 206 33 208 47 202 76 212 90 224 119 225 133 223 162 209 176 215 205 244 219 223 248 210 262 207 291 223 305 216 334 226 348 223 377 190 391 197 420 189 434 201 463 207 477 207 506 204 520 201 549 193 563 211 592 241 606 229 635 234" fill="none" stroke="#ffffff" opacity=".36"/>
+<path d="M-10 287 4 271 33 240 47 257 76 273 90 273 119 248 133 264 162 275 176 282 205 279 219 282 248 265 262 268 291 255 305 242 334 245 348 252 377 288 391 269 420 254 434 256 463 257 477 265 506 281 520 260 549 244 563 262 592 290 606 290 635 288V360H-10Z" fill="#789cd4" opacity=".84"/>
+<path d="M-10 327 4 310 33 297 47 302 76 296 90 296 119 318 133 308 162 301 176 310 205 327 219 324 248 319 262 311 291 313 305 308 334 305 348 302 377 309 391 312 420 298 434 308 463 314 477 312 506 333 520 310 549 289 563 281 592 280 606 305 635 331V360H-10Z" fill="#f5f9ff" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#574cab"/>
+      <circle cx="93" cy="92" r="4" fill="#06736e"/>
+      <circle cx="108" cy="92" r="4" fill="#975012"/>
+      <text x="300" y="96" fill="#486387" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">CP TESTER / LOCAL JUDGE</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#486387" fill="none" stroke-width="1.5"/>
+      <text x="73" y="120" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">LOCAL JUDGE / C++</text>
+<rect x="73" y="136" width="269" height="133" rx="8" fill="#ffffff" stroke="#adc5e9"/>
+<rect x="362" y="136" width="165" height="133" rx="8" fill="#ffffff" stroke="#adc5e9"/>
+<text x="87" y="157" fill="#486387" font-family="monospace" font-size="10" font-weight="700">main.cpp</text>
+<text x="378" y="157" fill="#486387" font-family="monospace" font-size="10" font-weight="700">SAMPLE TESTS</text>
+<path d="M103 166L103 251" fill="none" stroke="#adc5e9" stroke-width="1" stroke-linecap="round" opacity=".65"/>
+<text x="87" y="188" fill="#486387" font-family="monospace" font-size="9" font-weight="500">1</text>
+<text x="116" y="188" fill="#574cab" font-family="monospace" font-size="11" font-weight="600">int main() {</text>
+<text x="87" y="204" fill="#486387" font-family="monospace" font-size="9" font-weight="500">2</text>
+<text x="116" y="204" fill="#162e59" font-family="monospace" font-size="11" font-weight="600">  int a, b;</text>
+<text x="87" y="220" fill="#486387" font-family="monospace" font-size="9" font-weight="500">3</text>
+<text x="116" y="220" fill="#162e59" font-family="monospace" font-size="11" font-weight="600">  cin &gt;&gt; a &gt;&gt; b;</text>
+<text x="87" y="236" fill="#486387" font-family="monospace" font-size="9" font-weight="500">4</text>
+<text x="116" y="236" fill="#574cab" font-family="monospace" font-size="11" font-weight="600">  cout &lt;&lt; a + b;</text>
+<text x="87" y="252" fill="#486387" font-family="monospace" font-size="9" font-weight="500">5</text>
+<text x="116" y="252" fill="#162e59" font-family="monospace" font-size="11" font-weight="600">}</text>
+<rect x="377" y="169" width="134" height="22" rx="5" fill="#e2edfc"/>
+<text x="388" y="184" fill="#162e59" font-family="monospace" font-size="10" font-weight="700">CASE 01</text>
+<g><animate attributeName="opacity" values="1;.95;0;0" keyTimes="0;.16;.26;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/><text x="500" y="184" fill="#486387" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">RUN</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.29;.92;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="3 0;3 0;0 0;0 0" keyTimes="0;.2;.32;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/><text x="500" y="184" fill="#06736e" font-family="monospace" font-size="10" font-weight="800" text-anchor="end">PASS ✓</text></g>
+<rect x="377" y="198" width="134" height="22" rx="5" fill="#e2edfc"/>
+<text x="388" y="213" fill="#162e59" font-family="monospace" font-size="10" font-weight="700">CASE 02</text>
+<g><animate attributeName="opacity" values="1;.95;0;0" keyTimes="0;.16;.26;1" dur="6.2s" begin="-0.52s" repeatCount="indefinite"/><text x="500" y="213" fill="#486387" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">RUN</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.29;.92;1" dur="6.2s" begin="-0.52s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="3 0;3 0;0 0;0 0" keyTimes="0;.2;.32;1" dur="6.2s" begin="-0.52s" repeatCount="indefinite"/><text x="500" y="213" fill="#06736e" font-family="monospace" font-size="10" font-weight="800" text-anchor="end">PASS ✓</text></g>
+<rect x="377" y="227" width="134" height="22" rx="5" fill="#e2edfc"/>
+<text x="388" y="242" fill="#162e59" font-family="monospace" font-size="10" font-weight="700">CASE 03</text>
+<g><animate attributeName="opacity" values="1;.95;0;0" keyTimes="0;.16;.26;1" dur="6.2s" begin="-0.14s" repeatCount="indefinite"/><text x="500" y="242" fill="#486387" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">RUN</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.29;.92;1" dur="6.2s" begin="-0.14s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="3 0;3 0;0 0;0 0" keyTimes="0;.2;.32;1" dur="6.2s" begin="-0.14s" repeatCount="indefinite"/><text x="500" y="242" fill="#06736e" font-family="monospace" font-size="10" font-weight="800" text-anchor="end">PASS ✓</text></g>
+<rect x="110" y="177" width="214" height="13" rx="3" fill="#574cab" opacity=".16"><animate attributeName="y" values="177;193;209;225;241;241" keyTimes="0;.06;.13;.19;.26;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite" calcMode="discrete"/><animate attributeName="opacity" values=".18;.18;0;0" keyTimes="0;.26;.36;1" dur="6.2s" begin="-0.9s" repeatCount="indefinite"/></rect>
+<text x="73" y="293" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">BUILD → RUN → COMPARE OUTPUT</text>
+<text x="525" y="293" fill="#06736e" font-family="monospace" font-size="11" font-weight="800" text-anchor="end">3 / 3</text>
+    </g>
 </svg>

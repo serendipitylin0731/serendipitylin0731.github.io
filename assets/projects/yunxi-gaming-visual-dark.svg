@@ -1,43 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
   <style>:root { color-scheme: only dark; }</style>
   <title id="title">YunXi Gaming</title>
-  <desc id="desc">A QQ Speed Mobile team dashboard with a track draw, match score, and race report.</desc>
+  <desc id="desc">A racing car under a track draw, team score and race report.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de4c7"/><stop offset="1" stop-color="#f2bc65"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#5de4c7" stop-opacity=".17"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#79e0db"/><stop offset="1" stop-color="#ffdca0"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#79e0db" stop-opacity=".3"/><stop offset="1" stop-color="#ffdca0" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#ffdca0" stop-opacity=".45"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">YUNXI GAMING</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
-  <text x="73" y="120" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">QQ SPEED MOBILE / TEAM DASHBOARD</text>
-<rect x="73" y="135" width="212" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="88" y="156" fill="#5de4c7" font-family="monospace" font-size="11" font-weight="800">TRACK DRAW</text>
-<path d="M102 217q44-48 82-24t64-23" fill="none" stroke="#213550" stroke-width="14" stroke-linecap="round"/>
-<path d="M102 217q44-48 82-24t64-23" fill="none" stroke="#5de4c7" stroke-width="2" stroke-dasharray="3 5"/>
-<circle cx="248" cy="170" r="4" fill="#f2bc65"/>
-<rect x="87" y="230" width="184" height="27" rx="6" fill="#152238"/>
-<clipPath id="track-draw"><rect x="87" y="230" width="184" height="27" rx="6" fill="white"/></clipPath>
-<g clip-path="url(#track-draw)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -27;0 -54;0 -54;0 -81" keyTimes="0;.12;.24;.88;1" dur="6.8s" begin="0s" repeatCount="indefinite"/><text x="101" y="248" fill="#9caec8" font-family="monospace" font-size="10" font-weight="800">DRAWING</text><text x="101" y="275" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="800">TRACK 02</text><text x="101" y="302" fill="#5de4c7" font-family="monospace" font-size="10" font-weight="800">TRACK 03 / SELECTED</text><text x="101" y="329" fill="#9caec8" font-family="monospace" font-size="10" font-weight="800">DRAWING</text></g></g>
-<rect x="300" y="135" width="227" height="137" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="316" y="156" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">MATCH SCORE</text>
-<text x="325" y="182" fill="#5de4c7" font-family="monospace" font-size="9" font-weight="800">TEAM A</text>
-<text x="467" y="182" fill="#f2bc65" font-family="monospace" font-size="9" font-weight="800">TEAM B</text>
-<text x="490" y="213" fill="#f2bc65" font-family="monospace" font-size="24" font-weight="800" text-anchor="middle">03</text>
-<text x="413" y="209" fill="#9caec8" font-family="monospace" font-size="16" font-weight="800" text-anchor="middle">:</text>
-<g><animate attributeName="opacity" values="1;0;0;1" keyTimes="0;.44;.95;1" dur="6.8s" begin="0s" repeatCount="indefinite" calcMode="discrete"/><text x="348" y="213" fill="#5de4c7" font-family="monospace" font-size="24" font-weight="800" text-anchor="middle">04</text></g>
-<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.44;.95;1" dur="6.8s" begin="0s" repeatCount="indefinite" calcMode="discrete"/><text x="348" y="213" fill="#5de4c7" font-family="monospace" font-size="24" font-weight="800" text-anchor="middle">05</text></g>
-<rect x="316" y="229" width="196" height="29" rx="6" fill="#152238"/>
-<g opacity="0"><animateTransform attributeName="transform" type="translate" values="0 7;0 7;0 0;0 0;0 7" keyTimes="0;.50;.59;.92;1" dur="6.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.50;.59;.92;1" dur="6.8s" begin="0s" repeatCount="indefinite"/><rect x="321" y="233" width="186" height="21" rx="5" fill="#f2bc65" opacity=".2"/><text x="414" y="247" fill="#f2bc65" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">PNG RACE REPORT</text></g>
-<text x="73" y="295" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">ROSTER REVIEW  /  WEEKLY CHALLENGES  /  TRACK LIBRARY</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M85 90h.1M545 214h.1M168 138h.1M196 82h.1M76 220h.1M482 228h.1M111 152h.1M49 172h.1M168 0h.1M27 27h.1M421 19h.1M497 140h.1M415 32h.1M278 209h.1M196 35h.1M280 121h.1M92 88h.1M48 236h.1M527 164h.1M446 176h.1M482 191h.1M452 10h.1M453 205h.1M214 161h.1M177 136h.1M9 59h.1M315 99h.1M305 192h.1M303 151h.1M536 51h.1M28 160h.1M171 7h.1M599 152h.1M490 77h.1M9 3h.1M248 50h.1M116 162h.1M137 76h.1M85 215h.1M590 215h.1M460 191h.1M152 17h.1M315 95h.1M7 232h.1M520 114h.1M83 31h.1M332 86h.1M52 206h.1M274 190h.1M251 25h.1M178 204h.1M81 160h.1M135 206h.1M563 79h.1M572 200h.1M427 101h.1M584 211h.1M63 186h.1M126 174h.1M398 177h.1M368 49h.1M474 124h.1M457 89h.1M113 162h.1M68 59h.1M364 39h.1M329 106h.1M499 217h.1M587 181h.1M211 88h.1M361 188h.1M0 183h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M324 36h.1M503 103h.1M590 103h.1M18 37h.1M502 225h.1M2 137h.1M66 163h.1M44 46h.1M65 101h.1M439 115h.1M76 99h.1M226 146h.1M209 203h.1M65 178h.1M77 81h.1M575 146h.1M589 2h.1M234 58h.1M327 110h.1M365 133h.1M183 203h.1M594 147h.1M286 104h.1M398 60h.1M377 137h.1M49 197h.1M408 140h.1M102 122h.1M84 170h.1M361 175h.1M570 103h.1M532 106h.1M492 34h.1M426 188h.1M92 172h.1M177 51h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M562 63h.1M363 23h.1M461 220h.1M38 112h.1M433 200h.1M335 136h.1M187 198h.1M195 121h.1M477 40h.1M32 118h.1M197 83h.1M555 41h.1M519 99h.1M76 165h.1M347 128h.1M55 217h.1M13 46h.1M369 198h.1M495 117h.1M323 225h.1M258 152h.1M70 132h.1M427 45h.1M560 24h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="53" y="63" fill="#e1efff"/>
+<use href="#glint" x="527" y="87" fill="#e1efff"/>
+<path d="M-10 198 4 206 33 247 47 242 76 213 90 227 119 236 133 215 162 192 176 203 205 236 219 235 248 226 262 227 291 215 305 221 334 220 348 225 377 233 391 224 420 191 434 189 463 192 477 206 506 231 520 215 549 203 563 198 592 192 606 194 635 227V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 198 4 206 33 247 47 242 76 213 90 227 119 236 133 215 162 192 176 203 205 236 219 235 248 226 262 227 291 215 305 221 334 220 348 225 377 233 391 224 420 191 434 189 463 192 477 206 506 231 520 215 549 203 563 198 592 192 606 194 635 227" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 249 4 242 33 246 47 237 76 238 90 258 119 280 133 286 162 291 176 271 205 236 219 246 248 290 262 291 291 272 305 274 334 272 348 261 377 263 391 265 420 270 434 267 463 266 477 255 506 254 520 261 549 279 563 270 592 264 606 263 635 280V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 320 4 306 33 296 47 295 76 286 90 302 119 323 133 313 162 319 176 309 205 302 219 313 248 332 262 325 291 312 305 325 334 327 348 319 377 279 391 288 420 290 434 293 463 309 477 307 506 317 520 314 549 324 563 312 592 294 606 307 635 337V360H-10Z" fill="#101b37" opacity=".84"/>
+  <defs><linearGradient id="chassis" x2=".16" y2="1"><stop stop-color="#fbfeff"/><stop offset=".36" stop-color="#8cdfff"/><stop offset=".71" stop-color="#6982ff"/><stop offset=".77" stop-color="#33448e"/><stop offset="1" stop-color="#152754"/></linearGradient><pattern id="curb" width="52" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)"><rect width="26" height="8" fill="#a9ebff"/><rect x="26" width="26" height="8" fill="#4a6de5"/></pattern></defs>
+<circle cx="427" cy="127" r="84" fill="url(#planet)"/>
+<path d="M325 128h203m-197 12h180m-192 14h195m-199 15h223" stroke="#62569a" stroke-width="4" opacity=".38"/>
+<path d="M332 126a95 95 0 0 1 190 0" stroke="#ffefc9" fill="none" stroke-dasharray="1 5" stroke-width="6"/>
+<path d="M0 233L53 223 91 200 113 205 147 187 210 220 243 202 282 185 310 201 331 186 364 172 393 187 436 176 479 150 505 153 570 112 600 120V268H0Z" fill="#243669"/>
+<path d="M0 245 72 217 151 239 216 226 289 243 365 204 419 196 500 166 520 172 600 138V274H0Z" fill="#162752"/>
+<path d="M0 261H600V360H0Z" fill="#0d1936"/>
+<path d="M0 266H600M0 287H600M0 336H600" stroke="#6f95ff" stroke-width="2" opacity=".8"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-52 0" keyTimes="0;1" dur="0.28s" begin="0s" repeatCount="indefinite"/><path d="M0 277H652" stroke="url(#curb)" stroke-width="6"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-370 0" keyTimes="0;1" dur="1.2s" begin="0s" repeatCount="indefinite"/><path d="M0 324h230m140 0h230m140 0h230M152 351h285m85 0h285" stroke="#7997e3" stroke-width="4" opacity=".4"/></g>
+<rect x="89" y="45" width="208" height="105" rx="14" fill="url(#glass)" stroke="url(#rim)"/>
+<text x="109" y="69" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">TEAM  /  TRACK DRAW</text>
+<clipPath id="tracks"><rect x="108" y="121" width="168" height="23" rx="3" fill="white"/></clipPath>
+<g clip-path="url(#tracks)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -23;0 -46;0 -46;0 -69" keyTimes="0;.1;.24;.89;1" dur="6.8s" begin="-2.15s" repeatCount="indefinite"/><text x="109" y="136" fill="#79e0db" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">TRACK 01</text><text x="109" y="159" fill="#79e0db" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">TRACK 02</text><text x="109" y="182" fill="#79e0db" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">TRACK 03</text><text x="109" y="205" fill="#79e0db" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">TRACK 01</text></g></g>
+<g><animate attributeName="opacity" values="1;0;0;1" keyTimes="0;.5;.95;1" dur="6.8s" begin="-2.15s" repeatCount="indefinite" calcMode="discrete"/><text x="108" y="112" fill="#f0f6ff" font-family="monospace" font-size="36" font-weight="800">04</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.5;.95;1" dur="6.8s" begin="-2.15s" repeatCount="indefinite" calcMode="discrete"/><text x="108" y="112" fill="#f0f6ff" font-family="monospace" font-size="36" font-weight="800">05</text></g>
+<text x="153" y="112" fill="#afc1e2" font-family="monospace" font-size="34" font-weight="600">: 03</text>
+<path d="M249 117V84l28 6-7 7 6 9-27-6" fill="#ffdca0" stroke="#ffdca0" stroke-width="2"/>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.51;.58;.86;1" dur="6.8s" begin="-2.15s" repeatCount="indefinite"/><text x="278" y="136" fill="#ffdca0" font-family="monospace" font-size="11" font-weight="800" text-anchor="end">REPORT ↗</text></g>
+<g><animateTransform attributeName="transform" type="translate" values="-14 0;7 0;12 0;-8 0;-14 0" keyTimes="0;.33;.5;.83;1" dur="6.8s" begin="0s" repeatCount="indefinite"/><ellipse cx="303" cy="300" rx="209" ry="9" fill="#060e24"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" keyTimes="0;.5;1" dur="0.74s" begin="0s" repeatCount="indefinite"/><path d="M0 246H167M26 264H117M77 275H127" stroke="#a8e9ff" stroke-width="2"/><path d="M106 220 85 205h57l-5 8h-17l12 15" fill="#789eff" stroke="#b2ddff" stroke-width="1.5"/><path d="M102 274 94 232 181 213Q221 174 272 174H318Q339 175 392 218L457 232 492 249 505 277 494 285H116Z" fill="url(#chassis)" stroke="#b6efff" stroke-width="2"/><path d="M203 218Q239 182 276 182H309Q343 185 376 218L298 220 283 187 287 220Z" fill="#152958"/><path d="M213 215Q248 184 276 186L239 216M313 188 352 215H339Z" fill="#396095"/><path d="M104 237 211 232 281 250 391 228 360 270 246 270Z" fill="#1c407d"/><path d="M239 237 273 252 344 243 302 257 270 257Z" fill="#94ecff"/><path d="M113 285H497l18-2-22 10H116Z" fill="#0b1531"/><path d="M218 287H383M480 287h28" stroke="#8bdfff" stroke-width="3"/><path d="M103 236H145l-18 8H103Z" fill="#ff94ae"/><path d="M447 241 486 249 495 259 478 258Z" fill="#fffee6"/><path d="M493 255 600 250V278L493 258" fill="#fff2d3" opacity=".27"/></g>
+<g transform="translate(176 271)"><circle r="36" fill="#080f26" stroke="#344a80" stroke-width="2"/><circle r="26" fill="#18294c" stroke="#90b1ff" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="0.95s" begin="0s" repeatCount="indefinite"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(0)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(60)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(120)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(180)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(240)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(300)"/></g><circle r="8" fill="#d5eaff"/><circle r="4" fill="#3855ac"/></g>
+<g transform="translate(426 271)"><circle r="36" fill="#080f26" stroke="#344a80" stroke-width="2"/><circle r="26" fill="#18294c" stroke="#90b1ff" stroke-width="3"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="0.95s" begin="0s" repeatCount="indefinite"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(0)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(60)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(120)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(180)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(240)"/><path d="M-3 0 -4-23 0-25 5 0Z" fill="#94d7ff" transform="rotate(300)"/></g><circle r="8" fill="#d5eaff"/><circle r="4" fill="#3855ac"/></g>
+</g>
 </svg>

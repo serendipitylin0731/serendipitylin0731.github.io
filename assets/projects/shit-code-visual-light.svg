@@ -3,48 +3,61 @@
   <title id="title">Shit Code Detector</title>
   <desc id="desc">A 0–9 code style score beside traceable issue categories.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a45e19"/><stop offset="1" stop-color="#7555b9"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#a45e19" stop-opacity=".12"/><stop offset="1" stop-color="#a45e19" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cbfa"/><stop offset=".6" stop-color="#e4efff"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#a45e19"/><stop offset="1" stop-color="#574cab"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#f5f9ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#a45e19" stop-opacity=".3"/><stop offset="1" stop-color="#574cab" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#a45e19" stop-opacity=".35"/><stop offset="1" stop-color="#a45e19" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#574cab" stop-opacity=".35"/><stop offset="1" stop-color="#574cab" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
-  <text x="79" y="75" fill="#a45e19" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SHIT CODE DETECTOR</text>
-  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#a45e19"/>
-  <text x="74" y="123" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STYLE SCORE / 0–9</text>
-<circle cx="167" cy="201" r="67" fill="none" stroke="#e6f1f5" stroke-width="15"/>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M325 196h.1M400 133h.1M154 121h.1M352 51h.1M96 117h.1M241 76h.1M236 204h.1M406 51h.1M594 186h.1M537 47h.1M48 165h.1M295 126h.1M388 234h.1M223 51h.1M134 221h.1M550 144h.1M531 79h.1M227 33h.1M383 229h.1M557 143h.1M406 188h.1M111 168h.1M147 72h.1M329 160h.1M573 145h.1M294 239h.1M139 61h.1M162 202h.1M299 114h.1M518 192h.1M174 216h.1M477 144h.1M575 19h.1M278 169h.1M574 42h.1M37 40h.1M530 59h.1M270 212h.1M74 228h.1M73 113h.1M590 226h.1M457 42h.1M30 174h.1M461 132h.1M10 42h.1M171 221h.1M72 73h.1M348 0h.1M166 20h.1M296 192h.1M380 148h.1M510 165h.1M198 178h.1M508 145h.1M31 238h.1M123 51h.1M297 58h.1M491 148h.1M337 146h.1M4 99h.1M178 24h.1M294 15h.1M466 158h.1M3 207h.1M174 23h.1M519 188h.1M129 89h.1M565 213h.1M33 216h.1M481 182h.1M129 178h.1M83 75h.1" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M228 103h.1M454 153h.1M184 70h.1M379 212h.1M498 47h.1M571 49h.1M236 90h.1M280 91h.1M524 165h.1M142 98h.1M120 175h.1M196 57h.1M562 43h.1M566 191h.1M580 118h.1M261 207h.1M265 11h.1M237 103h.1M178 227h.1M408 10h.1M593 63h.1M17 36h.1M394 13h.1M54 12h.1M331 22h.1M123 103h.1M375 156h.1M339 172h.1M181 214h.1M379 69h.1M388 146h.1M201 186h.1M437 196h.1M48 189h.1M165 158h.1M534 222h.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M492 172h.1M494 25h.1M205 10h.1M383 16h.1M255 137h.1M10 76h.1M127 93h.1M175 2h.1M506 165h.1M384 65h.1M495 139h.1M448 80h.1M352 204h.1M543 5h.1M464 229h.1M397 26h.1M199 140h.1M144 43h.1M358 125h.1M447 22h.1M469 67h.1M47 212h.1M41 232h.1M208 192h.1" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="55" y="38" fill="#ffffff"/>
+<use href="#glint" x="564" y="110" fill="#ffffff"/>
+<path d="M-10 229 4 229 33 221 47 226 76 244 90 231 119 217 133 226 162 240 176 233 205 217 219 211 248 205 262 210 291 208 305 210 334 206 348 207 377 236 391 220 420 213 434 202 463 194 477 192 506 189 520 205 549 231 563 226 592 225 606 224 635 197V360H-10Z" fill="#9bbdec" opacity=".84"/>
+<path d="M-10 229 4 229 33 221 47 226 76 244 90 231 119 217 133 226 162 240 176 233 205 217 219 211 248 205 262 210 291 208 305 210 334 206 348 207 377 236 391 220 420 213 434 202 463 194 477 192 506 189 520 205 549 231 563 226 592 225 606 224 635 197" fill="none" stroke="#ffffff" opacity=".36"/>
+<path d="M-10 244 4 255 33 259 47 262 76 267 90 265 119 267 133 275 162 292 176 287 205 285 219 290 248 285 262 262 291 236 305 251 334 260 348 253 377 250 391 269 420 285 434 275 463 269 477 271 506 265 520 266 549 265 563 260 592 237 606 254 635 283V360H-10Z" fill="#789cd4" opacity=".84"/>
+<path d="M-10 324 4 329 33 312 47 302 76 294 90 298 119 290 133 299 162 319 176 306 205 279 219 286 248 307 262 301 291 288 305 279 334 279 348 301 377 322 391 314 420 292 434 304 463 318 477 327 506 325 520 307 549 292 563 297 592 306 606 315 635 321V360H-10Z" fill="#f5f9ff" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#a45e19"/>
+      <circle cx="93" cy="92" r="4" fill="#574cab"/>
+      <circle cx="108" cy="92" r="4" fill="#975012"/>
+      <text x="300" y="96" fill="#486387" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">SHIT CODE DETECTOR</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#486387" fill="none" stroke-width="1.5"/>
+      <text x="74" y="123" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STYLE SCORE / 0–9</text>
+<circle cx="167" cy="201" r="67" fill="none" stroke="#e2edfc" stroke-width="15"/>
 <circle cx="167" cy="201" r="67" fill="none" stroke="#a45e19" stroke-width="15" stroke-dasharray="150 421" transform="rotate(-90 167 201)"/>
-<g><animateTransform attributeName="transform" type="rotate" values="-82 167 201;45 167 201;45 167 201;-82 167 201" keyTimes="0;.44;.91;1" dur="6.8s" begin="-0.6s" repeatCount="indefinite"/><path d="M167 132v10" stroke="#1e344d" stroke-width="2.5" stroke-linecap="round"/></g>
-<text x="167" y="208" fill="#1e344d" font-family="monospace" font-size="42" font-weight="800" text-anchor="middle">3.2</text>
-<text x="167" y="231" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">TRACEABLE</text>
-<text x="285" y="123" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">ISSUES / REVIEW</text>
-<rect x="285" y="135" width="242" height="38" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<g><animateTransform attributeName="transform" type="rotate" values="-82 167 201;45 167 201;45 167 201;-82 167 201" keyTimes="0;.44;.91;1" dur="6.8s" begin="-0.6s" repeatCount="indefinite"/><path d="M167 132v10" stroke="#162e59" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="167" y="208" fill="#162e59" font-family="monospace" font-size="42" font-weight="800" text-anchor="middle">3.2</text>
+<text x="167" y="231" fill="#486387" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">TRACEABLE</text>
+<text x="285" y="123" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">ISSUES / REVIEW</text>
+<rect x="285" y="135" width="242" height="38" rx="8" fill="#ffffff" stroke="#adc5e9"/>
 <rect x="292" y="139" width="228" height="30" rx="6" fill="#a45e19" opacity="0"><animate attributeName="opacity" values="0;.2;.16;0;0" keyTimes="0;.1;.26;.4;1" dur="6.8s" begin="-0.5s" repeatCount="indefinite"/></rect>
 <rect x="297" y="147" width="12" height="12" rx="4" fill="#a45e19" opacity=".7"/>
-<text x="321" y="159" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">COMPLEXITY</text>
-<rect x="446" y="151" width="70" height="6" rx="3" fill="#e6f1f5"/>
+<text x="321" y="159" fill="#162e59" font-family="monospace" font-size="10" font-weight="700">COMPLEXITY</text>
+<rect x="446" y="151" width="70" height="6" rx="3" fill="#e2edfc"/>
 <rect x="446" y="151" width="45.0" height="6" rx="3" fill="#a45e19"/>
-<rect x="285" y="182" width="242" height="38" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<rect x="292" y="186" width="228" height="30" rx="6" fill="#7555b9" opacity="0"><animate attributeName="opacity" values="0;.2;.16;0;0" keyTimes="0;.1;.26;.4;1" dur="6.8s" begin="0.403846s" repeatCount="indefinite"/></rect>
-<rect x="297" y="194" width="12" height="12" rx="4" fill="#7555b9" opacity=".7"/>
-<text x="321" y="206" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">REPETITION</text>
-<rect x="446" y="198" width="70" height="6" rx="3" fill="#e6f1f5"/>
-<rect x="446" y="198" width="33.300000000000004" height="6" rx="3" fill="#7555b9"/>
-<rect x="285" y="229" width="242" height="38" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
+<rect x="285" y="182" width="242" height="38" rx="8" fill="#ffffff" stroke="#adc5e9"/>
+<rect x="292" y="186" width="228" height="30" rx="6" fill="#574cab" opacity="0"><animate attributeName="opacity" values="0;.2;.16;0;0" keyTimes="0;.1;.26;.4;1" dur="6.8s" begin="0.403846s" repeatCount="indefinite"/></rect>
+<rect x="297" y="194" width="12" height="12" rx="4" fill="#574cab" opacity=".7"/>
+<text x="321" y="206" fill="#162e59" font-family="monospace" font-size="10" font-weight="700">REPETITION</text>
+<rect x="446" y="198" width="70" height="6" rx="3" fill="#e2edfc"/>
+<rect x="446" y="198" width="33.300000000000004" height="6" rx="3" fill="#574cab"/>
+<rect x="285" y="229" width="242" height="38" rx="8" fill="#ffffff" stroke="#adc5e9"/>
 <rect x="292" y="233" width="228" height="30" rx="6" fill="#a45e19" opacity="0"><animate attributeName="opacity" values="0;.2;.16;0;0" keyTimes="0;.1;.26;.4;1" dur="6.8s" begin="1.30769s" repeatCount="indefinite"/></rect>
 <rect x="297" y="241" width="12" height="12" rx="4" fill="#a45e19" opacity=".7"/>
-<text x="321" y="253" fill="#1e344d" font-family="monospace" font-size="10" font-weight="700">STYLE</text>
-<rect x="446" y="245" width="70" height="6" rx="3" fill="#e6f1f5"/>
+<text x="321" y="253" fill="#162e59" font-family="monospace" font-size="10" font-weight="700">STYLE</text>
+<rect x="446" y="245" width="70" height="6" rx="3" fill="#e2edfc"/>
 <rect x="446" y="245" width="60.75" height="6" rx="3" fill="#a45e19"/>
-<text x="74" y="292" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">WORKSPACE  ·  FILE  ·  GIT</text>
-<text x="524" y="292" fill="#7555b9" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">AI / OPTIONAL</text>
+<text x="74" y="292" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">WORKSPACE  ·  FILE  ·  GIT</text>
+<text x="524" y="292" fill="#574cab" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">AI / OPTIONAL</text>
+    </g>
 </svg>

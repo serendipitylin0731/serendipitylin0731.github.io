@@ -18,12 +18,9 @@
   function currentTheme() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
   function assetPath(key) {
     const english = currentLang() === 'en' ? '-en' : '';
-    const light = currentTheme() === 'light' ? '-light' : '';
-    if (key === 'hero') return `assets/hero${matchMedia('(max-width: 680px)').matches ? '-mobile' : ''}${english}${light}.svg?v=20261209-scenes`;
-    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=20261209-scenes`;
-    if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=20261209-scenes`;
-    if (key === 'divider' || key === 'endline') return `assets/${key}-${currentTheme()}.svg?v=20261209-scenes`;
-    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=20261209-scenes`;
+    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=sky-1`;
+    if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=sky-1`;
+    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=sky-1`;
   }
   function updateAssets() {
     document.querySelectorAll('[data-asset]').forEach(el => {
@@ -42,9 +39,9 @@
     document.querySelector('meta[name="description"]').content = en
       ? 'Hanfeng Lin · Computer Science student at SJTU Zhiyuan College. Software projects, teaching tools, education, and interests.'
       : '林函锋 Hanfeng Lin · 上海交通大学致远学院 JOHN 班学生。分享软件开发、铁路出行规划、教学工具与学习经历。';
-    langButton.textContent = en ? '中' : 'EN';
+    langButton.querySelector('span').textContent = en ? '中' : 'EN';
     langButton.setAttribute('aria-label', en ? '切换到简体中文' : 'Switch to English');
-    themeButton.querySelector('.theme-icon').textContent = currentTheme() === 'dark' ? '☀' : '☾';
+    themeButton.querySelector('use').setAttribute('href', currentTheme() === 'dark' ? '#ic-sun' : '#ic-moon');
     themeButton.setAttribute('aria-label', currentTheme() === 'dark' ? (en ? 'Switch to light theme' : '切换到浅色主题') : (en ? 'Switch to dark theme' : '切换到深色主题'));
     document.querySelectorAll('.project-carousel').forEach(carousel => {
       const category = en ? carousel.dataset.labelEn : carousel.dataset.labelZh;
@@ -52,10 +49,9 @@
       carousel.querySelector('.project-viewport').setAttribute('aria-label', en ? `${category.replace(' carousel', '')} list` : `${category.replace('轮播', '')}列表`);
 
     });
-    document.querySelector('meta[name="theme-color"]').content = currentTheme() === 'dark' ? '#0b1020' : '#f6f9fc';
+    document.querySelector('meta[name="theme-color"]').content = currentTheme() === 'dark' ? '#06132c' : '#edf5ff';
     updateAssets();
     const alts = en ? {
-      hero: "Hanfeng Lin's profile banner: Less is More, developer tools and routes",
       timeline: 'Education from Wenling Chengdong Primary School to SJTU Zhiyuan College, with competition awards from 2023 to 2026, including AI and education competitions. School names are links.',
       rail: 'Trajectory: illustrated Web and Android railway route planner',
       'cp-tester': 'CP Tester: code editor and three passing test results',
@@ -65,11 +61,11 @@
       '3820': '3820 strategic analysis: indicators and sourced answers',
       redoc: 'ReDoc: course materials and a notes workspace with source links',
       shizi: 'Shizi: image text recognition and document export',
-      'canvas-helper': 'Canvas Helper: course tasks, weekly timetable, and academic grades',
+      'canvas-helper': 'Canvas Helper: course timetable and task list',
       'sunson-oj': 'Sunson Online Judge: problem bank, submissions, and test-case judging',
       'canvas-yearly-report': 'Canvas Yearly Report: a campus route and a yearly keepsake card',
       yanglegeyang: 'Zhu Le Ge Zhu: an illustration of three matching tiles',
-      'yunxi-gaming': 'YunXi Gaming team dashboard with a track draw, match scores, and a race report',
+      'yunxi-gaming': 'YunXi Gaming: racing car, track and team scores',
       'desktop-pet': 'YingPet Studio with an imported portrait, action frames, and a waving desktop pet',
       evidenceflow: 'EvidenceFlow: meeting recordings, transcripts, and AI minutes',
       zhiye: 'Zhiye: course materials, search and source-linked answers',
@@ -82,7 +78,6 @@
       documents: 'Documents: illustrated archive of presentations, posters, and research notes',
       skills: 'Icons for the programming languages and development tools listed below'
     } : {
-      hero: '林函锋的个人主页横幅：Less is More，开发工具、软件与铁路路线',
       timeline: '从温岭市城东小学到上海交通大学致远学院的学习经历，以及 2023 至 2026 年数学、物理和 AI 相关竞赛获奖时间轴。学校名称可点击。',
       rail: '轨迹：Web 与 Android 铁路出行规划路线示意',
       'cp-tester': 'CP Tester：代码编辑器与三个通过的测试结果',
@@ -96,7 +91,7 @@
       'sunson-oj': '星火 OJ：题库、代码提交与测试点评测',
       'canvas-yearly-report': 'Canvas 年度学习报告：校园回顾路线与年度纪念卡',
       yanglegeyang: '猪了个猪：三张同形砖块的示意图',
-      'yunxi-gaming': '云曦车队的赛道抽图、赛事计分和战报预览',
+      'yunxi-gaming': '云曦车队的赛车、赛道与比分',
       'desktop-pet': '宠映工坊从人物照片生成动作帧，桌宠在桌面挥手',
       evidenceflow: 'EvidenceFlow：会议录音、转写和 AI 纪要',
       zhiye: '知页：课程资料、检索与带来源的问答',
@@ -134,8 +129,8 @@
   }
   function restartTyping() {
     clearTimeout(typingTimer);
-    lineIndex = 0; charIndex = 0; deleting = false; typed.textContent = '';
-    typeNext();
+    lineIndex = 0; charIndex = copy[0].length; deleting = true; typed.textContent = copy[0];
+    if (!reducedMotion) typingTimer = setTimeout(typeNext, 3200);
   }
   function setupAmbientBackground() {
     const canvas = document.getElementById('ambient-background');
@@ -218,8 +213,8 @@
       const { x: headX, y: headY, dx, dy, length, radius, opacity } = meteor;
       const tailX = headX - dx * length;
       const tailY = headY - dy * length;
-      const core = light ? '42,105,143' : '222,255,247';
-      const tint = light ? '108,80,179' : '125,108,241';
+      const core = light ? '48,84,157' : '255,247,213';
+      const tint = light ? '66,126,212' : '146,201,255';
       const trail = context.createLinearGradient(tailX, tailY, headX, headY);
       trail.addColorStop(0, `rgba(${tint},0)`);
       trail.addColorStop(.72, `rgba(${tint},.55)`);
@@ -246,24 +241,54 @@
     function draw() {
       context.clearRect(0, 0, width, height);
       const light = currentTheme() === 'light';
-      for (let i = 0; i < dots.length; i++) {
-        const dot = dots[i];
-        const rgb = dot.kind ? '118,88,185' : (light ? '22,124,116' : '93,228,199');
-        if (i < 6) {
-          const glow = context.createRadialGradient(dot.x, dot.y, 0, dot.x, dot.y, 90);
-          glow.addColorStop(0, `rgba(${rgb},${light ? .09 : .13})`);
-          glow.addColorStop(1, `rgba(${rgb},0)`);
-          context.fillStyle = glow;
+      const colors = light ? ['#295bbf', '#6557ac', '#a36422'] : ['#acd9ff', '#efedff', '#ffd89c'];
+      context.save();
+      // Connect only local neighbours. As the pointer passes, the constellation dissolves.
+      if (pointer.active && !motion.matches) {
+        context.strokeStyle = colors[0];
+        context.lineWidth = .8;
+        const nearby = dots.filter(dot => Math.hypot(dot.x - pointer.x, dot.y - pointer.y) < 160);
+        for (let i = 0; i < nearby.length; i++) {
+          const star = nearby[i];
+          let closest;
+          let radius = 96;
+          for (let j = i + 1; j < nearby.length; j++) {
+            const next = nearby[j];
+            const distance = Math.hypot(star.x - next.x, star.y - next.y);
+            if (distance < radius) { closest = next; radius = distance; }
+          }
+          if (!closest) continue;
+          const distance = Math.hypot(star.x - pointer.x, star.y - pointer.y);
+          context.globalAlpha = .45 * (1 - radius / 96) * (1 - distance / 160);
           context.beginPath();
-          context.arc(dot.x, dot.y, 90, 0, Math.PI * 2);
-          context.fill();
+          context.moveTo(star.x, star.y);
+          context.lineTo(closest.x, closest.y);
+          context.stroke();
         }
-        const alpha = (light ? .45 : .65) * (.78 + .22 * Math.sin(dot.phase));
-        context.fillStyle = `rgba(${rgb},${alpha})`;
+      }
+      for (const dot of dots) {
+        const { x, y, r, kind } = dot;
+        const pulse = .69 + .31 * Math.sin(dot.phase);
+        context.globalAlpha = (light ? .55 : .94) * pulse;
+        context.fillStyle = colors[kind];
         context.beginPath();
-        context.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+        context.arc(x, y, r, 0, Math.PI * 2);
+        context.fill();
+        if (r < 1.45) continue;
+        const ray = r * (2 + pulse * 2);
+        context.beginPath();
+        context.moveTo(x - ray, y);
+        context.quadraticCurveTo(x, y, x, y - ray * 1.3);
+        context.quadraticCurveTo(x, y, x + ray, y);
+        context.quadraticCurveTo(x, y, x, y + ray * 1.3);
+        context.quadraticCurveTo(x, y, x - ray, y);
+        context.fill();
+        context.globalAlpha *= .12;
+        context.beginPath();
+        context.arc(x, y, ray, 0, Math.PI * 2);
         context.fill();
       }
+      context.restore();
       drawMeteor(light);
     }
     function resize() {
@@ -297,7 +322,7 @@
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
       }
       if (dots.length) { draw(); return; }
-      const count = Math.min(72, Math.max(30, Math.round(width * height / 23000)));
+      const count = Math.min(175, Math.max(36, Math.round(width * height / 9000)));
       const columns = Math.ceil(Math.sqrt(count * width / height));
       const rows = Math.ceil(count / columns);
       dots = Array.from({ length: count }, (_, i) => {
@@ -307,13 +332,13 @@
         const driftSpeed = .45 + Math.random() * .2;
         return {
           x: homeX, y: homeY, homeX, homeY,
-          r: 1.8 + Math.random() * 2.6,
+          r: i % 13 === 0 ? 1.5 : .45 + Math.random() * .83,
           vx: Math.cos(driftAngle) * driftSpeed,
           vy: Math.sin(driftAngle) * driftSpeed,
           driftAngle, driftSpeed,
           driftTurn: (Math.random() < .5 ? -1 : 1) * (.001 + Math.random() * .0015),
           phase: Math.random() * Math.PI * 2,
-          kind: i % 2,
+          kind: i % 5 === 0 ? 2 : i % 2,
           orbit: 24 + Math.random() * 53,
           angle: Math.random() * Math.PI * 2,
           spin: (Math.random() < .5 ? -1 : 1) * (.0015 + Math.random() * .002)
@@ -351,8 +376,17 @@
           dot.vx *= maxSpeed / speed;
           dot.vy *= maxSpeed / speed;
         }
-        dot.x = Math.max(0, Math.min(width, dot.x + dot.vx * step));
-        dot.y = Math.max(0, Math.min(height, dot.y + dot.vy * step));
+        dot.x += dot.vx * step;
+        dot.y += dot.vy * step;
+        // Turn the current back into view before stars gather along the edges.
+        if ((dot.x <= 0 && dot.vx < 0) || (dot.x >= width && dot.vx > 0)) {
+          dot.driftAngle = Math.PI - dot.driftAngle;
+          dot.vx *= -1;
+        }
+        if ((dot.y <= 0 && dot.vy < 0) || (dot.y >= height && dot.vy > 0)) {
+          dot.driftAngle *= -1;
+          dot.vy *= -1;
+        }
         dot.phase += .012 * step;
       }
       updateMeteor(now, step * 16.67);
@@ -386,10 +420,8 @@
   function setupProjectCarousel(carousel) {
     const viewport = carousel.querySelector('.project-viewport');
     const cards = [...carousel.querySelector('.project-track').children];
-    const bar = carousel.querySelector('.carousel-bar');
 
     if (cards.length < 2) return;
-    carousel.deckControls = { bar };
     carousel.classList.add('carousel-ready', 'carousel-single', 'carousel-cube');
     const stage = document.createElement('div');
     stage.className = 'project-stage';
@@ -444,6 +476,7 @@
         : `${direction === 'previous' ? '上一个项目' : '下一个项目'}：${name}`);
     }
     function show(index, notify = true) {
+      if (notify && current === index) return;
       const direction = index < current ? 'previous' : 'next';
       stage.querySelectorAll('.project-card-snapshot').forEach(element => element.remove());
       const activeCard = cards[current];
@@ -560,7 +593,7 @@
       const card = document.createElement('article'); card.className = 'project-card';
       card.dataset.created = item.dataset.created; card.dataset.category = item.dataset.category;
       const asset = item.dataset.assetKey;
-      card.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="assets/projects/${asset}-visual-${currentTheme()}.svg" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
+      card.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="assets/projects/${asset}-visual-${currentTheme()}.svg?v=sky-1" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
       [...item.querySelectorAll(':scope > p')].forEach(p => card.querySelector('.project-body').append(p.cloneNode(true)));
       return card;
     });
@@ -598,7 +631,7 @@
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'project-gateway';
       button.id = `project-tab-${index === 0 ? 'extensions' : 'software'}`;
-      button.innerHTML = `<img class="gateway-cover" data-asset="${index === 0 ? 'extensions-cover' : 'software-cover'}" src="assets/projects/${index === 0 ? 'extensions-cover' : 'software-cover'}-visual-${currentTheme()}.svg" alt="" width="600" height="360"><span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">完整项目列表 · 按创建时间倒序</span><span data-lang="en">Full list · Newest first</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
+      button.innerHTML = `<img class="gateway-cover" data-asset="${index === 0 ? 'extensions-cover' : 'software-cover'}" src="assets/projects/${index === 0 ? 'extensions-cover' : 'software-cover'}-visual-${currentTheme()}.svg?v=sky-1" alt="" width="600" height="360"><span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">完整项目列表 · 按创建时间倒序</span><span data-lang="en">Full list · Newest first</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
       button.addEventListener('click', () => open(index)); gateways.append(button);
       const list = document.createElement('div'); list.className = 'repository-rows';
       let entries = [...category.querySelectorAll('.project-card')];
@@ -714,7 +747,8 @@
         const isProject = projectChoices.includes(choice);
         link.className = 'recommendation-card';
         link.dataset.group = isProject ? 'work' : 'life';
-        link.innerHTML = `<span class="recommendation-kind" aria-hidden="true">${isProject ? '✳ / WORK' : '✦ / LIFE'}</span><span class="recommendation-name"><span data-lang="zh">${choice.zh}</span><span data-lang="en">${choice.en}</span></span><span class="recommendation-arrow" aria-hidden="true">↗</span>`;
+        const caption = isProject ? (choice.tab === 'project-tab-resources' ? 'Resources' : choice.href === '#skills' ? 'Toolkit' : 'Projects') : (choice.href === '#beyond' ? 'Life' : 'Profile');
+        link.innerHTML = `<span class="recommendation-kind" aria-hidden="true">${caption}</span><span class="recommendation-name"><span data-lang="zh">${choice.zh}</span><span data-lang="en">${choice.en}</span><svg class="icon" aria-hidden="true"><use href="#ic-link"/></svg></span>`;
         if (choice.tab) link.addEventListener('click', () => document.getElementById(choice.tab)?.click());
         return link;
       }));
@@ -764,10 +798,20 @@
     history.replaceState(null, '', url);
     updateMeta(); restartTyping();
   });
-  themeButton.addEventListener('click', () => {
+  function switchTheme() {
     root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', currentTheme()); } catch (e) {}
     updateMeta(); redrawAmbient();
+  }
+  themeButton.addEventListener('click', () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      switchTheme();
+      return;
+    }
+    const box = themeButton.getBoundingClientRect();
+    root.style.setProperty('--sun-x', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--sun-y', `${box.top + box.height / 2}px`);
+    document.startViewTransition(switchTheme);
   });
   const mobileTheme = matchMedia('(max-width: 680px), (hover: none) and (pointer: coarse)');
   const systemLight = matchMedia('(prefers-color-scheme: light)');
@@ -777,7 +821,6 @@
     const theme = saved || (systemLight.matches ? 'light' : 'dark');
     if (root.dataset.theme !== theme) { root.dataset.theme = theme; updateMeta(); redrawAmbient(); }
   }
-  matchMedia('(max-width: 680px)').addEventListener('change', updateAssets);
   mobileTheme.addEventListener('change', syncAutomaticTheme);
   systemLight.addEventListener('change', () => { if (mobileTheme.matches) syncAutomaticTheme(); });
   document.getElementById('year').textContent = new Date().getFullYear();

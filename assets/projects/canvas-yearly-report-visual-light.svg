@@ -1,40 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
   <style>:root { color-scheme: only light; }</style>
   <title id="title">SJTU Canvas Yearly Report</title>
-  <desc id="desc">A campus route and an unfolding yearly keepsake.</desc>
+  <desc id="desc">A route from the SJTU gate to a keepsake emerging from an envelope.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#167c74"/><stop offset="1" stop-color="#995515"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#167c74" stop-opacity=".12"/><stop offset="1" stop-color="#167c74" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cbfa"/><stop offset=".6" stop-color="#e4efff"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#06736e"/><stop offset="1" stop-color="#995515"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#f5f9ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#06736e" stop-opacity=".3"/><stop offset="1" stop-color="#995515" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#06736e" stop-opacity=".35"/><stop offset="1" stop-color="#06736e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#995515" stop-opacity=".35"/><stop offset="1" stop-color="#995515" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
-  <text x="79" y="75" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CANVAS YEARLY REPORT</text>
-  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#167c74"/>
-  <text x="73" y="121" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SJTU / CANVAS YEAR IN REVIEW</text>
-<rect x="73" y="135" width="233" height="137" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<rect x="99" y="151" width="42" height="38" rx="3" fill="#e6f1f5"/>
-<rect x="178" y="207" width="52" height="35" rx="3" fill="#e6f1f5"/>
-<rect x="246" y="181" width="34" height="59" rx="3" fill="#e6f1f5"/>
-<path d="M105 230H163V191H225V158H278" fill="none" stroke="#167c74" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="105" cy="230" r="4" fill="#167c74"/><circle cx="225" cy="191" r="4" fill="#167c74"/><circle cx="278" cy="158" r="4" fill="#995515"/>
-<g><animateMotion path="M105 230H163V191H225V158H278" keyPoints="0;0;.54;.54;1;1" keyTimes="0;.07;.36;.48;.72;1" calcMode="linear" dur="7s" repeatCount="indefinite"/><circle r="7" fill="#995515" opacity=".28"/><circle r="3.2" fill="#995515"/></g>
-<text x="89" y="259" fill="#60798f" font-family="monospace" font-size="9" font-weight="700">CAMPUS ROUTE</text>
-<rect x="322" y="135" width="205" height="137" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="338" y="155" fill="#995515" font-family="monospace" font-size="10" font-weight="800">YEARLY KEEPSAKE</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 19;0 19;0 0;0 0;0 19" keyTimes="0;.64;.77;.92;1" dur="7s" begin="0s" repeatCount="indefinite"/><rect x="367" y="169" width="116" height="72" rx="8" fill="#ffffff" stroke="#167c74"/><rect x="379" y="180" width="23" height="23" rx="5" fill="#167c74" opacity=".35"/><rect x="413" y="183" width="53" height="3" rx="3" fill="#b7ccd9"/>
-<rect x="413" y="192" width="39" height="3" rx="3" fill="#b7ccd9"/>
-<rect x="413" y="201" width="49" height="3" rx="3" fill="#b7ccd9"/></g>
-<path d="M350 220l33 14h84l31-14v37H350z" fill="#e6f1f5" stroke="#b7ccd9"/>
-<text x="423" y="250" fill="#1e344d" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">7 PAGES / OFFLINE</text>
-<text x="73" y="295" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">COURSES  /  ASSIGNMENTS  /  YEARLY AVATAR</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M133 55h.1M51 21h.1M529 15h.1M359 194h.1M250 77h.1M232 147h.1M303 137h.1M338 33h.1M320 19h.1M227 75h.1M135 21h.1M574 160h.1M311 53h.1M106 227h.1M516 39h.1M85 93h.1M519 82h.1M119 181h.1M480 3h.1M237 131h.1M368 18h.1M189 145h.1M436 219h.1M195 209h.1M452 207h.1M359 205h.1M20 105h.1M447 141h.1M275 83h.1M451 199h.1M565 200h.1M377 209h.1M595 168h.1M527 34h.1M411 57h.1M367 164h.1M447 221h.1M209 102h.1M12 170h.1M362 55h.1M153 195h.1M383 233h.1M369 157h.1M357 191h.1M8 88h.1M45 152h.1M551 178h.1M395 154h.1M433 150h.1M511 19h.1M117 79h.1M216 218h.1M596 205h.1M279 2h.1M66 175h.1M542 27h.1M100 151h.1M374 8h.1M510 6h.1M321 217h.1M332 215h.1M157 239h.1M243 112h.1M69 140h.1M190 39h.1M184 149h.1M161 89h.1M476 205h.1M482 103h.1M269 188h.1M83 27h.1M403 0h.1" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M328 124h.1M386 103h.1M104 67h.1M8 231h.1M109 201h.1M281 18h.1M463 219h.1M355 226h.1M139 144h.1M276 81h.1M55 88h.1M472 141h.1M98 151h.1M480 127h.1M309 29h.1M130 225h.1M562 135h.1M313 88h.1M175 60h.1M58 143h.1M354 15h.1M362 33h.1M482 160h.1M437 16h.1M282 135h.1M332 131h.1M339 201h.1M117 137h.1M398 33h.1M464 82h.1M583 169h.1M390 115h.1M24 76h.1M354 84h.1M141 72h.1M303 56h.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M44 67h.1M563 145h.1M35 136h.1M171 31h.1M245 3h.1M378 150h.1M346 88h.1M165 79h.1M102 127h.1M449 96h.1M134 38h.1M78 219h.1M501 112h.1M105 106h.1M335 10h.1M111 42h.1M342 17h.1M274 6h.1M173 99h.1M363 229h.1M355 201h.1M128 111h.1M211 186h.1M101 166h.1" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="87" y="47" fill="#ffffff"/>
+<use href="#glint" x="523" y="79" fill="#ffffff"/>
+<path d="M-10 239 4 237 33 224 47 208 76 204 90 202 119 194 133 200 162 202 176 215 205 216 219 215 248 189 262 199 291 247 305 240 334 239 348 232 377 239 391 250 420 247 434 234 463 236 477 233 506 209 520 218 549 223 563 227 592 218 606 226 635 240V360H-10Z" fill="#9bbdec" opacity=".84"/>
+<path d="M-10 239 4 237 33 224 47 208 76 204 90 202 119 194 133 200 162 202 176 215 205 216 219 215 248 189 262 199 291 247 305 240 334 239 348 232 377 239 391 250 420 247 434 234 463 236 477 233 506 209 520 218 549 223 563 227 592 218 606 226 635 240" fill="none" stroke="#ffffff" opacity=".36"/>
+<path d="M-10 288 4 266 33 245 47 261 76 282 90 290 119 280 133 278 162 274 176 278 205 261 219 270 248 285 262 290 291 280 305 281 334 263 348 265 377 248 391 248 420 236 434 251 463 271 477 264 506 244 520 253 549 263 563 251 592 254 606 248 635 236V360H-10Z" fill="#789cd4" opacity=".84"/>
+<path d="M-10 306 4 311 33 323 47 309 76 288 90 289 119 292 133 297 162 300 176 315 205 332 219 314 248 279 262 276 291 291 305 289 334 290 348 306 377 330 391 334 420 317 434 319 463 298 477 300 506 320 520 310 549 300 563 299 592 294 606 307 635 310V360H-10Z" fill="#f5f9ff" opacity=".84"/>
+  <circle cx="181" cy="132" r="79" fill="url(#planet)"/>
+<path d="M0 163H290L66 175H0M72 181H173L103 186H50" fill="#fff1b8" opacity=".54"/>
+<path d="M43 245H252V254H43ZM58 234H235V245H58Z" fill="#94baff"/>
+<path d="M63 170H227V235H63Z" fill="#9e4b5d"/>
+<path d="M63 184H227M63 208H227" stroke="#e5968a" stroke-width="4"/>
+<path d="M54 165H236V174H54Z" fill="#e09360"/>
+<path d="M42 146Q70 153 91 132H199Q220 153 248 146L232 166H58Z" fill="#405994"/>
+<path d="M71 159L93 134M96 159L109 134M219 159L197 134M194 159L181 134" stroke="#849cdb" stroke-width="3"/>
+<path d="M85 144V104H205V144L194 155H96Z" fill="#ba6268"/>
+<path d="M94 114H196V139H94Z" fill="#3a3e6c" stroke="#f0bc88" stroke-width="2"/>
+<text x="145" y="133" fill="#ffdd96" font-family="monospace" font-size="17" font-weight="800" text-anchor="middle" letter-spacing="5">SJTU</text>
+<path d="M74 83Q106 92 123 66H167Q184 92 216 83L202 104H88Z" fill="#304e91"/>
+<path d="M80 101H210M115 69H175" stroke="#ffb980" stroke-width="4" stroke-linecap="round"/>
+<path d="M110 92L125 72M128 92L137 72M180 92L165 72M162 92L153 72" stroke="#7a9cd9" stroke-width="3"/>
+<path d="M74 235V209a15 15 0 0 1 30 0V235" fill="#162956" stroke="#e7a373" stroke-width="4"/>
+<path d="M120 235V209a25 25 0 0 1 50 0V235" fill="#162956" stroke="#e7a373" stroke-width="4"/>
+<path d="M186 235V209a15 15 0 0 1 30 0V235" fill="#162956" stroke="#e7a373" stroke-width="4"/>
+<path d="M62 299H164Q181 299 181 283V269Q181 252 197 252H279Q298 252 298 229V209Q298 190 322 190H328" fill="none" stroke="#06736e" stroke-width="10" opacity=".2"/>
+<path d="M62 299H164Q181 299 181 283V269Q181 252 197 252H279Q298 252 298 229V209Q298 190 322 190H328" fill="none" stroke="#06736e" stroke-width="3"/>
+<g><animateMotion path="M62 299H164Q181 299 181 283V269Q181 252 197 252H279Q298 252 298 229V209Q298 190 322 190H328" keyPoints="0;0;.54;.54;1;1" keyTimes="0;.07;.36;.48;.72;1" calcMode="linear" dur="7s" begin="-4.8s" repeatCount="indefinite"/><circle r="15" fill="#995515" opacity=".3"/><circle r="8" fill="#995515"/></g>
+<path d="M327 153 438 80 549 153V294H327Z" fill="#42559c" stroke="#9dd0ff" stroke-width="2"/>
+<g transform="rotate(5 443 180)"><g>
+<animateTransform attributeName="transform" type="translate" values="0 27;0 27;0 -24;0 -24;0 27" keyTimes="0;.6;.77;.92;1" dur="7s" begin="-4.8s" repeatCount="indefinite"/>
+<rect x="353" y="90" width="170" height="167" rx="10" fill="url(#glass)" stroke="url(#rim)"/>
+<text x="438" y="123" fill="#995515" font-family="monospace" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="4">CANVAS</text>
+<text x="438" y="149" fill="#162e59" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1">YEAR IN REVIEW</text>
+<rect x="376" y="166" width="127" height="4" rx="3" fill="#adc5e9"/>
+<rect x="376" y="177" width="86" height="4" rx="3" fill="#adc5e9"/>
+<rect x="376" y="188" width="110" height="4" rx="3" fill="#adc5e9"/>
+</g></g>
+<path d="M327 153L438 223 549 153V294H327Z" fill="#99ceff"/>
+<path d="M327 294L438 204 549 294Z" fill="#c4e2ff"/>
+<circle cx="438" cy="218" r="25" fill="url(#planet)" stroke="#fff3cb" stroke-width="3"/>
+<use href="#glint" transform="translate(438 218) scale(1.6)" fill="#fff9cf"/>
+<circle cx="62" cy="299" r="5" fill="#f5f9ff" stroke="#06736e" stroke-width="3"/>
+<circle cx="181" cy="277" r="5" fill="#f5f9ff" stroke="#06736e" stroke-width="3"/>
+<circle cx="246" cy="252" r="5" fill="#f5f9ff" stroke="#06736e" stroke-width="3"/>
+<circle cx="298" cy="224" r="5" fill="#f5f9ff" stroke="#06736e" stroke-width="3"/>
 </svg>

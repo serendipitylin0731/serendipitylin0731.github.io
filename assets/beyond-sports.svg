@@ -1,29 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="球场、球门与运动轨迹的抽象画面">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 360" role="img" aria-label="星空球场上，守门员双手接住足球">
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#103b40"/><stop offset="1" stop-color="#18334a"/></linearGradient>
-    <radialGradient id="light"><stop stop-color="#5de4c7" stop-opacity=".28"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#b2f8e7" stroke-opacity=".11"/></pattern>
+    <radialGradient id="sky" cx=".5" cy=".6" r=".68">
+      <stop stop-color="#acdbff"/><stop offset=".29" stop-color="#558dc9"/><stop offset=".6" stop-color="#274582"/><stop offset="1" stop-color="#091835"/>
+    </radialGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#468dac"/><stop offset=".48" stop-color="#1f496e"/><stop offset="1" stop-color="#0b223f"/>
+    </linearGradient>
+    <radialGradient id="leather" cx=".3" cy=".23" r=".76">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#e9f7ff"/><stop offset=".78" stop-color="#b6d1f4"/><stop offset=".95" stop-color="#93a7d6"/><stop offset="1" stop-color="#8494cd"/>
+    </radialGradient>
+    <radialGradient id="shine" cx=".35" cy=".16" r=".64">
+      <stop stop-color="#fff" stop-opacity=".7"/><stop offset=".52" stop-color="#83b6ff" stop-opacity=".08"/><stop offset="1" stop-color="#8badff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glove" x2=".9" y2=".4">
+      <stop stop-color="#3a5095"/><stop offset=".35" stop-color="#5a93ea"/><stop offset=".74" stop-color="#76c2ff"/><stop offset="1" stop-color="#c2e4ff"/>
+    </linearGradient>
+    <linearGradient id="sleeve"><stop stop-color="#142454"/><stop offset=".4" stop-color="#294886"/><stop offset=".85" stop-color="#172f67"/><stop offset="1" stop-color="#6388db"/></linearGradient>
+    <linearGradient id="gold"><stop stop-color="#e78a51"/><stop offset=".46" stop-color="#ffc986"/><stop offset="1" stop-color="#ffe8ae"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fff"/><stop offset=".23" stop-color="#c0e9ff" stop-opacity=".73"/><stop offset="1" stop-color="#72acff" stop-opacity="0"/></radialGradient>
+    <pattern id="net" width="24" height="21" patternUnits="userSpaceOnUse"><path d="M0 0l24 21m0-21L0 21" stroke="#b5d3ff" stroke-width="1.4" opacity=".54"/></pattern>
+    <pattern id="crowd" width="94" height="28" patternUnits="userSpaceOnUse">
+      <path d="M5 11h.1m54 9h.1M29 6h.1M90 21h.1M42 26h.1" stroke="#ffd390" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M36 15h.1m36-9h.1M11 25h.1m9-11h.1M53 7h.1M79 19h.1" stroke="#b0e8ff" stroke-width="2.8" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="bulbs" width="12" height="11" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="10" height="9" rx="3" fill="#f4ffff"/></pattern>
+    <path id="star" d="M0-12Q.5-.5 9 0 .5.5 0 12-.5.5-9 0-.5-.5 0-12Z" fill="#fff2d2"/>
+    <g id="floodlight" transform="translate(76 98) rotate(12)">
+      <path d="M-8 10h16v113H-8Z" fill="#142655" stroke="#7196cf" stroke-width="2"/>
+      <rect x="-39" y="-19" width="78" height="38" rx="5" fill="#597db6" stroke="#dfeeff" stroke-width="2"/>
+      <rect x="-36" y="-16" width="72" height="32" fill="url(#bulbs)"/>
+      <ellipse rx="100" ry="75" fill="url(#halo)" opacity=".6">
+        <animate attributeName="opacity" values=".52;.9;.52" dur="4.7s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <g id="ballPanel" fill="#182957" stroke="#384e84" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M0-32v-25m0 0 23-12-4-11-34-1-8 12zM23-69l25 4m-71-4-25 4" />
+      <path d="M0-57l23-12-4-12h-38l-4 12z"/>
+    </g>
+    <clipPath id="sphere"><circle r="80"/></clipPath>
+    <g id="gloves" stroke-linejoin="round">
+      <path d="M97 380l61-112 74 23-47 89z" fill="url(#sleeve)" stroke="#111e4a" stroke-width="4"/>
+      <path d="M108 371l43-89 29 7-67 96zm79-45-30 32 14-34z" fill="#6da2fc" opacity=".47"/>
+      <path d="M157 261l-24-46-13-36q-4-16 12-17l21 22-9-47q2-18 19-14l12 13 1-21q5-14 19-7l12 29 10-25q15-8 20 7l-7 61 5 31 22-16q29-8 25 14l-24 36-15 11-15 32z" fill="url(#glove)" stroke="#132556" stroke-width="5"/>
+      <path d="M127 166l12 5 6 19-17 6-6-20q-1-8 5-10zm23-37q8-9 16 0l9 25-21 7zm29-15q8-11 16 0l8 28-19 7zm35 12q3-18 16-12l5 9-2 18-23-3z" fill="#e2f4ff"/>
+      <path d="M151 180l17 34m5-79 13 69m20-69 1 62m26 10-16 21 3 28" fill="none" stroke="#254579" stroke-width="4" stroke-linecap="round"/>
+      <path d="M137 201l9-4 20 48 45 13 13 19-65-17Z" fill="#294a88"/>
+      <path d="M163 233l23-20 22 5 4 20-17-12-20 16z" fill="#f1f8ff"/>
+      <path d="M212 243l-17-11-10 13 22 6z" fill="#eaf5ff"/>
+      <path d="M259 197q19-8 22 6l-9 15-17-10zM157 173l17-5 2 11-15 6zm28-16 17-5 1 11-16 5zm29-7 15 2-1 11-15-2z" fill="url(#gold)"/>
+      <path d="M149 276l9-25 76 25-8 27z" fill="url(#gold)" stroke="#142a5b" stroke-width="4"/>
+      <path d="M158 260l72 24-3 9-72-24Z" fill="#233e78"/>
+    </g>
   </defs>
-  <path fill="url(#bg)" d="M0 0h640v360H0z"/><ellipse cx="365" cy="252" rx="330" ry="240" fill="url(#light)"/>
-  <path d="M-42 306 212 96l493 199-226 106Z" fill="#163f48" stroke="#83ead2" stroke-opacity=".6" stroke-width="3"/>
-  <path d="m67 289 167-139 342 138-135 64Zm229-114-71 154m101-141-58 146" fill="none" stroke="#a3eede" stroke-opacity=".55" stroke-width="2"/>
-  <ellipse cx="318" cy="248" rx="76" ry="37" transform="rotate(20 318 248)" fill="none" stroke="#a3eede" stroke-opacity=".48" stroke-width="2"/>
-  <path d="M153 214v-105l111-42v103m-111-61 111 42m-111-20 111 42m-89-72v106m25-117v107m26-118v110m25-119v109" fill="none" stroke="#c1faf1" stroke-opacity=".62" stroke-width="2"/>
-  <path d="M472 91c-34 33-33 66-24 95" fill="none" stroke="#b8a2f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
-  <g transform="translate(446 195)">
-    <animateTransform attributeName="transform" type="translate" values="446 195;444 190;347 101;242 126;222 154;222 154;446 195" keyTimes="0;.18;.39;.58;.7;.87;1" dur="5.7s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.72;.84;.94;1" dur="5.7s" repeatCount="indefinite"/>
-    <g><animateTransform attributeName="transform" type="scale" values="1;1;.65;.44;.38;.38;1" keyTimes="0;.18;.39;.58;.7;.87;1" dur="5.7s" repeatCount="indefinite"/>
-    <g><animateTransform attributeName="transform" type="rotate" values="0;18;170;250;300;360" keyTimes="0;.18;.39;.58;.7;1" dur="5.7s" repeatCount="indefinite"/><circle r="47" fill="#e6f8f2"/><path d="m-10-15 18-7 15 14-4 20-20 8-15-14z" fill="#255d5d"/><path d="m-10-15-26-12m44 5 14-24m1 38 22 5M19 12l14 23M-1 20l-18 24" fill="none" stroke="#255d5d" stroke-width="5"/></g></g></g>
-  <path d="M0 34h183M0 51h123" stroke="#83ead2" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
-  <g fill="none" stroke="#97ebdb">
-    <path d="M34 217l43-34m-31 58 58-45M487 275l102 41m-85-56 77 31" stroke-opacity=".35" stroke-linecap="round"/>
-    <path d="M152 233l110-43 94 39-96 41Z" fill="url(#mesh)" stroke-opacity=".35"/>
-    <ellipse cx="445" cy="257" rx="31" ry="7" stroke-opacity=".4" stroke-dasharray="3 4">
-      <animate attributeName="cx" values="445;445;347;242;222;222;445" keyTimes="0;.18;.39;.58;.7;.87;1" dur="5.7s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="257;257;240;222;203;203;257" keyTimes="0;.18;.39;.58;.7;.87;1" dur="5.7s" repeatCount="indefinite"/>
-      <animate attributeName="rx" values="31;31;20;13;11;11;31" keyTimes="0;.18;.39;.58;.7;.87;1" dur="5.7s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".5;.5;0;0;.5" keyTimes="0;.72;.84;.94;1" dur="5.7s" repeatCount="indefinite"/>
-    </ellipse>
+
+  <path fill="url(#sky)" d="M0 0h640v360H0z"/>
+  <path d="M22 31h.1m60-19h.1m90 50h.1m158-33h.1m-49 24h.1m135-33h.1m80 65h.1m37-60h.1m92 33h.1M62 46h.1m97-23h.1m51 43h.1m-26-27h.1m118-26h.1m77 32h.1m84-20h.1m100 30h.1" stroke="#d1e8ff" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#a3dfff" stroke-width="1.2" fill="none" opacity=".4">
+    <ellipse cx="320" cy="135" rx="273" ry="66" transform="rotate(-11 320 135)"/>
+    <ellipse cx="320" cy="135" rx="271" ry="82" transform="rotate(-11 320 135)" stroke-dasharray="1 8"/>
+  </g>
+  <path d="M0 163l31-17 50 11 35-15 86 36 68-37 43 31 62-58 39 32 35-21 60 38 34-10 24 10 42-24 31-4v129H0Z" fill="#2b4a87"/>
+  <use xlink:href="#floodlight"/><use xlink:href="#floodlight" transform="translate(640) scale(-1 1)"/>
+  <path fill="#112859" stroke="#9ccfff" stroke-width="2" d="M-10 159Q320 241 650 159v119H-10Z"/>
+  <path d="M0 171Q320 253 640 171v85H0Z" fill="url(#crowd)" opacity=".87"/>
+  <path d="M0 234Q320 272 640 234v126H0Z" fill="url(#grass)"/>
+  <path fill="#598abe" fill-opacity=".27" d="M0 272l148-23 32 1-180 43zm45 88 175-108h21l-110 108zm464 0L399 252h21l175 108zm131-67-180-43 32-1 148 23z"/>
+  <path stroke="#a4d7ff" stroke-width="2.5" fill="none" d="M-5 304Q320 235 645 304M0 328q320-86 640 0" opacity=".7"/>
+  <path fill="url(#net)" stroke="#cde9ff" stroke-width="5" stroke-linejoin="round" d="M131 267V111h378v156Z"/>
+  <path d="M136 115h368v150H136z" fill="none" stroke="#4e6e9c" stroke-width="2"/>
+  <use xlink:href="#star" x="92" y="88"/>
+  <use xlink:href="#star" x="536" y="118"><animate attributeName="opacity" values=".2;1;.2" dur="3.1s" repeatCount="indefinite"/></use>
+  <use xlink:href="#star" x="417" y="62"/>
+
+  <!-- Ball travels towards the keeper, then settles after impact -->
+  <g transform="translate(320 157)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 10;-5 2;0 -23;0 -23;2 15;0 9;0 10" keyTimes="0;.29;.61;.7;.86;.93;1" dur="4.5s" repeatCount="indefinite"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1;1;.66;.66;1.06;.99;1" keyTimes="0;.29;.61;.7;.86;.93;1" dur="4.5s" repeatCount="indefinite"/>
+        <circle r="112" fill="url(#halo)"/>
+        <circle r="80" fill="url(#leather)" stroke="#cae4ff" stroke-width="3"/>
+        <g clip-path="url(#sphere)">
+          <animateTransform attributeName="transform" type="rotate" values="-10;-10;45;52;132;134" keyTimes="0;.29;.61;.7;.86;1" dur="4.5s" repeatCount="indefinite"/>
+          <path d="M0-32l30.4 22.1-11.6 35.8h-37.6L-30.4-9.9Z" fill="#172858" stroke="#33497a" stroke-width="2"/>
+          <use xlink:href="#ballPanel"/><use xlink:href="#ballPanel" transform="rotate(72)"/><use xlink:href="#ballPanel" transform="rotate(144)"/><use xlink:href="#ballPanel" transform="rotate(216)"/><use xlink:href="#ballPanel" transform="rotate(288)"/>
+        </g>
+        <circle r="80" fill="url(#shine)"/>
+      </g>
+    </g>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-43 22;-43 22;5 -1;-1 1;0 0" keyTimes="0;.29;.61;.7;.86;.93;1" dur="4.5s" repeatCount="indefinite"/>
+    <use xlink:href="#gloves"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;43 22;43 22;-5 -1;1 1;0 0" keyTimes="0;.29;.61;.7;.86;.93;1" dur="4.5s" repeatCount="indefinite"/>
+    <use xlink:href="#gloves" transform="translate(640) scale(-1 1)"/>
+  </g>
+  <g stroke="#ffe1a6" stroke-width="4" stroke-linecap="round" opacity="0">
+    <path d="M267 84l-9-16m-6 22-12-5m133-1 9-16m6 22 12-5"/>
+    <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.84;.87;1" dur="4.5s" repeatCount="indefinite"/>
   </g>
 </svg>

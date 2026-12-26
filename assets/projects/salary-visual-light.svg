@@ -3,47 +3,60 @@
   <title id="title">Teacher attendance and payroll</title>
   <desc id="desc">Validated attendance rows beside a payroll export card.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf5f6"/><stop offset="1" stop-color="#eae9f8"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#167c74"/><stop offset="1" stop-color="#a45e19"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#167c74" stop-opacity=".12"/><stop offset="1" stop-color="#167c74" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2e627c" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#eaf5f6" flood-opacity=".10"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cbfa"/><stop offset=".6" stop-color="#e4efff"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#06736e"/><stop offset="1" stop-color="#a45e19"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#f5f9ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#06736e" stop-opacity=".3"/><stop offset="1" stop-color="#a45e19" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#06736e" stop-opacity=".35"/><stop offset="1" stop-color="#06736e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#a45e19" stop-opacity=".35"/><stop offset="1" stop-color="#a45e19" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#ffffff" stroke="#b7ccd9"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#e6f1f5"/>
-  <text x="79" y="75" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#1e344d" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ATTENDANCE / PAYROLL</text>
-  <path d="M474 72L515 72" fill="none" stroke="#b7ccd9" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#167c74"/>
-  <text x="74" y="121" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">ATTENDANCE / VALIDATION</text>
-<rect x="74" y="137" width="287" height="139" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="90" y="159" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">CLASS</text>
-<text x="237" y="159" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">SESSIONS</text>
-<text x="340" y="159" fill="#167c74" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">OK</text>
-<path d="M90 170L344 170" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
-<text x="90" y="186" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">A-01</text>
-<text x="237" y="186" fill="#60798f" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">16</text>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="-0.45s" repeatCount="indefinite"/><text x="340" y="186" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
-<path d="M90 198L344 198" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
-<text x="90" y="214" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">A-02</text>
-<text x="237" y="214" fill="#60798f" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">18</text>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="0.0590909s" repeatCount="indefinite"/><text x="340" y="214" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
-<path d="M90 226L344 226" fill="none" stroke="#b7ccd9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
-<text x="90" y="242" fill="#1e344d" font-family="monospace" font-size="11" font-weight="700">A-03</text>
-<text x="237" y="242" fill="#60798f" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">17</text>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="0.568182s" repeatCount="indefinite"/><text x="340" y="242" fill="#167c74" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
-<rect x="379" y="137" width="147" height="139" rx="8" fill="#f2f7fb" stroke="#b7ccd9"/>
-<text x="395" y="161" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">PAYROLL</text>
-<g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.16;.22;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#167c74" font-family="monospace" font-size="29" font-weight="800">Σ 16</text></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.18;.23;.32;.38;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#167c74" font-family="monospace" font-size="29" font-weight="800">Σ 34</text></g>
-<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.34;.39;.94;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#167c74" font-family="monospace" font-size="29" font-weight="800">Σ 51</text></g>
-<text x="395" y="236" fill="#60798f" font-family="monospace" font-size="10" font-weight="700">SESSIONS</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M72 46h.1M473 221h.1M505 92h.1M5 92h.1M103 217h.1M312 67h.1M55 152h.1M84 6h.1M41 35h.1M42 68h.1M394 52h.1M213 199h.1M194 42h.1M309 138h.1M372 90h.1M405 62h.1M546 217h.1M488 214h.1M259 115h.1M44 47h.1M537 94h.1M247 156h.1M76 36h.1M28 193h.1M417 36h.1M476 109h.1M420 166h.1M11 57h.1M586 62h.1M503 95h.1M56 9h.1M581 206h.1M519 159h.1M440 215h.1M596 224h.1M123 36h.1M163 190h.1M373 58h.1M441 200h.1M303 39h.1M157 223h.1M366 65h.1M331 193h.1M129 3h.1M156 210h.1M15 133h.1M207 98h.1M235 16h.1M359 14h.1M444 142h.1M418 178h.1M74 197h.1M331 44h.1M8 194h.1M361 108h.1M159 53h.1M417 8h.1M451 66h.1M514 8h.1M402 161h.1M183 182h.1M39 22h.1M534 220h.1M498 207h.1M314 119h.1M149 34h.1M104 141h.1M476 189h.1M573 9h.1M60 156h.1M258 84h.1M530 209h.1" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M531 95h.1M347 101h.1M3 146h.1M113 33h.1M381 89h.1M196 136h.1M282 113h.1M306 177h.1M325 211h.1M33 43h.1M439 65h.1M485 198h.1M589 178h.1M115 123h.1M405 40h.1M160 30h.1M551 16h.1M519 171h.1M468 79h.1M331 119h.1M496 50h.1M526 136h.1M461 237h.1M95 207h.1M112 150h.1M579 189h.1M60 87h.1M204 193h.1M391 224h.1M267 88h.1M289 98h.1M432 17h.1M85 32h.1M535 166h.1M240 218h.1M218 209h.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M311 233h.1M158 182h.1M443 11h.1M35 30h.1M327 117h.1M408 66h.1M123 46h.1M45 224h.1M536 94h.1M200 46h.1M79 171h.1M214 53h.1M405 175h.1M63 13h.1M120 93h.1M159 150h.1M211 121h.1M523 168h.1M163 192h.1M41 161h.1M292 75h.1M420 124h.1M298 35h.1M569 216h.1" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="78" y="51" fill="#ffffff"/>
+<use href="#glint" x="524" y="86" fill="#ffffff"/>
+<path d="M-10 198 4 199 33 208 47 223 76 246 90 238 119 211 133 207 162 214 176 231 205 246 219 244 248 239 262 247 291 246 305 231 334 226 348 225 377 218 391 206 420 202 434 208 463 244 477 237 506 220 520 231 549 246 563 245 592 242 606 235 635 241V360H-10Z" fill="#9bbdec" opacity=".84"/>
+<path d="M-10 198 4 199 33 208 47 223 76 246 90 238 119 211 133 207 162 214 176 231 205 246 219 244 248 239 262 247 291 246 305 231 334 226 348 225 377 218 391 206 420 202 434 208 463 244 477 237 506 220 520 231 549 246 563 245 592 242 606 235 635 241" fill="none" stroke="#ffffff" opacity=".36"/>
+<path d="M-10 252 4 262 33 260 47 270 76 273 90 269 119 278 133 258 162 242 176 255 205 274 219 253 248 239 262 241 291 247 305 252 334 259 348 260 377 248 391 254 420 284 434 277 463 288 477 274 506 270 520 271 549 252 563 253 592 261 606 258 635 249V360H-10Z" fill="#789cd4" opacity=".84"/>
+<path d="M-10 293 4 310 33 320 47 317 76 285 90 296 119 333 133 321 162 293 176 306 205 330 219 325 248 320 262 333 291 332 305 329 334 308 348 302 377 281 391 290 420 325 434 323 463 305 477 291 506 282 520 279 549 289 563 300 592 307 606 314 635 321V360H-10Z" fill="#f5f9ff" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#06736e"/>
+      <circle cx="93" cy="92" r="4" fill="#a45e19"/>
+      <circle cx="108" cy="92" r="4" fill="#975012"/>
+      <text x="300" y="96" fill="#486387" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">ATTENDANCE / PAYROLL</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#486387" fill="none" stroke-width="1.5"/>
+      <text x="74" y="121" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">ATTENDANCE / VALIDATION</text>
+<rect x="74" y="137" width="287" height="139" rx="8" fill="#ffffff" stroke="#adc5e9"/>
+<text x="90" y="159" fill="#486387" font-family="monospace" font-size="10" font-weight="700">CLASS</text>
+<text x="237" y="159" fill="#486387" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">SESSIONS</text>
+<text x="340" y="159" fill="#06736e" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">OK</text>
+<path d="M90 170L344 170" fill="none" stroke="#adc5e9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+<text x="90" y="186" fill="#162e59" font-family="monospace" font-size="11" font-weight="700">A-01</text>
+<text x="237" y="186" fill="#486387" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">16</text>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="-0.45s" repeatCount="indefinite"/><text x="340" y="186" fill="#06736e" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
+<path d="M90 198L344 198" fill="none" stroke="#adc5e9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+<text x="90" y="214" fill="#162e59" font-family="monospace" font-size="11" font-weight="700">A-02</text>
+<text x="237" y="214" fill="#486387" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">18</text>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="0.0590909s" repeatCount="indefinite"/><text x="340" y="214" fill="#06736e" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
+<path d="M90 226L344 226" fill="none" stroke="#adc5e9" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+<text x="90" y="242" fill="#162e59" font-family="monospace" font-size="11" font-weight="700">A-03</text>
+<text x="237" y="242" fill="#486387" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">17</text>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.09;.15;.92;1" dur="7s" begin="0.568182s" repeatCount="indefinite"/><text x="340" y="242" fill="#06736e" font-family="monospace" font-size="14" font-weight="800" text-anchor="end">✓</text></g>
+<rect x="379" y="137" width="147" height="139" rx="8" fill="#ffffff" stroke="#adc5e9"/>
+<text x="395" y="161" fill="#486387" font-family="monospace" font-size="10" font-weight="700">PAYROLL</text>
+<g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.16;.22;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#06736e" font-family="monospace" font-size="29" font-weight="800">Σ 16</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.18;.23;.32;.38;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#06736e" font-family="monospace" font-size="29" font-weight="800">Σ 34</text></g>
+<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.34;.39;.94;1" dur="7s" begin="-0.25s" repeatCount="indefinite"/><text x="395" y="212" fill="#06736e" font-family="monospace" font-size="29" font-weight="800">Σ 51</text></g>
+<text x="395" y="236" fill="#486387" font-family="monospace" font-size="10" font-weight="700">SESSIONS</text>
 <rect x="395" y="247" width="115" height="17" rx="8" fill="#a45e19" opacity=".18"/>
 <text x="452" y="259" fill="#a45e19" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">EXPORT XLSX</text>
-<text x="75" y="294" fill="#60798f" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">IMPORT  →  CHECK  →  EXPORT</text>
+<text x="75" y="294" fill="#486387" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">IMPORT  →  CHECK  →  EXPORT</text>
+    </g>
 </svg>

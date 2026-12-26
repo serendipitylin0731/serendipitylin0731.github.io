@@ -2,27 +2,27 @@
   <title id="title">星仪</title>
   <defs>
     <linearGradient id="needle" x1="0" y1="0" x2=".8" y2="1">
-      <stop stop-color="#bdf6e5"/>
-      <stop offset=".56" stop-color="#5ed8bd"/>
-      <stop offset="1" stop-color="#318ca4"/>
+      <stop stop-color="#fff6d7"/>
+      <stop offset=".56" stop-color="#ffcf77"/>
+      <stop offset="1" stop-color="#e39b58"/>
     </linearGradient>
     <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#7256bd"/>
-      <stop offset="1" stop-color="#a993ee"/>
+      <stop stop-color="#4788d6"/>
+      <stop offset="1" stop-color="#bfe2ff"/>
     </linearGradient>
   </defs>
   <g fill="none" stroke-linecap="round">
-    <circle cx="48" cy="48" r="36" stroke="#8e7dc8" stroke-width="1.8" opacity=".78"/>
-    <circle cx="48" cy="48" r="29" stroke="#947ed1" stroke-width="2" stroke-dasharray="1 6.6" opacity=".82"/>
-    <path d="M48 81v7M8 48h8m64 0h8m-67-27 5 5m44 44 5 5m0-54-5 5M26 70l-5 5" stroke="#836cc8" stroke-width="2.4"/>
-    <path d="m48 6 4 7-4 3-4-3z" fill="#52c4ac" stroke="#298f80" stroke-width="1.2"/>
+    <circle cx="48" cy="48" r="36" stroke="#82b4ef" stroke-width="1.8" opacity=".78"/>
+    <circle cx="48" cy="48" r="29" stroke="#94c8fb" stroke-width="2" stroke-dasharray="1 6.6" opacity=".82"/>
+    <path d="M48 81v7M8 48h8m64 0h8m-67-27 5 5m44 44 5 5m0-54-5 5M26 70l-5 5" stroke="#93bafa" stroke-width="2.4"/>
+    <path d="m48 6 4 7-4 3-4-3z" fill="#ffcd72" stroke="#aa6b42" stroke-width="1.2"/>
   </g>
   <g transform="rotate(-27 48 48)">
     <ellipse cx="48" cy="48" rx="36" ry="13" fill="none" stroke="url(#orbit)" stroke-width="3"/>
-    <path d="M12 48a36 13 0 0 0 72 0" fill="none" stroke="#9e83ed" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="84" cy="48" r="3.5" fill="#b49bff" stroke="#694bac" stroke-width="1.15"/>
+    <path d="M12 48a36 13 0 0 0 72 0" fill="none" stroke="#96baff" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="84" cy="48" r="3.5" fill="#fff4c5" stroke="#d99948" stroke-width="1.15"/>
   </g>
-  <path d="M57 21 53.5 48 36 76 42.5 47Z" fill="url(#needle)" stroke="#268f82" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="m57 21-3.5 27-11-1z" fill="#bff7e9" opacity=".9"/>
-  <circle cx="48" cy="48" r="3.8" fill="#236a70" stroke="#d3fbf0" stroke-width="1.4"/>
+  <path d="M57 21 53.5 48 36 76 42.5 47Z" fill="url(#needle)" stroke="#9b7738" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="m57 21-3.5 27-11-1z" fill="#fff9dd" opacity=".9"/>
+  <circle cx="48" cy="48" r="3.8" fill="#4a64a4" stroke="#fff5df" stroke-width="1.4"/>
 </svg>

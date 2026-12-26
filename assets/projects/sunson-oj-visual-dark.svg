@@ -1,45 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
   <style>:root { color-scheme: only dark; }</style>
   <title id="title">Sunson Online Judge</title>
-  <desc id="desc">Classroom problems, Python submissions, and test-case results.</desc>
+  <desc id="desc">A trophy beside a Python submission and four test results.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2bc65"/><stop offset="1" stop-color="#5de4c7"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#f2bc65" stop-opacity=".17"/><stop offset="1" stop-color="#f2bc65" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#ffdca0"/><stop offset="1" stop-color="#79e0db"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#ffdca0" stop-opacity=".3"/><stop offset="1" stop-color="#79e0db" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffdca0" stop-opacity=".45"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#f2bc65" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">SUNSON / SPARK OJ</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#f2bc65"/>
-  <text x="73" y="122" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CLASSROOM / PYTHON 3 / JUDGE</text>
-<rect x="74" y="140" width="164" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="92" y="164" fill="#f2bc65" font-family="monospace" font-size="11" font-weight="700">PROBLEM BANK</text>
-<text x="92" y="191" fill="#eff5ff" font-family="monospace" font-size="10" font-weight="700">001 / Warm-up</text>
-<text x="92" y="214" fill="#9caec8" font-family="monospace" font-size="10" font-weight="500">002 / Loops</text>
-<text x="92" y="237" fill="#9caec8" font-family="monospace" font-size="10" font-weight="500">003 / Arrays</text>
-<rect x="260" y="140" width="267" height="133" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="279" y="164" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">SUBMISSION / RESULT</text>
-<text x="279" y="193" fill="#eff5ff" font-family="monospace" font-size="13" font-weight="700">print(sum(values))</text>
-<rect x="280" y="216" width="46" height="34" rx="7" fill="#213550"/>
-<g><animate attributeName="opacity" values=".8;.8;0;0;.8" keyTimes="0;.13;.22;.89;1" dur="6.8s" begin="0.08s" repeatCount="indefinite"/><text x="303" y="238" fill="#9caec8" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">…</text></g>
-<g transform="translate(303 233)"><g opacity="0"><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="0.08s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="0.08s" repeatCount="indefinite"/><rect x="-23" y="-17" width="46" height="34" rx="7" fill="#5de4c7" opacity=".24"/><text x="0" y="5" fill="#5de4c7" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text></g></g>
-<rect x="337" y="216" width="46" height="34" rx="7" fill="#213550"/>
-<g><animate attributeName="opacity" values=".8;.8;0;0;.8" keyTimes="0;.13;.22;.89;1" dur="6.8s" begin="0.32s" repeatCount="indefinite"/><text x="360" y="238" fill="#9caec8" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">…</text></g>
-<g transform="translate(360 233)"><g opacity="0"><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="0.32s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="0.32s" repeatCount="indefinite"/><rect x="-23" y="-17" width="46" height="34" rx="7" fill="#5de4c7" opacity=".24"/><text x="0" y="5" fill="#5de4c7" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text></g></g>
-<rect x="394" y="216" width="46" height="34" rx="7" fill="#213550"/>
-<g><animate attributeName="opacity" values=".8;.8;0;0;.8" keyTimes="0;.13;.22;.89;1" dur="6.8s" begin="0.56s" repeatCount="indefinite"/><text x="417" y="238" fill="#9caec8" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">…</text></g>
-<g transform="translate(417 233)"><g opacity="0"><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="0.56s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="0.56s" repeatCount="indefinite"/><rect x="-23" y="-17" width="46" height="34" rx="7" fill="#5de4c7" opacity=".24"/><text x="0" y="5" fill="#5de4c7" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text></g></g>
-<rect x="451" y="216" width="46" height="34" rx="7" fill="#213550"/>
-<g><animate attributeName="opacity" values=".8;.8;0;0;.8" keyTimes="0;.13;.22;.89;1" dur="6.8s" begin="0.8s" repeatCount="indefinite"/><text x="474" y="238" fill="#9caec8" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">…</text></g>
-<g transform="translate(474 233)"><g opacity="0"><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="0.8s" repeatCount="indefinite"/><rect x="-23" y="-17" width="46" height="34" rx="7" fill="#5de4c7" opacity=".24"/><text x="0" y="5" fill="#5de4c7" font-family="monospace" font-size="12" font-weight="800" text-anchor="middle">AC</text></g></g>
-<text x="73" y="295" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">PYTHON SUBMISSION  /  4 TEST CASES</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M327 162h.1M339 81h.1M182 46h.1M10 77h.1M218 154h.1M411 122h.1M291 88h.1M59 154h.1M253 171h.1M16 184h.1M304 119h.1M277 102h.1M564 230h.1M414 131h.1M410 212h.1M274 234h.1M274 180h.1M231 227h.1M197 219h.1M453 228h.1M173 183h.1M469 223h.1M191 159h.1M99 95h.1M587 152h.1M130 73h.1M346 143h.1M317 147h.1M113 76h.1M134 210h.1M413 29h.1M525 18h.1M405 224h.1M502 11h.1M219 103h.1M123 71h.1M103 82h.1M328 237h.1M373 30h.1M120 143h.1M476 186h.1M494 41h.1M425 91h.1M216 143h.1M60 30h.1M549 164h.1M457 78h.1M329 76h.1M497 90h.1M35 124h.1M428 62h.1M480 208h.1M280 67h.1M582 143h.1M447 225h.1M179 155h.1M51 80h.1M572 31h.1M455 5h.1M41 234h.1M27 21h.1M455 111h.1M133 232h.1M57 22h.1M268 121h.1M240 178h.1M253 36h.1M214 139h.1M345 193h.1M185 232h.1M358 175h.1M394 158h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M410 92h.1M238 156h.1M227 190h.1M16 232h.1M137 145h.1M586 26h.1M586 142h.1M224 20h.1M590 136h.1M248 72h.1M393 76h.1M206 129h.1M1 166h.1M223 58h.1M226 173h.1M208 145h.1M386 84h.1M444 1h.1M504 120h.1M19 177h.1M405 112h.1M150 200h.1M248 81h.1M356 199h.1M55 3h.1M467 197h.1M316 38h.1M20 11h.1M126 52h.1M495 124h.1M18 92h.1M394 34h.1M551 49h.1M92 88h.1M418 60h.1M580 216h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M177 82h.1M241 146h.1M481 86h.1M207 184h.1M476 13h.1M417 232h.1M303 153h.1M109 72h.1M332 206h.1M156 176h.1M476 17h.1M353 230h.1M526 73h.1M537 39h.1M59 138h.1M440 237h.1M139 24h.1M116 113h.1M277 159h.1M506 190h.1M4 69h.1M546 172h.1M167 181h.1M484 20h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="84" y="64" fill="#e1efff"/>
+<use href="#glint" x="530" y="101" fill="#e1efff"/>
+<path d="M-10 215 4 218 33 199 47 201 76 225 90 229 119 214 133 225 162 244 176 224 205 194 219 220 248 245 262 233 291 219 305 206 334 191 348 191 377 195 391 203 420 212 434 216 463 198 477 193 506 208 520 209 549 223 563 227 592 215 606 199 635 192V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 215 4 218 33 199 47 201 76 225 90 229 119 214 133 225 162 244 176 224 205 194 219 220 248 245 262 233 291 219 305 206 334 191 348 191 377 195 391 203 420 212 434 216 463 198 477 193 506 208 520 209 549 223 563 227 592 215 606 199 635 192" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 241 4 245 33 237 47 238 76 235 90 244 119 250 133 251 162 274 176 277 205 264 219 252 248 248 262 241 291 236 305 252 334 271 348 269 377 277 391 276 420 266 434 277 463 274 477 278 506 269 520 275 549 262 563 259 592 280 606 276 635 277V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 303 4 304 33 285 47 288 76 297 90 300 119 330 133 331 162 312 176 309 205 311 219 311 248 313 262 319 291 315 305 318 334 330 348 319 377 298 391 301 420 304 434 309 463 295 477 296 506 292 520 300 549 332 563 319 592 316 606 306 635 294V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(429 139)">
+<circle r="135" fill="url(#aura)"/>
+<circle r="96" fill="none" stroke="#ffdca0" stroke-width="7" stroke-dasharray="1 7" opacity=".8"><animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="58s" begin="0s" repeatCount="indefinite"/></circle>
+<g><animateTransform attributeName="transform" type="translate" values="0 5;0 -6;0 5" keyTimes="0;.5;1" dur="4.8s" begin="0s" repeatCount="indefinite"/>
+<path d="M-36-31H-75Q-77 28-26 34M36-31H75Q77 28 26 34M0 39V76" fill="none" stroke="#ffde93" stroke-width="10" stroke-linecap="round"/>
+<path d="M-51-48H51V-18Q45 41 0 52Q-45 41-51-18Z" fill="url(#planet)"/>
+<path d="M-52-48H52M-28 76H28" stroke="#fff3c9" stroke-width="11" stroke-linecap="round"/>
+<path d="M0-31 7-9 30-9 12 5 18 27 0 14-18 27-12 5-30-9-7-9Z" fill="#fff5d2"/>
+<path d="M0-31V-1L-30-9H-7Z" fill="white"/><path d="M0-1 18 27 0 14-18 27Z" fill="#ffca71"/>
+</g></g>
+<rect x="73" y="76" width="254" height="184" rx="15" fill="url(#glass)" stroke="url(#rim)"/>
+<text x="94" y="106" fill="#ffdca0" font-family="monospace" font-size="15" font-weight="800">001 / Python 3</text>
+<path d="M94 119L303 119" fill="none" stroke="#415f8b" stroke-width="1" stroke-linecap="round"/>
+<text x="94" y="147" fill="#f0f6ff" font-family="monospace" font-size="17" font-weight="700">def solve(values):</text>
+<text x="116" y="174" fill="#79e0db" font-family="monospace" font-size="15" font-weight="600">return sum(values)</text>
+<clipPath id="typing"><rect x="93" y="185" width="0" height="24" rx="0" fill="white"><animate attributeName="width" values="0;185;185;0" keyTimes="0;.26;.88;1" dur="6.8s" begin="-2.6s" repeatCount="indefinite"/></rect></clipPath><g clip-path="url(#typing)"><text x="94" y="204" fill="#f0f6ff" font-family="monospace" font-size="16" font-weight="600">print(solve(data))</text></g>
+<rect x="104" y="232" width="394" height="76" rx="16" fill="url(#glass)" stroke="url(#rim)"/>
+<rect x="125" y="248" width="82" height="44" rx="9" fill="#254068"/>
+<g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.13;.21;.9;1" dur="6.8s" begin="-2.1s" repeatCount="indefinite"/><text x="166" y="274" fill="#afc1e2" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">#1</text></g>
+<g transform="translate(166 270)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="-2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="-2.1s" repeatCount="indefinite"/><rect x="-41" y="-22" width="82" height="44" rx="9" fill="#79e0db" opacity=".21"/><path d="M-28 0l5 5 9-10" fill="none" stroke="#79e0db" stroke-width="3" stroke-linecap="round"/><text x="11" y="6" fill="#79e0db" font-family="monospace" font-size="19" font-weight="800" text-anchor="middle">AC</text></g></g>
+<rect x="215" y="248" width="82" height="44" rx="9" fill="#254068"/>
+<g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.13;.21;.9;1" dur="6.8s" begin="-1.83s" repeatCount="indefinite"/><text x="256" y="274" fill="#afc1e2" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">#2</text></g>
+<g transform="translate(256 270)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="-1.83s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="-1.83s" repeatCount="indefinite"/><rect x="-41" y="-22" width="82" height="44" rx="9" fill="#79e0db" opacity=".21"/><path d="M-28 0l5 5 9-10" fill="none" stroke="#79e0db" stroke-width="3" stroke-linecap="round"/><text x="11" y="6" fill="#79e0db" font-family="monospace" font-size="19" font-weight="800" text-anchor="middle">AC</text></g></g>
+<rect x="305" y="248" width="82" height="44" rx="9" fill="#254068"/>
+<g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.13;.21;.9;1" dur="6.8s" begin="-1.56s" repeatCount="indefinite"/><text x="346" y="274" fill="#afc1e2" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">#3</text></g>
+<g transform="translate(346 270)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="-1.56s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="-1.56s" repeatCount="indefinite"/><rect x="-41" y="-22" width="82" height="44" rx="9" fill="#79e0db" opacity=".21"/><path d="M-28 0l5 5 9-10" fill="none" stroke="#79e0db" stroke-width="3" stroke-linecap="round"/><text x="11" y="6" fill="#79e0db" font-family="monospace" font-size="19" font-weight="800" text-anchor="middle">AC</text></g></g>
+<rect x="395" y="248" width="82" height="44" rx="9" fill="#254068"/>
+<g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.13;.21;.9;1" dur="6.8s" begin="-1.29s" repeatCount="indefinite"/><text x="436" y="274" fill="#afc1e2" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">#4</text></g>
+<g transform="translate(436 270)"><g><animateTransform attributeName="transform" type="scale" values="1 .06;1 .06;1 1;1 1;1 .06" keyTimes="0;.17;.26;.91;1" dur="6.8s" begin="-1.29s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.16;.25;.91;1" dur="6.8s" begin="-1.29s" repeatCount="indefinite"/><rect x="-41" y="-22" width="82" height="44" rx="9" fill="#79e0db" opacity=".21"/><path d="M-28 0l5 5 9-10" fill="none" stroke="#79e0db" stroke-width="3" stroke-linecap="round"/><text x="11" y="6" fill="#79e0db" font-family="monospace" font-size="19" font-weight="800" text-anchor="middle">AC</text></g></g>
 </svg>

@@ -29,40 +29,7 @@
     scroller.append(content);
     content.append(...group.sections);
     if (group.id === 'contact' && footer) content.append(footer);
-    let projectHeader = null;
-    if (group.id === 'projects') {
-      const heading = group.sections[0].querySelector(':scope > .section-heading');
-      const tabs = group.sections[0].querySelector(':scope > .project-tabs');
-      if (heading && tabs) {
-        projectHeader = document.createElement('div');
-        const headingRow = document.createElement('div');
-        const carouselControls = document.createElement('div');
-        projectHeader.className = 'page-project-header';
-        headingRow.className = 'page-project-heading';
-        carouselControls.className = 'page-project-carousels';
-        group.sections[0].querySelectorAll('.project-carousel').forEach(carousel => {
-          if (carousel.deckControls && carousel.deckControls.bar) carouselControls.append(carousel.deckControls.bar);
-        });
-        headingRow.append(heading, carouselControls);
-        projectHeader.append(headingRow, tabs);
-        panel.append(projectHeader);
-      }
-    }
-    if (group.id === 'beyond') {
-      const heading = group.sections[0].querySelector(':scope > .section-heading');
-      const intro = group.sections[0].querySelector(':scope > .beyond-intro');
-      const tabs = group.sections[0].querySelector(':scope > .beyond-tabs');
-      if (heading && intro && tabs) {
-        projectHeader = document.createElement('div');
-        projectHeader.className = 'page-beyond-header';
-        projectHeader.append(heading, intro, tabs);
-        panel.append(projectHeader);
-      }
-    }
-    const readingScreens = group.id === 'contact' && footer
-      ? [[group.sections[0], footer]]
-      : group.sections.map(section => [section]);
-    return { id: group.id, sections: group.sections, panel, scroller, projectHeader, readingScreens, readIndex: 0, readCount: 1, readTarget: null, readTimer: 0 };
+    return { id: group.id, sections: group.sections, panel, scroller, readIndex: 0, readCount: 1, readTarget: null, readTimer: 0 };
   });
 
   const rail = document.createElement('nav');
@@ -102,7 +69,7 @@
   main.append(sweep, rail, reader, announcement);
 
   const english = () => root.lang === 'en';
-  const mobileLayout = () => matchMedia('(max-width: 680px)').matches;
+  const mobileLayout = () => matchMedia('(max-width: 680px), (max-height: 500px)').matches;
   const nameOf = page => labels[page.id][english() ? 1 : 0];
   const hashTarget = () => {
     let hash = location.hash.slice(1);
@@ -129,14 +96,7 @@
   let initialAnchorPending = indexForTarget(initialAnchor) >= 0;
 
   function columnForSection(page, target) {
-    const section = page.sections.find(item => item.id === target);
-    if (!section || section.id === page.id) return 0;
-    const rect = section.getClientRects()[0];
-    const viewport = page.scroller.getBoundingClientRect();
-    if (!rect || !page.scroller.clientWidth) return 0;
-    const scale = viewport.width / page.scroller.clientWidth || 1;
-    const left = page.scroller.scrollLeft + (rect.left - viewport.left) / scale;
-    return Math.max(0, Math.min(page.readCount - 1, Math.floor((left + 2) / page.scroller.clientWidth)));
+    return Math.max(0, page.sections.findIndex(item => item.id === target));
   }
 
   function updateLabels(announce = false) {
@@ -168,13 +128,16 @@
       : page.readIndex >= journeyStart);
     const activeId = journeyActive ? 'journey' : page.id;
     page.activeSection = activeId;
+    if (root.dataset.view !== activeId) root.dataset.view = activeId;
     page.sectionOffset = activeId === 'journey' ? page.readIndex - journeyStart : page.readIndex;
     document.querySelectorAll('.main-nav a[href^="#"]').forEach(link => {
       if (link.getAttribute('href') === `#${activeId}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
     reader.hidden = mobileLayout() || page.readCount <= 1;
-    readerLabel.textContent = en ? 'READ' : '内容';
+    readerLabel.textContent = page.id === 'about'
+      ? (journeyActive ? labels.journey[en ? 1 : 0] : (en ? 'About me' : '关于我'))
+      : nameOf(page);
     readerPosition.textContent = `${String(page.readIndex + 1).padStart(2, '0')} / ${String(page.readCount).padStart(2, '0')}`;
     readerPrevious.setAttribute('aria-label', en ? 'Previous screen in this section' : '本部分上一屏');
     readerNext.setAttribute('aria-label', en ? 'Next screen in this section' : '本部分下一屏');
@@ -190,40 +153,19 @@
     page.panel.setAttribute('aria-hidden', available ? 'false' : 'true');
   }
 
-  function centerReadingScreens(page) {
-    const viewport = page.scroller.getBoundingClientRect();
-    const scale = viewport.height / page.scroller.clientHeight;
-    if (!scale) return;
-    // Center intact screens and leave fragmented sections in their original flow.
-    const offsets = page.readingScreens.map(screen => {
-      const fragments = screen.map(element => element.getClientRects());
-      if (fragments.some(rects => rects.length !== 1)) return 0;
-      const first = fragments[0][0];
-      const last = fragments[fragments.length - 1][0];
-      if (Math.abs(first.left - last.left) > 2) return 0;
-      return Math.max(0, (viewport.height - (last.bottom - first.top)) / (2 * scale));
-    });
-    page.readingScreens.forEach((screen, index) => {
-      screen.forEach(element => element.style.setProperty('--reading-offset', `${offsets[index]}px`));
-    });
-  }
-
   function measurePage(page, reset = false) {
     clearTimeout(page.readTimer);
     page.readTarget = null;
-    if (page.projectHeader) page.panel.style.setProperty('--project-header-height', `${page.projectHeader.offsetHeight}px`);
     page.panel.style.setProperty('--reading-height', `${page.scroller.clientHeight}px`);
     const width = page.scroller.clientWidth;
     if (!width) return;
-    page.scroller.style.setProperty('--deck-page-width', `${width}px`);
     if (mobileLayout() || page.id === 'projects') {
       page.readCount = 1;
       page.readIndex = 0;
       if (reset) page.scroller.scrollTo({ left: 0, top: 0, behavior: 'auto' });
       return;
     }
-    page.readCount = Math.max(1, Math.ceil((page.scroller.scrollWidth - 2) / width));
-    centerReadingScreens(page);
+    page.readCount = page.sections.length;
     page.readIndex = reset ? 0 : Math.min(page.readIndex, page.readCount - 1);
     page.scroller.scrollTo({ left: page.readIndex * width, top: 0, behavior: 'auto' });
   }
@@ -273,8 +215,10 @@
   function scrollToMobileSection(page, target, smooth = false) {
     if (!mobileLayout()) return false;
     const section = page.sections.find(item => item.id === target);
+    const viewport = page.scroller.getBoundingClientRect();
+    const scale = viewport.height / page.scroller.clientHeight || 1;
     const top = section && section.id !== page.id
-      ? page.scroller.scrollTop + section.getBoundingClientRect().top - page.scroller.getBoundingClientRect().top
+      ? page.scroller.scrollTop + (section.getBoundingClientRect().top - viewport.top) / scale
       : 0;
     page.scroller.scrollTo({ left: 0, top: Math.max(0, top), behavior: smooth && !motionPreference.matches ? 'smooth' : 'auto' });
     return true;
@@ -292,6 +236,9 @@
     if (index < 0 || index >= pages.length) return;
     const destination = pages[index];
     resetBoundaryProgress();
+    if (options.target === 'projects' && !options.viaShortcut && readingProjectList(destination)) {
+      destination.panel.querySelector('.catalog-back')?.click();
+    }
     if (options.target === 'skills') document.getElementById('project-tab-skills')?.click();
     if (index === current) {
       measurePage(destination);
@@ -396,7 +343,25 @@
       showPage(current + direction, { history: 'replace', fromEnd: direction < 0 });
     }
   }
+  // Extra-large text, expanded details and short windows can exceed a reading screen.
+  // Finish that screen before advancing the deck.
+  function canScroll(element, delta) {
+    return delta < 0 ? element.scrollTop > 1
+      : element.scrollTop + element.clientHeight < element.scrollHeight - 1;
+  }
   function handleWheel(event) {
+    const active = pages[current];
+    if (!verticalReader(active)) {
+      const screen = active.sections[active.readIndex];
+      const reader = active.id === 'about' ? screen : active.scroller;
+      if (canScroll(reader, event.deltaY) && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        if (event.target.ownerDocument !== document || !reader.contains(event.target)) {
+          event.preventDefault();
+          reader.scrollBy({ top: event.deltaY });
+        }
+        return;
+      }
+    }
     if (verticalReader(pages[current])) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || !event.deltaY) return;
       initialAnchorPending = false;
@@ -599,10 +564,9 @@
     page.scroller.addEventListener('scroll', () => {
       if (mobileLayout() || page.id === 'projects') {
         if (index === current) syncReadingEdge();
-        if (index === current) updateLabels();
+        if (index === current && page.sections.length > 1) updateLabels();
         return;
       }
-      if (page.scroller.scrollTop) page.scroller.scrollTop = 0;
       const width = page.scroller.clientWidth;
       if (!width || page.readTarget !== null) return;
       page.readIndex = Math.max(0, Math.min(page.readCount - 1, Math.round(page.scroller.scrollLeft / width)));
@@ -640,6 +604,10 @@
     if (!initialAnchorPending || indexForTarget(initialAnchor) !== current) return;
     const page = pages[current];
     measurePage(page);
+    if (initialAnchor === 'skills') {
+      document.getElementById('skills').scrollIntoView({ block: 'start', behavior: 'instant' });
+      return;
+    }
     if (!scrollToMobileSection(page, initialAnchor)) readPage(page, columnForSection(page, initialAnchor), false, false);
   };
   if (initialAnchorPending) {
@@ -694,7 +662,7 @@
     const index = id === 'main' ? 0 : indexForTarget(id);
     if (index < 0) return;
     event.preventDefault();
-    showPage(index, { history: 'push', reset: true, focus: id === 'main', target: id === 'main' ? undefined : id });
+    showPage(index, { history: 'push', viaShortcut: link.classList.contains('recommendation-card'), reset: true, focus: id === 'main', target: id === 'main' ? undefined : id });
   });
   previous.addEventListener('click', () => showPage(current - 1, { history: 'push' }));
   next.addEventListener('click', () => showPage(current + 1, { history: 'push' }));
@@ -704,6 +672,7 @@
   window.addEventListener('popstate', restoreHash);
   window.addEventListener('hashchange', restoreHash);
   window.addEventListener('keydown', event => {
+    if (readingProjectList(pages[current])) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     initialAnchorPending = false;
     const target = event.target;

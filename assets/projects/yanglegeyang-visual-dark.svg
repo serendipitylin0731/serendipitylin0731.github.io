@@ -3,30 +3,70 @@
   <title id="title">Zhu Le Ge Zhu</title>
   <desc id="desc">An abstract illustration of three matching tiles.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8bf83"/><stop offset="1" stop-color="#baadf9"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#f8bf83" stop-opacity=".17"/><stop offset="1" stop-color="#f8bf83" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#f8bf83"/><stop offset="1" stop-color="#baadf9"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#f8bf83" stop-opacity=".3"/><stop offset="1" stop-color="#baadf9" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#f8bf83" stop-opacity=".45"/><stop offset="1" stop-color="#f8bf83" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#baadf9" stop-opacity=".45"/><stop offset="1" stop-color="#baadf9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#f8bf83" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">ZHU LE GE ZHU</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#f8bf83"/>
-  <text x="73" y="121" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">OFFLINE ANDROID PUZZLE</text>
-<rect x="73" y="135" width="454" height="138" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="92" y="158" fill="#f8bf83" font-family="monospace" font-size="11" font-weight="800">TILE MATCHING</text>
-<text x="500" y="158" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">MATCH THREE</text>
-<g><animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -7;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="0s" repeatCount="indefinite"/><rect x="157" y="203" width="63" height="44" rx="9" fill="#213550" stroke="#4b607c"/><rect x="157" y="183" width="63" height="52" rx="9" fill="#152238" stroke="#baadf9"/><path d="m188.5 194 15 15-15 15-15-15z" fill="#f8bf83" fill-opacity=".78"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -7;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="-0.28s" repeatCount="indefinite"/><rect x="241" y="203" width="63" height="44" rx="9" fill="#213550" stroke="#4b607c"/><rect x="241" y="183" width="63" height="52" rx="9" fill="#152238" stroke="#baadf9"/><path d="m272.5 194 15 15-15 15-15-15z" fill="#f8bf83" fill-opacity=".78"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -7;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="-0.56s" repeatCount="indefinite"/><rect x="325" y="203" width="63" height="44" rx="9" fill="#213550" stroke="#4b607c"/><rect x="325" y="183" width="63" height="52" rx="9" fill="#152238" stroke="#baadf9"/><path d="m356.5 194 15 15-15 15-15-15z" fill="#f8bf83" fill-opacity=".78"/></g>
-<path d="M423 199v16m-8-8h16m15 11v9m-4-4h8" stroke="#baadf9" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;.85;0;0" keyTimes="0;.41;.56;.71;1" dur="5.8s" begin="0s" repeatCount="indefinite"/></path>
-<text x="73" y="295" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700">RANDOMIZED LAYOUTS  /  CUSTOM TILES  /  PASTURE</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M89 11h.1M330 92h.1M80 81h.1M598 164h.1M382 105h.1M550 200h.1M26 165h.1M291 8h.1M483 29h.1M470 115h.1M296 3h.1M283 15h.1M48 58h.1M96 154h.1M413 82h.1M462 123h.1M272 161h.1M510 10h.1M170 76h.1M437 58h.1M569 3h.1M389 9h.1M426 32h.1M591 206h.1M179 188h.1M560 174h.1M77 40h.1M287 133h.1M70 205h.1M305 163h.1M561 25h.1M271 136h.1M549 56h.1M231 205h.1M55 72h.1M290 150h.1M303 217h.1M231 84h.1M338 198h.1M60 128h.1M306 168h.1M588 36h.1M271 171h.1M462 14h.1M356 118h.1M535 78h.1M527 25h.1M443 203h.1M358 19h.1M106 223h.1M159 40h.1M121 44h.1M224 163h.1M439 15h.1M350 135h.1M147 129h.1M587 37h.1M512 212h.1M565 202h.1M539 107h.1M421 233h.1M127 60h.1M500 226h.1M5 72h.1M573 185h.1M442 23h.1M438 172h.1M158 151h.1M336 192h.1M204 141h.1M504 80h.1M496 182h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M136 92h.1M243 140h.1M183 185h.1M83 197h.1M514 108h.1M197 12h.1M324 73h.1M79 175h.1M21 202h.1M529 134h.1M13 212h.1M139 111h.1M205 195h.1M131 10h.1M336 74h.1M92 196h.1M541 65h.1M430 129h.1M581 216h.1M3 149h.1M214 74h.1M536 178h.1M62 172h.1M408 184h.1M215 16h.1M95 11h.1M441 188h.1M450 210h.1M116 79h.1M540 201h.1M425 89h.1M248 120h.1M573 18h.1M435 175h.1M393 9h.1M595 213h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M294 7h.1M129 213h.1M204 129h.1M468 131h.1M87 38h.1M504 0h.1M58 38h.1M530 195h.1M141 171h.1M594 185h.1M591 163h.1M599 36h.1M276 106h.1M356 5h.1M195 147h.1M574 63h.1M537 14h.1M595 117h.1M31 62h.1M13 90h.1M299 28h.1M110 155h.1M499 221h.1M246 10h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="47" y="58" fill="#e1efff"/>
+<use href="#glint" x="539" y="102" fill="#e1efff"/>
+<path d="M-10 192 4 193 33 196 47 202 76 213 90 226 119 245 133 225 162 201 176 200 205 191 219 210 248 227 262 240 291 246 305 241 334 224 348 217 377 206 391 210 420 242 434 233 463 224 477 217 506 227 520 232 549 220 563 218 592 234 606 236 635 217V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 192 4 193 33 196 47 202 76 213 90 226 119 245 133 225 162 201 176 200 205 191 219 210 248 227 262 240 291 246 305 241 334 224 348 217 377 206 391 210 420 242 434 233 463 224 477 217 506 227 520 232 549 220 563 218 592 234 606 236 635 217" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 239 4 248 33 283 47 290 76 279 90 258 119 238 133 230 162 238 176 244 205 252 219 262 248 268 262 282 291 288 305 282 334 250 348 256 377 273 391 266 420 234 434 233 463 253 477 255 506 274 520 265 549 241 563 259 592 269 606 269 635 276V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 319 4 328 33 320 47 317 76 308 90 303 119 319 133 325 162 326 176 323 205 299 219 306 248 328 262 333 291 333 305 327 334 292 348 286 377 292 391 301 420 311 434 310 463 298 477 314 506 337 520 322 549 304 563 309 592 304 606 315 635 313V360H-10Z" fill="#101b37" opacity=".84"/>
+  <circle cx="414" cy="114" r="60" fill="url(#planet)"/>
+<path d="M338 108Q348 90 365 100Q392 72 415 103Q437 92 448 108Z" fill="#fff8df" opacity=".8"/>
+<path d="M81 95Q96 74 116 82Q142 39 177 81Q202 65 222 95Z" fill="#f6f6ff" opacity=".64"/>
+<path d="M0 239Q92 180 265 238T600 193V360H0Z" fill="#90cbcc"/>
+<path d="M0 303Q292 179 600 291V360H0Z" fill="#468798"/>
+<path d="M0 280Q350 362 600 249V360H0Z" fill="#305675"/>
+<path d="M0 328Q332 272 600 324V360H0Z" fill="#1b3755"/>
+<path d="M0 256 75 277M26 245V286M56 253V294M517 257 600 231M541 232V275M572 220V264" stroke="#fff2d9" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="155" cy="268" rx="61" ry="11" fill="#132f53" opacity=".36"><animate attributeName="rx" values="61;61;46;61;61" keyTimes="0;.14;.31;.46;1" dur="5.8s" begin="0s" repeatCount="indefinite"/></ellipse>
+<g transform="translate(155 183) rotate(-9)"><g>
+<animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -23;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+<rect x="-61" y="-54" width="122" height="139" rx="19" fill="#5d73ba"/>
+<rect x="-61" y="-62" width="122" height="139" rx="19" fill="#a2b4ef"/>
+<rect x="-61" y="-69" width="122" height="139" rx="19" fill="#fff3dc" stroke="#fffaff"/>
+<rect x="-52" y="-60" width="104" height="121" rx="13" fill="none" stroke="#efbf99"/>
+<path d="M0-43 41 0 0 43-41 0Z" fill="#8267de"/>
+<path d="M0-43 41 0H0Z" fill="#b9baff"/><path d="M0-43V0H-41Z" fill="#8c9eff"/>
+<path d="M0 43V0H-41Z" fill="#6055bd"/><use href="#glint" transform="translate(0 0) scale(1.9)" fill="#fff9df"/>
+</g></g>
+<ellipse cx="300" cy="268" rx="61" ry="11" fill="#132f53" opacity=".36"><animate attributeName="rx" values="61;61;46;61;61" keyTimes="0;.14;.31;.46;1" dur="5.8s" begin="-0.28s" repeatCount="indefinite"/></ellipse>
+<g transform="translate(300 151) rotate(0)"><g>
+<animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -23;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="-0.28s" repeatCount="indefinite"/>
+<rect x="-61" y="-54" width="122" height="139" rx="19" fill="#5d73ba"/>
+<rect x="-61" y="-62" width="122" height="139" rx="19" fill="#a2b4ef"/>
+<rect x="-61" y="-69" width="122" height="139" rx="19" fill="#fff3dc" stroke="#fffaff"/>
+<rect x="-52" y="-60" width="104" height="121" rx="13" fill="none" stroke="#efbf99"/>
+<path d="M0-43 41 0 0 43-41 0Z" fill="#8267de"/>
+<path d="M0-43 41 0H0Z" fill="#b9baff"/><path d="M0-43V0H-41Z" fill="#8c9eff"/>
+<path d="M0 43V0H-41Z" fill="#6055bd"/><use href="#glint" transform="translate(0 0) scale(1.9)" fill="#fff9df"/>
+</g></g>
+<ellipse cx="445" cy="268" rx="61" ry="11" fill="#132f53" opacity=".36"><animate attributeName="rx" values="61;61;46;61;61" keyTimes="0;.14;.31;.46;1" dur="5.8s" begin="-0.56s" repeatCount="indefinite"/></ellipse>
+<g transform="translate(445 183) rotate(9)"><g>
+<animateTransform attributeName="transform" type="translate" values="0 5;0 5;0 -23;0 0;0 0;0 5" keyTimes="0;.14;.31;.46;.83;1" dur="5.8s" begin="-0.56s" repeatCount="indefinite"/>
+<rect x="-61" y="-54" width="122" height="139" rx="19" fill="#5d73ba"/>
+<rect x="-61" y="-62" width="122" height="139" rx="19" fill="#a2b4ef"/>
+<rect x="-61" y="-69" width="122" height="139" rx="19" fill="#fff3dc" stroke="#fffaff"/>
+<rect x="-52" y="-60" width="104" height="121" rx="13" fill="none" stroke="#efbf99"/>
+<path d="M0-43 41 0 0 43-41 0Z" fill="#8267de"/>
+<path d="M0-43 41 0H0Z" fill="#b9baff"/><path d="M0-43V0H-41Z" fill="#8c9eff"/>
+<path d="M0 43V0H-41Z" fill="#6055bd"/><use href="#glint" transform="translate(0 0) scale(1.9)" fill="#fff9df"/>
+</g></g>
+<g><animate attributeName="opacity" values=".2;.2;1;.2;.2" keyTimes="0;.4;.55;.72;1" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+<use href="#glint" transform="translate(219 104) scale(1.6)" fill="#ffe4b2"/>
+<use href="#glint" transform="translate(390 117) scale(1.7)" fill="#fff9df"/>
+<use href="#glint" transform="translate(297 269) scale(1.5)" fill="#ffffc1"/></g>
 </svg>

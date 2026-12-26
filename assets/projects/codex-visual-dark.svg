@@ -3,39 +3,52 @@
   <title id="title">Codex Quota Rings</title>
   <desc id="desc">Quota rings and status cards for five-hour and seven-day windows.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#20213b"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5de4c7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#5de4c7" stop-opacity=".17"/><stop offset="1" stop-color="#5de4c7" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#0c1425" flood-opacity=".36"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08132e"/><stop offset=".6" stop-color="#223768"/><stop offset="1" stop-color="#ffcbbb"/></linearGradient>
+    <linearGradient id="accent" x2=".8" y2="1"><stop stop-color="#79e0db"/><stop offset="1" stop-color="#b4acff"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#192c50"/><stop offset=".6" stop-color="#101b37"/><stop offset="1" stop-color="#101b37" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#e1efff"/><stop offset=".38" stop-color="#79e0db" stop-opacity=".3"/><stop offset="1" stop-color="#b4acff" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#79e0db" stop-opacity=".45"/><stop offset="1" stop-color="#79e0db" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#b4acff" stop-opacity=".45"/><stop offset="1" stop-color="#b4acff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".32" cy=".2" r=".8"><stop stop-color="#fffbe6"/><stop offset=".38" stop-color="#ffdda2"/><stop offset=".88" stop-color="#ff99aa"/><stop offset="1" stop-color="#b9a5ff"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z"/>
   </defs>
-  <rect width="600" height="360" rx="24" fill="url(#bg)"/>
-  <rect width="600" height="360" rx="24" fill="url(#grid)"/>
-  <circle cx="494" cy="75" r="196" fill="url(#glow)"/>
-  <path d="M25 0H575" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#shadow)"><rect x="43" y="44" width="514" height="272" rx="21" fill="#152238" stroke="#4b607c"/></g>
-  <path d="M43 96L557 96" fill="none" stroke="#4b607c" stroke-width="1" stroke-linecap="round" opacity=".6"/>
-  <rect x="67" y="59" width="24" height="22" rx="6" fill="#213550"/>
-  <text x="79" y="75" fill="#5de4c7" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle">◈</text>
-  <text x="104" y="75" fill="#eff5ff" font-family="monospace" font-size="12" font-weight="800" letter-spacing="1">CODEX QUOTA RINGS</text>
-  <path d="M474 72L515 72" fill="none" stroke="#4b607c" stroke-width="1.5" stroke-linecap="round" opacity=".85" stroke-dasharray="3 4"/>
-  <circle cx="535" cy="72" r="4" fill="#5de4c7"/>
-  <text x="73" y="120" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">TWO WINDOWS / LIVE</text>
-<circle cx="164" cy="201" r="64" fill="none" stroke="#213550" stroke-width="15"/>
-<circle cx="164" cy="201" r="64" fill="none" stroke="#5de4c7" stroke-width="15" stroke-linecap="round" stroke-dasharray="290 402" transform="rotate(-90 164 201)"><animate attributeName="stroke-dasharray" values="28 402;290 402;290 402;28 402" keyTimes="0;.26;.91;1" dur="7.4s" begin="-1s" repeatCount="indefinite"/></circle>
-<circle cx="164" cy="201" r="43" fill="none" stroke="#213550" stroke-width="11"/>
-<circle cx="164" cy="201" r="43" fill="none" stroke="#a78bfa" stroke-width="11" stroke-linecap="round" stroke-dasharray="146 270" transform="rotate(-90 164 201)"><animate attributeName="stroke-dasharray" values="20 270;146 270;146 270;20 270" keyTimes="0;.26;.91;1" dur="7.4s" begin="-0.35s" repeatCount="indefinite"/></circle>
-<text x="164" y="199" fill="#eff5ff" font-family="monospace" font-size="26" font-weight="800" text-anchor="middle">5h</text>
-<text x="164" y="218" fill="#9caec8" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">7d</text>
-<rect x="285" y="130" width="245" height="64" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="303" y="151" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">FIVE HOURS</text>
-<text x="512" y="151" fill="#5de4c7" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">72% LEFT</text>
-<rect x="303" y="166" width="209" height="8" rx="4" fill="#213550"/>
-<rect x="303" y="166" width="158" height="8" rx="4" fill="#5de4c7"><animate attributeName="width" values="14;158;158;14" keyTimes="0;.26;.91;1" dur="7.4s" begin="-1s" repeatCount="indefinite"/></rect>
-<rect x="285" y="204" width="245" height="64" rx="8" fill="#1b2c45" stroke="#4b607c"/>
-<text x="303" y="225" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SEVEN DAYS</text>
-<text x="512" y="225" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">54% LEFT</text>
-<rect x="303" y="240" width="209" height="8" rx="4" fill="#213550"/>
-<rect x="303" y="240" width="118" height="8" rx="4" fill="#a78bfa"><animate attributeName="width" values="14;118;118;14" keyTimes="0;.26;.91;1" dur="7.4s" begin="-0.35s" repeatCount="indefinite"/></rect>
-<text x="74" y="293" fill="#9caec8" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STATUS BAR  /  EXPLORER</text>
+  <rect x="0" y="0" width="600" height="360" rx="0" fill="url(#sky)"/>
+<ellipse cx="460" cy="192" rx="350" ry="220" fill="url(#aura)"/>
+<ellipse cx="106" cy="252" rx="290" ry="244" fill="url(#haze)"/>
+<path d="M373 199h.1M592 179h.1M470 195h.1M3 150h.1M78 174h.1M385 193h.1M503 190h.1M468 179h.1M567 91h.1M353 192h.1M448 14h.1M54 112h.1M340 58h.1M182 9h.1M236 193h.1M145 32h.1M565 130h.1M454 228h.1M592 23h.1M152 45h.1M336 59h.1M591 98h.1M27 61h.1M249 6h.1M322 145h.1M253 70h.1M185 215h.1M174 235h.1M418 207h.1M17 141h.1M6 84h.1M459 16h.1M85 94h.1M496 78h.1M291 168h.1M265 122h.1M30 97h.1M511 46h.1M74 187h.1M396 41h.1M369 98h.1M527 124h.1M491 47h.1M590 65h.1M183 160h.1M15 138h.1M215 228h.1M399 94h.1M282 111h.1M251 180h.1M336 1h.1M237 220h.1M534 29h.1M476 122h.1M387 234h.1M374 33h.1M9 197h.1M316 164h.1M352 24h.1M60 7h.1M95 47h.1M116 24h.1M483 192h.1M264 20h.1M555 130h.1M498 47h.1M256 11h.1M178 23h.1M554 39h.1M177 171h.1M306 38h.1M266 33h.1" stroke="#e1efff" stroke-width="1" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M391 150h.1M250 177h.1M40 211h.1M549 145h.1M551 27h.1M87 101h.1M176 137h.1M167 158h.1M133 213h.1M28 218h.1M288 128h.1M372 169h.1M161 204h.1M286 1h.1M298 228h.1M242 108h.1M514 216h.1M7 211h.1M503 140h.1M128 74h.1M8 72h.1M156 171h.1M420 169h.1M279 190h.1M153 188h.1M219 38h.1M83 77h.1M583 87h.1M81 110h.1M363 125h.1M438 226h.1M487 63h.1M355 21h.1M143 9h.1M27 17h.1M172 163h.1" stroke="#e1efff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="5s" begin="-2s" repeatCount="indefinite"/></path>
+<path d="M204 166h.1M482 162h.1M404 93h.1M358 119h.1M457 20h.1M4 209h.1M327 107h.1M186 68h.1M77 180h.1M527 219h.1M532 161h.1M46 44h.1M284 186h.1M483 194h.1M594 158h.1M274 162h.1M313 58h.1M160 171h.1M332 150h.1M403 215h.1M514 102h.1M596 6h.1M593 150h.1M139 36h.1" stroke="#e1efff" stroke-width="2.6" stroke-linecap="round" opacity=".8"><animate attributeName="opacity" values=".35;.95;.35" keyTimes="0;.55;1" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+<use href="#glint" x="70" y="35" fill="#e1efff"/>
+<use href="#glint" x="527" y="63" fill="#e1efff"/>
+<path d="M-10 228 4 225 33 233 47 239 76 232 90 236 119 227 133 233 162 238 176 231 205 243 219 250 248 243 262 231 291 225 305 217 334 199 348 202 377 214 391 214 420 210 434 221 463 216 477 206 506 206 520 196 549 195 563 197 592 190 606 200 635 211V360H-10Z" fill="#314b80" opacity=".84"/>
+<path d="M-10 228 4 225 33 233 47 239 76 232 90 236 119 227 133 233 162 238 176 231 205 243 219 250 248 243 262 231 291 225 305 217 334 199 348 202 377 214 391 214 420 210 434 221 463 216 477 206 506 206 520 196 549 195 563 197 592 190 606 200 635 211" fill="none" stroke="#e1efff" opacity=".36"/>
+<path d="M-10 257 4 271 33 272 47 265 76 237 90 232 119 244 133 248 162 280 176 273 205 255 219 242 248 243 262 251 291 260 305 264 334 267 348 258 377 241 391 257 420 264 434 270 463 284 477 278 506 291 520 293 549 275 563 257 592 234 606 248 635 263V360H-10Z" fill="#182f57" opacity=".84"/>
+<path d="M-10 313 4 313 33 314 47 327 76 335 90 315 119 304 133 293 162 287 176 301 205 316 219 310 248 279 262 292 291 334 305 312 334 281 348 296 377 331 391 331 420 331 434 309 463 294 477 302 506 312 520 319 549 314 563 322 592 336 606 324 635 311V360H-10Z" fill="#101b37" opacity=".84"/>
+  <g transform="translate(0 -17)">
+      <rect x="42" y="83" width="516" height="246" rx="20" fill="#041634" opacity=".15"/>
+      <rect x="42" y="74" width="516" height="246" rx="20" fill="url(#glass)" stroke="url(#rim)"/>
+      <circle cx="78" cy="92" r="4" fill="#79e0db"/>
+      <circle cx="93" cy="92" r="4" fill="#b4acff"/>
+      <circle cx="108" cy="92" r="4" fill="#ffdca0"/>
+      <text x="300" y="96" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.5">CODEX QUOTA RINGS</text>
+      <path d="M499 92h10m7-4h8v8h-8z" stroke="#afc1e2" fill="none" stroke-width="1.5"/>
+      <text x="73" y="120" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">TWO WINDOWS / LIVE</text>
+<circle cx="164" cy="201" r="64" fill="none" stroke="#254068" stroke-width="15"/>
+<circle cx="164" cy="201" r="64" fill="none" stroke="#79e0db" stroke-width="15" stroke-linecap="round" stroke-dasharray="290 402" transform="rotate(-90 164 201)"><animate attributeName="stroke-dasharray" values="28 402;290 402;290 402;28 402" keyTimes="0;.26;.91;1" dur="7.4s" begin="-1s" repeatCount="indefinite"/></circle>
+<circle cx="164" cy="201" r="43" fill="none" stroke="#254068" stroke-width="11"/>
+<circle cx="164" cy="201" r="43" fill="none" stroke="#b4acff" stroke-width="11" stroke-linecap="round" stroke-dasharray="146 270" transform="rotate(-90 164 201)"><animate attributeName="stroke-dasharray" values="20 270;146 270;146 270;20 270" keyTimes="0;.26;.91;1" dur="7.4s" begin="-0.35s" repeatCount="indefinite"/></circle>
+<text x="164" y="199" fill="#f0f6ff" font-family="monospace" font-size="26" font-weight="800" text-anchor="middle">5h</text>
+<text x="164" y="218" fill="#afc1e2" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">7d</text>
+<rect x="285" y="130" width="245" height="64" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="303" y="151" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">FIVE HOURS</text>
+<text x="512" y="151" fill="#79e0db" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">72% LEFT</text>
+<rect x="303" y="166" width="209" height="8" rx="4" fill="#254068"/>
+<rect x="303" y="166" width="158" height="8" rx="4" fill="#79e0db"><animate attributeName="width" values="14;158;158;14" keyTimes="0;.26;.91;1" dur="7.4s" begin="-1s" repeatCount="indefinite"/></rect>
+<rect x="285" y="204" width="245" height="64" rx="8" fill="#192c50" stroke="#415f8b"/>
+<text x="303" y="225" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">SEVEN DAYS</text>
+<text x="512" y="225" fill="#b4acff" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">54% LEFT</text>
+<rect x="303" y="240" width="209" height="8" rx="4" fill="#254068"/>
+<rect x="303" y="240" width="118" height="8" rx="4" fill="#b4acff"><animate attributeName="width" values="14;118;118;14" keyTimes="0;.26;.91;1" dur="7.4s" begin="-0.35s" repeatCount="indefinite"/></rect>
+<text x="74" y="293" fill="#afc1e2" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">STATUS BAR  /  EXPLORER</text>
+    </g>
 </svg>
