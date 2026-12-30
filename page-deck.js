@@ -4,8 +4,8 @@
   const footer = document.querySelector('.site-footer');
   const sections = [...main.querySelectorAll(':scope > section')];
   const labels = {
-    top: ['首页', 'Home'], about: ['关于与经历', 'About & journey'],
-    journey: ['学习经历', 'Journey'], projects: ['项目', 'Projects'],
+    top: ['首页', 'Home'], about: ['关于与足迹', 'About & milestones'],
+    journey: ['成长足迹', 'Milestones'], projects: ['项目', 'Projects'],
     skills: ['技术与工具', 'Tools'], beyond: ['代码之外', 'Beyond code'], contact: ['联系我', 'Contact']
   };
   if (sections.length < 2 || sections.some(section => !labels[section.id])) return;

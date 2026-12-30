@@ -4,12 +4,13 @@ import argparse
 import base64
 from io import BytesIO
 from pathlib import Path
+from runpy import run_path
 from shutil import copyfile, which
 from subprocess import check_output
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 PROJECTS = ('yunxi-gaming', 'desktop-pet', 'sunson-oj', 'canvas-helper',
-            'markdown', 'rail', 'guides', 'documents')
+            'markdown', 'rail', 'canvas-yearly-report', 'guides', 'documents')
 
 
 def data_uri(payload, mime):
@@ -153,10 +154,12 @@ def export(directory):
             copyfile(ASSETS / path, directory / path)
     for name in ('games', 'arts', 'sports'):
         copyfile(ASSETS / f'beyond-{name}.svg', directory / f'beyond-{name}.svg')
-    for source in ASSETS.glob('timeline-medals-subtle-*.svg'):
-        # Markdown has no landscape under the timeline, so use its own opaque sky.
-        svg = source.read_text(encoding='utf-8').replace('fill="url(#sky)" fill-opacity=".38"', 'fill="url(#sky)"')
-        (directory / source.name).write_text(svg, encoding='utf-8')
+    # GitHub scales images to fit the README. Wrap development projects below the awards.
+    render = run_path(str(Path(__file__).with_name('generate-timeline.py')))['render']
+    for lang, suffix in (('zh', ''), ('en', '-en')):
+        for theme in ('dark', 'light'):
+            name = f'timeline-medals-subtle{suffix}-{theme}.svg'
+            (directory / name).write_text(render(lang, theme, profile=True), encoding='utf-8')
     license_file = 'cormorant-LICENSE.txt'
     copyfile(ASSETS / 'fonts' / license_file, directory / license_file)
 

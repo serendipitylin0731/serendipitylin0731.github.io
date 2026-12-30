@@ -334,12 +334,14 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
   overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--muted) var(--inner);
   cursor:grab;contain:layout paint;will-change:scroll-position
 }
-.timeline-frame :is(img,object){min-width:clamp(1080px,155dvh,1450px);width:100%;height:auto;aspect-ratio:1700/565;user-select:none}
+.timeline-frame :is(img,object){min-width:clamp(1476px,212dvh,1982px);width:100%;height:auto;aspect-ratio:2324/565;user-select:none}
 .figure-hint,.timeline-details{font-size:.9rem;margin-top:14px;color:var(--muted)}
 .timeline-details summary{color:var(--accent);cursor:pointer;width:fit-content}
 .timeline-details p{margin-top:10px;color:var(--body);line-height:1.75}
+.timeline-details ul{list-style:disc;padding-left:1.45em;margin-top:6px;line-height:1.8}
+.timeline-details a{color:var(--accent);border-bottom:1px solid var(--line)}
 
-/* Featured work. Stack all six layouts to reserve the tallest intrinsic size. */
+/* Featured work. Stack all layouts to reserve the tallest intrinsic size. */
 .project-overview{display:grid;gap:clamp(24px,4.2dvh,56px)}
 .project-overview>*{min-width:0;scroll-margin-top:16px}
 @supports (animation-timeline:view()){
@@ -647,7 +649,7 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .intro-copy p+p{margin-top:.74em}
   .intro-copy .lead{font-size:1.38em}
   html[lang=en] .intro-copy{font-size:.88rem;line-height:1.6}
-  .timeline-frame :is(object,img){min-width:clamp(1000px,146dvh,1140px)}
+  .timeline-frame :is(object,img){min-width:clamp(1367px,200dvh,1558px)}
   .project-gateway{grid-template-columns:38% 1fr}
   .gateway-kicker{font-size:.63rem}
   .gateway-arrow{right:10px;top:6px}
@@ -702,7 +704,7 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .intro-copy,html[lang=en] .intro-copy{font-size:.85rem;line-height:1.55}
   .intro-copy .lead{font-size:1.22em}
   .about-aside{--pad:15px;font-size:.83rem}
-  .timeline-frame :is(object,img){min-width:min(100%,990px);width:100%}
+  .timeline-frame :is(object,img){min-width:min(136.7%,1353px);width:100%}
   .figure-hint,.timeline-details{font-size:.8rem;margin-top:6px}
   .contact-methods li{padding-block:12px}
   .contact-intro{font-size:.95rem;margin-top:8px}
@@ -804,7 +806,7 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .about-grid,.current-projects,.resource-grid,.contact-panel,.repository-row,.project-card{grid-template-columns:minmax(0,1fr);gap:18px}
   .intro-copy .lead{font-size:1.25em}
   .about-aside{margin-top:8px}
-  .timeline-frame :is(img,object){min-width:1200px}
+  .timeline-frame :is(img,object){min-width:1640px}
   .figure-hint,.timeline-details{font-size:.81rem}
   .project-overview{gap:24px}
   .carousel-bar{font-size:.68rem;margin-bottom:5px}
@@ -817,7 +819,7 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .project-body p{margin-top:.75em;font-size:.9rem;line-height:1.66}
   .project-link,.resource-content a,.contact-repos{font-size:.9rem;margin-top:1em}
   .carousel-navigation{padding-top:4px;gap:12px}
-  .carousel-dot{width:26px}
+  .carousel-dot{width:clamp(20px,7vw,26px)}
   .carousel-arrow{width:38px;height:38px}
   .project-gateways,.skills-grid{gap:12px}
   .project-gateway{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:0 0 14px}

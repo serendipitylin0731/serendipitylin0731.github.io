@@ -24,6 +24,7 @@ ACCENTS = {
     "rail": (("#89cbff", "#b4acff"), ("#2069a5", "#574cab")),
     "cp-tester": (("#b4acff", "#79e0db"), ("#574cab", "#06736e")),
     "sunson-oj": (("#ffdca0", "#79e0db"), ("#a45e19", "#06736e")),
+    "midnight-trace": (("#65ffe9", "#ff997a"), ("#00837f", "#c33a42")),
     "canvas-yearly-report": (("#78e6cf", "#ffdca0"), ("#06736e", "#995515")),
     "yanglegeyang": (("#f8bf83", "#baadf9"), ("#97521d", "#674ba6")),
     "yunxi-gaming": (("#79e0db", "#ffdca0"), ("#06736e", "#9b5618")),
@@ -620,7 +621,7 @@ def scene_apk_preview(p, a, b):
     {text(339, 115, "VS CODE", p["muted"], 12, 700, anchor="end", spacing=2)}
     {line(85, 127, 338, 127, p["stroke"], 1)}
     {text(92, 163, "app-release.apk", p["text"], 20, 700)}
-    {text(92, 191, "Android / Emulator", p["muted"], 15, 600)}
+    {text(92, 191, "Android / Local", p["muted"], 15, 600)}
     {rect(91, 212, 179, 39, a, rx=9, opacity=".24")}
     <path d="M109 224l12 8-12 8Z" fill="{a}"/>
     {text(133, 237, "LOAD PREVIEW", a, 15, 700)}
@@ -638,7 +639,7 @@ def scene_apk_preview(p, a, b):
         {text(451, 153, "ANDROID", "#fff", 11, 800, anchor="middle", spacing=1)}
         {bars(402, 181, [95, 81, 76], p["muted"], gap=14, height=6)}
         {rect(401, 233, 99, 37, b, rx=8, opacity=".23")}
-        {text(450, 257, "RUNNING", b, 14, 800, anchor="middle")}
+        {text(450, 257, "PREVIEW", b, 14, 800, anchor="middle")}
       </g>
     </g>
     <g>{move("translate", "0 0;66 -23;150 15;150 15", "0;.22;.41;1", 6.9, -3.7)}
@@ -883,6 +884,69 @@ def scene_evidenceflow(p, a, b):
     return "\n".join(parts)
 
 
+def scene_midnight_trace(p, a, b):
+    # Two teams move between transfer stations above a night train.
+    parts = [
+        '<defs><pattern id="windows" width="13" height="17" patternUnits="userSpaceOnUse">'
+        '<path d="M3 5h4v7H3Z" fill="#a2ccff" opacity=".45"/></pattern>'
+        '<linearGradient id="beam"><stop stop-color="#ffeba2" stop-opacity=".7"/><stop offset="1" stop-color="#ffeba2" stop-opacity="0"/></linearGradient></defs>',
+        '<circle cx="484" cy="91" r="52" fill="url(#planet)"/>',
+        '<path d="M419 89H600L452 97H401M438 105H563L492 111H381" fill="#fff8ef" opacity=".67"/>',
+        '<path d="M0 211H14V182H41V200H68V156H101V217H149V188H177V211H219V164H239V189H263V142H294V197H383V183H423V194H455V169H484V192H527V124H558V173H600V360H0Z" fill="#425b9c" opacity=".65"/>',
+        '<defs><path id="blocks" d="M0 183H28V212H79V235H106V201H140V230H174V181H203V223H249V203H277V228H313V184H334V168H349V184H360V219H418V194H435V162H473V209H513V188H550V155H579V208H600V360H0Z"/></defs><use href="#blocks" fill="#172951"/>',
+        '<use href="#blocks" fill="url(#windows)"/>',
+        '<path d="M340 169V124M449 162V121M453 162V135M565 158V128" stroke="#324b7b" stroke-width="3"/>',
+        '<path d="M341 127h.1M449 121h.1M565 128h.1" stroke="#ff9c96" stroke-linecap="round" stroke-width="5">'
+        + animate('opacity','1;.25;1','0;.52;1',2.8) + '</path>',
+        rect(38, 31, 178, 36, 'url(#glass)', rx=18, stroke='url(#rim)'),
+        '<circle cx="60" cy="49" r="5" fill="#ff826d"/>',
+        text(76, 54, 'MIDNIGHT TRACE', p['text'], 14, 700, spacing=1),
+    ]
+    routes = [
+        ('M43 129H135L212 206H265L348 123H410L483 196H562', a,
+         [(43,129),(106,129),(174,168),(237,206),(306.5,164.5),(379,123),(446,159),(512,196),(562,196)]),
+        ('M70 221L123 168H174L259 83H347L379 123V195L409 225', b,
+         [(70,221),(123,168),(216,126),(298,83),(379,172),(409,225)]),
+    ]
+    for path, color, stops in routes:
+        parts += [
+            f'<path d="{path}" fill="none" stroke="{color}" stroke-width="15" opacity=".2" stroke-linejoin="round"/>',
+            f'<path d="{path}" fill="none" stroke="{color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>',
+        ]
+        parts += [f'<circle cx="{x}" cy="{y}" r="5.5" fill="{p["panel"]}" stroke="{color}" stroke-width="3"/>' for x, y in stops]
+    for x, y in ((174,168),(379,123)):
+        parts += [f'<circle cx="{x}" cy="{y}" r="10" fill="#142644" stroke="#f5f9ff" stroke-width="3"/>',
+                  f'<circle cx="{x}" cy="{y}" r="4" fill="#f5f9ff"/>']
+    parts += ['<g transform="translate(379 123)">',
+              f'<circle r="67" stroke="{a}" stroke-dasharray="2 6" stroke-width="2" fill="none" opacity=".65"/>',
+              f'<path d="M0 0V-67A67 67 0 0 1 49-46Z" fill="{a}" opacity=".24">{move("rotate","0;360","0;1",5.4)}</path></g>']
+    for i, (path, color, stops) in enumerate(routes):
+        parts.append(f'''<g>
+          <animateMotion path="{path}" keyPoints="0;.34;.34;.78;1;1" keyTimes="0;.24;.36;.73;.91;1"
+            calcMode="linear" dur="{9-i}s" begin="{-4-i}s" repeatCount="indefinite"/>
+          {animate("opacity", "0;1;1;0;0", "0;.04;.89;.95;1", 9-i, -4-i)}
+          <circle r="20" fill="{color}" opacity=".24"/>
+          <circle r="12" fill="{color}" stroke="#fff" stroke-width="2.2"/>
+          <circle r="4" fill="#fff"/>
+        </g>''')
+    parts.append('''<path d="M0 295H600V310H0ZM-13 310H93L78 330V360H49V330ZM237 310H363L328 331V360H272V331ZM513 310H630L559 331V360H530V331Z" fill="#091633"/>
+       <path d="M0 297H600M0 304H600M0 315H600" stroke="#5476ad" stroke-width="2"/>
+       <g>''' + move('translate','-407 0;626 0','0;1',8.8,-4.2))
+    parts.append('''<path d="M363 281L493 269V294H363Z" fill="url(#beam)"/>
+       <path d="M0 287V262Q0 248 15 248H333Q348 248 357 263L371 282Q376 290 362 290H4Z" fill="#d4e7ff"/>
+       <path d="M0 273H353L362 281H0Z" fill="#ec6779"/>
+       <path d="M323 255H347L359 272H323Z" fill="#132344"/>
+       <path d="M357 282h10" stroke="#fff6be" stroke-width="4"/>''')
+    for x in (7, 112, 217):
+        parts.append(rect(x, 255, 98, 15, '#1a325a', rx=3))
+        for dx in (5, 26, 56, 77):
+            parts.append(rect(x+dx, 258, 15, 9, '#ffdda0', rx=1))
+        parts.append(f'<path d="M{x+46} 253V284M{x+100} 248V289" stroke="#466393" stroke-width="2"/>')
+        parts.append(rect(x+5, 290, 82, 5, '#06152e', rx=2))
+    parts.append('</g>')
+    return '\n'.join(parts)
+
+
 def scene_canvas_yearly_report(p, a, b):
     route = "M62 299H164Q181 299 181 283V269Q181 252 197 252H279Q298 252 298 229V209Q298 190 322 190H328"
     parts = [
@@ -913,7 +977,7 @@ def scene_canvas_yearly_report(p, a, b):
         move("translate", "0 27;0 27;0 -24;0 -24;0 27", "0;.6;.77;.92;1", 7, -4.8),
         rect(353, 90, 170, 167, "url(#glass)", rx=10, stroke="url(#rim)"),
         text(438, 123, "CANVAS", b, 18, 800, anchor="middle", spacing=4),
-        text(438, 149, "YEAR IN REVIEW", p["text"], 13, 800, anchor="middle", spacing=1),
+        text(438, 149, "2026 IN REVIEW", p["text"], 13, 800, anchor="middle", spacing=1),
         bars(376, 166, [127, 86, 110], p['stroke'], gap=11, height=4),
         '</g></g>',
         '<path d="M327 153L438 223 549 153V294H327Z" fill="#99ceff"/>',
@@ -963,7 +1027,8 @@ def scene_yanglegeyang(p, a, b):
 
 # Each entry provides a title, description, optional window title, and illustration.
 SCENES = {
-    "canvas-yearly-report": ("SJTU Canvas Yearly Report", "A route from the SJTU gate to a keepsake emerging from an envelope.", None, scene_canvas_yearly_report),
+    "midnight-trace": ("Midnight Trace", "A midnight train passes beneath two teams pursuing each other on the metro map.", None, scene_midnight_trace),
+    "canvas-yearly-report": ("SJTU Canvas Yearly Report 2026", "A route from the SJTU gate to a keepsake emerging from an envelope.", None, scene_canvas_yearly_report),
     "yanglegeyang": ("Zhu Le Ge Zhu", "An abstract illustration of three matching tiles.", None, scene_yanglegeyang),
     "rail": ("Trajectory railway planner", "An express train on a viaduct under a map of 12306 routes.", None, scene_rail),
     "cp-tester": ("CP Tester local judge", "C++ sample code with three local test results.", "CP TESTER / LOCAL JUDGE", scene_cp),
@@ -974,7 +1039,7 @@ SCENES = {
     "canvas-helper": ("Canvas Helper for SJTU", "A spiral-bound course planner and a checklist of tasks.", None, scene_canvas_helper),
     "shizi": ("Shizi", "Image text recognition, editing, and document export.", "SHIZI / OCR", scene_shizi),
     "zhiye": ("Zhiye Course TA", "Course materials and answers with source links.", "ZHIYE / COURSE TA", scene_zhiye),
-    "apk-preview": ("APK Preview", "APK installation and interactive preview in VS Code.", None, scene_apk_preview),
+    "apk-preview": ("APK Preview", "Local APK inspection and interactive preview in VS Code.", None, scene_apk_preview),
     "extensions-cover": ("VS Code extensions", "Code modules snapping into the editor toolkit.", None, scene_extensions_cover),
     "software-cover": ("Software projects", "A desktop monitor and a phone with responsive layouts.", None, scene_software_cover),
     "redoc": ("ReDoc", "Course materials and source-linked notes.", "REDOC / NOTES", scene_redoc),

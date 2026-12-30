@@ -18,9 +18,10 @@
   function currentTheme() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
   function assetPath(key) {
     const english = currentLang() === 'en' ? '-en' : '';
-    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=beyond-2`;
+    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=milestones-1`;
     if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=sky-1`;
-    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=sky-1`;
+    const version = ['canvas-yearly-report', 'apk-preview', 'midnight-trace'].includes(key) ? 'milestones-1' : 'sky-1';
+    return `assets/projects/${key}-visual-${currentTheme()}.svg?v=${version}`;
   }
   function updateAssets() {
     document.querySelectorAll('[data-asset]').forEach(el => {
@@ -52,7 +53,7 @@
     document.querySelector('meta[name="theme-color"]').content = currentTheme() === 'dark' ? '#06132c' : '#edf5ff';
     updateAssets();
     const alts = en ? {
-      timeline: 'Education from Wenling Chengdong Primary School to SJTU Zhiyuan College, with competition awards from 2023 to 2026, including AI and education competitions. School names are links.',
+      timeline: 'Education, awards, and development projects since 2013. School names and project cards are links.',
       rail: 'Trajectory: illustrated Web and Android railway route planner',
       'cp-tester': 'CP Tester: code editor and three passing test results',
       codex: 'Codex Quota Rings: five-hour and seven-day quota rings and status cards',
@@ -64,12 +65,13 @@
       'canvas-helper': 'Canvas Helper: course timetable and task list',
       'sunson-oj': 'Sunson Online Judge: problem bank, submissions, and test-case judging',
       'canvas-yearly-report': 'Canvas Yearly Report: a campus route and a yearly keepsake card',
+      'midnight-trace': 'Midnight Trace: two teams following intersecting metro lines above the city at night',
       yanglegeyang: 'Zhu Le Ge Zhu: an illustration of three matching tiles',
       'yunxi-gaming': 'YunXi Gaming: racing car, track and team scores',
       'desktop-pet': 'YingPet Studio with an imported portrait, action frames, and a waving desktop pet',
       evidenceflow: 'EvidenceFlow: meeting recordings, transcripts, and AI minutes',
       zhiye: 'Zhiye: course materials, search and source-linked answers',
-      'apk-preview': 'APK Preview: APK installation and phone or tablet preview in VS Code',
+      'apk-preview': 'APK Preview: local APK preview in VS Code with phone and tablet layouts',
       salary: 'Teacher attendance and salary tool: validated records and payroll export',
       'hello-codex': 'Hello! Codex: five-hour quota, daily active hours, and manual send controls',
       qqspeed: 'QQ Speed Garage: track library, race results and event management',
@@ -78,7 +80,7 @@
       documents: 'Documents: illustrated archive of presentations, posters, and research notes',
       skills: 'Icons for the programming languages and development tools listed below'
     } : {
-      timeline: '从温岭市城东小学到上海交通大学致远学院的学习经历，以及 2023 至 2026 年数学、物理和 AI 相关竞赛获奖时间轴。学校名称可点击。',
+      timeline: '2013 年至今的学习经历、竞赛获奖与开发实践。校名和项目卡片均可点击。',
       rail: '轨迹：Web 与 Android 铁路出行规划路线示意',
       'cp-tester': 'CP Tester：代码编辑器与三个通过的测试结果',
       codex: 'Codex Quota Rings：5 小时与 7 天额度圆环和状态卡片',
@@ -90,12 +92,13 @@
       'canvas-helper': 'Canvas Helper：课程待办、周课表与教务成绩',
       'sunson-oj': '星火 OJ：题库、代码提交与测试点评测',
       'canvas-yearly-report': 'Canvas 年度学习报告：校园回顾路线与年度纪念卡',
+      'midnight-trace': '零时暗线：两支队伍沿城市夜景上方的地铁线路追逐',
       yanglegeyang: '猪了个猪：三张同形砖块的示意图',
       'yunxi-gaming': '云曦车队的赛车、赛道与比分',
       'desktop-pet': '宠映工坊从人物照片生成动作帧，桌宠在桌面挥手',
       evidenceflow: 'EvidenceFlow：会议录音、转写和 AI 纪要',
       zhiye: '知页：课程资料、检索与带来源的问答',
-      'apk-preview': 'APK Preview：在 VS Code 中安装 APK 并预览手机和平板布局',
+      'apk-preview': 'APK Preview：在 VS Code 中预览 APK 的手机和平板布局',
       salary: '教师出勤与工资统计程序：考勤校验表与工资导出卡片',
       'hello-codex': 'Hello! Codex：五小时额度、每日启用时段与手动发送界面',
       qqspeed: '极速仓库：QQ 飞车地图图鉴、赛事计分与战绩管理',
@@ -603,7 +606,7 @@
       const card = document.createElement('article'); card.className = 'project-card';
       card.dataset.created = item.dataset.created; card.dataset.category = item.dataset.category;
       const asset = item.dataset.assetKey;
-      card.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="assets/projects/${asset}-visual-${currentTheme()}.svg?v=sky-1" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
+      card.innerHTML = `<div class="project-art"><img data-asset="${asset}" src="${assetPath(asset)}" alt="" width="600" height="360"></div><div class="project-body"><h4><span data-lang="zh">${item.dataset.nameZh}</span><span data-lang="en">${item.dataset.nameEn}</span></h4><p class="repository-status"><span data-lang="zh">正在开发</span><span data-lang="en">In development</span></p></div>`;
       [...item.querySelectorAll(':scope > p')].forEach(p => card.querySelector('.project-body').append(p.cloneNode(true)));
       return card;
     });
@@ -615,7 +618,7 @@
     featured.dataset.labelZh = '代表项目轮播';
     featured.dataset.labelEn = 'Featured projects carousel';
     featured.innerHTML = '<div class="carousel-bar"><p><span data-lang="zh">精选 / FEATURED</span><span data-lang="en">SELECTED / FEATURED</span></p></div><div class="project-viewport" tabindex="0"><div class="project-track"></div></div>';
-    ['yunxi-gaming', 'desktop-pet', 'sunson-oj', 'canvas-helper', 'markdown', 'rail'].forEach(asset => {
+    ['yunxi-gaming', 'desktop-pet', 'sunson-oj', 'canvas-helper', 'markdown', 'rail', 'canvas-yearly-report'].forEach(asset => {
       const card = cards.find(card => card.querySelector(`[data-asset="${asset}"]`));
       if (card) { const clone = card.cloneNode(true); clone.querySelector('.project-number')?.remove(); featured.querySelector('.project-track').append(clone); }
     });
@@ -641,13 +644,13 @@
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'project-gateway';
       button.id = `project-tab-${index === 0 ? 'extensions' : 'software'}`;
-      button.innerHTML = `<img class="gateway-cover" data-asset="${index === 0 ? 'extensions-cover' : 'software-cover'}" src="assets/projects/${index === 0 ? 'extensions-cover' : 'software-cover'}-visual-${currentTheme()}.svg?v=sky-1" alt="" width="600" height="360"><span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">完整项目列表 · 按创建时间倒序</span><span data-lang="en">Full list · Newest first</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
+      button.innerHTML = `<img class="gateway-cover" data-asset="${index === 0 ? 'extensions-cover' : 'software-cover'}" src="assets/projects/${index === 0 ? 'extensions-cover' : 'software-cover'}-visual-${currentTheme()}.svg?v=sky-1" alt="" width="600" height="360"><span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">查看完整列表</span><span data-lang="en">Browse all projects</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
       button.addEventListener('click', () => open(index)); gateways.append(button);
       const list = document.createElement('div'); list.className = 'repository-rows';
-      let entries = [...category.querySelectorAll('.project-card')];
+      // Keep the published order and append new work at the end of each catalog.
+      const entries = [...category.querySelectorAll('.project-card')];
       const categoryKey = index === 0 ? 'extensions' : 'software';
       entries.push(...currentCards.filter(card => card.dataset.category === categoryKey));
-      entries.sort((a,b) => (b.dataset.created || '').localeCompare(a.dataset.created || ''));
       category.querySelector('.project-category-count').textContent = `${String(entries.length).padStart(2, '0')} PROJECTS`;
       entries.forEach(card => {
         card.className = 'repository-row';
@@ -749,7 +752,7 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const choices = [
       { zh: '关于我', en: 'About me', href: '#about' },
-      { zh: '学习与获奖', en: 'Education & awards', href: '#journey' },
+      { zh: '成长足迹', en: 'Milestones', href: '#journey' },
       { zh: '近期项目', en: 'Current projects', href: '#projects', tab: 'project-tab-current' },
       { zh: 'VS Code 插件', en: 'VS Code extensions', href: '#projects', tab: 'project-tab-extensions' },
       { zh: '软件项目', en: 'Software projects', href: '#projects', tab: 'project-tab-software' },

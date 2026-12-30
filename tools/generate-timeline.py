@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the bilingual, theme-aware education and awards timeline."""
+"""Generate the bilingual, theme-aware milestones timeline."""
 from html import escape
 from pathlib import Path
 from random import Random
 
 OUT = Path(__file__).resolve().parents[1] / 'assets'
 # The moving light and award signals share a clock in SVG viewBox units.
-TRACK_START, TRACK_END, TRAVEL_TIME = 30, 1670, 9
+TRACK_START, TRAVEL_TIME = 30, 12
 SCHOOLS = [
     (TRACK_START, 229, 130, '温岭市城东小学', ['Wenling Chengdong', 'Primary School'], '2013.09 — 2019.06', 'https://www.baike.com/wikiid/2820791733395514682'),
     (245, 460, 352, '台州椒江北书学校', ['Taizhou Jiaojiang', 'Beishu School'], '2019.09 — 2022.06', 'https://www.beishu.xin/'),
@@ -20,8 +20,30 @@ AWARDS = [
     (1362, '2026.10', (2,), ['中国教育技术协会', '“AI+教育”', '创新应用技能大赛', '二等奖'], ['CAET “AI+Education”', 'Innovative Application', 'Skills Competition', 'Second Prize']),
     (1570, '2026.11', (1,), ['中国电信星辰杯', '高校 AI 算子开发', '挑战赛', '一等奖'], ['China Telecom', 'Xingchen Cup College', 'AI Operator Development', 'Challenge: First Prize']),
 ]
-ZH_DESC = '学校以连续线段表示在校时间：2013.09 至 2019.06 温岭市城东小学；2019.09 至 2022.06 台州椒江北书学校；2022.09 至 2025.06 台州市书生中学；2025.09 至今上海交通大学致远学院。获奖节点：2023.09 全国中学生奥林匹克数学竞赛三等奖；2024.03 台州市数学、物理、信息学竞赛一等奖及化学竞赛二等奖；2024.09 全国中学生物理竞赛三等奖；2025.11 全国大学生数学竞赛三等奖；2026.10 中国教育技术协会“AI+教育”创新应用技能大赛二等奖；2026.11 中国电信星辰杯高校AI算子开发挑战赛一等奖。'
-EN_DESC = 'Education spans: Wenling Chengdong Primary School, 2013.09–2019.06; Taizhou Jiaojiang Beishu School, 2019.09–2022.06; Taizhou Sunson Middle School, 2022.09–2025.06; Zhiyuan College at Shanghai Jiao Tong University, 2025.09–present. Awards: National High School Math Olympiad third prize, 2023.09; Taizhou mathematics, physics and informatics first prizes and chemistry second prize, 2024.03; National High School Physics Competition third prize, 2024.09; National College Math Competition third prize, 2025.11; China Association for Educational Technology “AI+Education” Innovative Application Skills Competition second prize, 2026.10; China Telecom Xingchen Cup College AI Operator Development Challenge first prize, 2026.11.'
+PROJECTS = [
+    ('Sunson_Online_Judge', ['台州市书生中学', 'Online Judge'],
+     ['Taizhou Sunson', 'Middle School', 'Online Judge'],
+     '''<rect x="-26" y="-21" width="52" height="41" rx="6"/>
+        <path d="M-26-10H26M-19-15H-17M-11-15H-9M-16-2L-9 4L-16 10M-3 10H12"/>
+        <path d="M8 10H14" stroke-width="4" class="beacon"/>'''),
+    ('Canvas_Yearly_Report_2026', ['上海交通大学', '2026 Canvas', '年度学习报告'],
+     ['SJTU Canvas', '2026 Yearly Report'],
+     '''<path d="M-21-23H8L21-10V23H-21ZM8-23V-10H21M-12-10H-4"/>
+        <path d="M-11 14V6M0 14V-2M11 14V2" stroke-width="5">
+          <animate attributeName="stroke-dasharray" values="18 0;18 0;2 16;18 0" dur="4s" repeatCount="indefinite"/>
+        </path>'''),
+    ('YunXi-Gaming', ['云曦车队', '主页开发与管理'],
+     ['YunXi Gaming', 'Team Management', 'Website'],
+     '''<path d="M-22 24V-20Q-10-27 2-20T26-20V6Q14 13 2 6T-22 6"/>
+        <path d="M-22-20Q-16-24-10-23V-10Q-16-11-22-7ZM-10-10Q-4-11 2-7V6Q-4 2-10 3Z
+                 M2-20Q8-16 14-17V-4Q8-3 2-7ZM14-4Q20-3 26-7V6Q20 10 14 9Z"
+              fill="currentColor" stroke="none" class="beacon"/>'''),
+]
+PROJECT_MONTH = '2026.12'
+PROJECT_WIDTH = 208
+WEB_WIDTH = 1700 + len(PROJECTS) * PROJECT_WIDTH
+ZH_DESC = '学校以连续线段表示在校时间：2013.09 至 2019.06 温岭市城东小学；2019.09 至 2022.06 台州椒江北书学校；2022.09 至 2025.06 台州市书生中学；2025.09 至今上海交通大学致远学院。获奖节点：2023.09 全国中学生奥林匹克数学竞赛三等奖；2024.03 台州市数学、物理、信息学竞赛一等奖及化学竞赛二等奖；2024.09 全国中学生物理竞赛三等奖；2025.11 全国大学生数学竞赛三等奖；2026.10 中国教育技术协会“AI+教育”创新应用技能大赛二等奖；2026.11 中国电信星辰杯高校AI算子开发挑战赛一等奖。2026.12 开发书生中学 Online Judge、上海交通大学 2026 Canvas 年度学习报告，开发并管理云曦车队主页。'
+EN_DESC = 'Education spans: Wenling Chengdong Primary School, 2013.09–2019.06; Taizhou Jiaojiang Beishu School, 2019.09–2022.06; Taizhou Sunson Middle School, 2022.09–2025.06; Zhiyuan College at Shanghai Jiao Tong University, 2025.09–present. Awards: National High School Math Olympiad third prize, 2023.09; Taizhou mathematics, physics and informatics first prizes and chemistry second prize, 2024.03; National High School Physics Competition third prize, 2024.09; National College Math Competition third prize, 2025.11; China Association for Educational Technology “AI+Education” Innovative Application Skills Competition second prize, 2026.10; China Telecom Xingchen Cup College AI Operator Development Challenge first prize, 2026.11. December 2026 projects include Sunson Online Judge, SJTU’s Canvas Yearly Report, and the YunXi Gaming team website.'
 
 
 # Each symbol is drawn around (0, 0) at its own stop on the horizon.
@@ -46,13 +68,13 @@ EMBLEMS = [
 ]
 
 
-def sky(light):
+def sky(light, width, height, profile):
     """Layer a fixed star map behind a small hilltop observatory."""
     stars = Random(731)
     field = ''.join(
-        f'<circle cx="{stars.randrange(1700)}" cy="{stars.randrange(565)}" '
+        f'<circle cx="{stars.randrange(width)}" cy="{stars.randrange(height)}" '
         f'r="{stars.choice((.7, 1, 1.5))}"/>'
-        for _ in range(150))
+        for _ in range(202))
     sky_color = '#2456a0' if light else '#c5e0ff'
     window = '#b6651d' if light else '#ffdca0'
     ridge = '#9fbbe5' if light else '#263e69'
@@ -60,7 +82,7 @@ def sky(light):
     ground = '#5078b6' if light else '#0a122a'
     dome = '#f6fbff' if light else '#182744'
     return f'''<g aria-hidden="true">
-    <rect width="1700" height="565" fill="url(#sky)" fill-opacity=".38"/>
+    <rect width="{width}" height="{height}" fill="url(#sky)" fill-opacity="{1 if profile else .38}"/>
     <ellipse cx="193" cy="500" rx="464" ry="320" fill="url(#dawn)"/>
     <g fill="{sky_color}" opacity=".42">{field}</g>
     <g stroke="{sky_color}" fill="none" stroke-opacity=".23">
@@ -121,10 +143,10 @@ def school(x, names, dates, index, en):
     return '\n'.join(result)
 
 
-def award(x, date, lines, ranks, en):
+def award(x, date, lines, ranks, en, track_end):
     # Each signal travels down from the corresponding milestone before the medal glints.
     medals = []
-    delay = (x - TRACK_START) / (TRACK_END - TRACK_START) * TRAVEL_TIME
+    delay = (x - TRACK_START) / (track_end - TRACK_START) * TRAVEL_TIME
     for n, rank in enumerate(ranks):
         position = (n - (len(ranks) - 1) / 2) * 38
         medals.append(f'''<g transform="translate({position:g} 508)">
@@ -161,10 +183,72 @@ def award(x, date, lines, ranks, en):
     </g>'''
 
 
-def render(lang, theme):
+def development(en, accent, ink, profile):
+    """Append the project stops horizontally on the site and wrap below awards on GitHub."""
+    heading = 'Project work' if en else '开发实践'
+    parts = [f'<g color="{accent}">']
+    if profile:
+        parts.append(f'''<path d="M34 576H1666" stroke="currentColor" opacity=".4" stroke-dasharray="4 6"/>
+          <g text-anchor="start" fill="currentColor" font-size="23" font-weight="700">
+            <text x="34" y="656">{heading}</text>
+            <text class="date" x="34" y="694">{PROJECT_MONTH}</text>
+          </g>''')
+    else:
+        center = AWARDS[-1][0] + (len(PROJECTS) + 1) * PROJECT_WIDTH // 2
+        parts.append(f'''<g transform="translate({center} 0)" fill="currentColor">
+          <g transform="translate(0 85)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="-29" y="-22" width="58" height="39" rx="5"/>
+            <path d="M-29 17L-35 24H35L29 17M-10-11L-19-3L-10 5M10-11L19-3L10 5M3-14L-3 8"/>
+            <path d="M-69-5H-46M46-5H69M-58-16V6M58-16V6" class="beacon"/>
+          </g>
+          <text y="157" font-size="{20 if en else 23}" font-weight="700">{heading}</text>
+          <text class="date" y="207">{PROJECT_MONTH}</text>
+        </g>''')
+    for i, (repo, zh, english, icon) in enumerate(PROJECTS):
+        lines = english if en else zh
+        title = escape(' '.join(lines))
+        if profile:
+            x, y = 514 + 464 * i, 670
+            parts.append(f'''<g transform="translate({x} {y})">
+              <rect x="-222" y="-72" width="444" height="144" rx="17" fill="url(#card)" stroke="currentColor" stroke-opacity=".5"/>
+              <g transform="translate(-150 0)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">{icon}</g>
+              <path d="M-85-40V40" stroke="currentColor" opacity=".32"/>
+              <g transform="translate(63 0)" fill="{ink}" font-size="23" font-weight="600">''')
+            for n, text in enumerate(lines):
+                parts.append(f'<text y="{8 + (n - (len(lines)-1)/2)*33:g}">{escape(text)}</text>')
+            parts.append('</g></g>')
+            continue
+        x = AWARDS[-1][0] + (i + 1) * PROJECT_WIDTH
+        delay = (x - TRACK_START) / (WEB_WIDTH - 30 - TRACK_START) * TRAVEL_TIME
+        parts.append(f'''<g transform="translate({x} 0)">
+          <path d="M0 246V312" stroke="currentColor" stroke-opacity=".72" stroke-dasharray="3 5" stroke-width="1.7"/>
+          <path d="M0 231L15 246 0 261-15 246Z" fill="url(#card)" stroke="currentColor" stroke-width="2"/>
+          <path d="M0 239L7 246 0 253-7 246Z" fill="currentColor"/>
+          <circle cy="246" r="4" fill="currentColor" opacity="0">
+            <animate attributeName="cy" values="246;312;312" keyTimes="0;.08;1" dur="{TRAVEL_TIME}s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.01;.065;.08;1" dur="{TRAVEL_TIME}s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+          </circle>
+          <a href="https://github.com/serendipitylin0731/{repo}" target="_blank" rel="noopener noreferrer" aria-label="{title}">
+            <rect class="project" x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".93" stroke="currentColor" stroke-opacity=".64"/>
+            <g transform="translate(0 353) scale(.82)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{icon}</g>
+            <g font-size="{17 if en else 19}" font-weight="600" fill="{ink}">''')
+        for n, text in enumerate(lines):
+            parts.append(f'<text y="{397 + n * 28 + (3-len(lines))*14}">{escape(text)}</text>')
+        parts.append(f'''</g>
+            <path stroke="currentColor" opacity=".33" d="M-72 479H72"/>
+            <text x="-12" y="516" font-size="17" font-weight="600">{'View project' if en else '查看项目'}</text>
+            <path transform="translate({54 if en else 40} 510)" d="M-6 6L6-6M-5-6H6V5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </a>
+        </g>''')
+    return '\n'.join(parts) + '</g>'
+
+
+def render(lang, theme, profile=False):
+    width, height = (1700, 770) if profile else (WEB_WIDTH, 565)
+    track_end = width - 30
     light = theme == 'light'
     en = lang == 'en'
-    title = 'Education and competition awards timeline' if en else '学习经历与竞赛获奖时间轴'
+    title = 'Milestones' if en else '成长足迹'
     text = '#152b54' if light else '#f0f5ff'
     muted = '#485f83' if light else '#c4d3eb'
     blue = '#245ea1' if light else '#89cbff'
@@ -181,7 +265,7 @@ def render(lang, theme):
         f'<linearGradient id="{key}" x2="1" y2="1">'
         f'<stop stop-color="{start}"/><stop offset="1" stop-color="{end}"/></linearGradient>'
         for key, (start, end) in gradients.items())
-    items = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 565" lang="{lang}">
+    items = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" lang="{lang}">
   <title>{escape(title)}</title>
   <desc>{escape(EN_DESC if en else ZH_DESC)}</desc>
   <style>
@@ -190,7 +274,8 @@ def render(lang, theme):
     text {{font-family:Inter,Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}}
     a {{cursor:pointer;transition:color .2s;fill:currentColor}}
     a:hover,a:focus-visible {{color:{gold}}}
-    a:hover rect,a:focus-visible rect {{fill:currentColor;fill-opacity:.09}}
+    a:hover rect:not(.project),a:focus-visible rect:not(.project) {{fill:currentColor;fill-opacity:.09}}
+    a:is(:hover,:focus-visible) .project {{stroke-opacity:1;stroke-width:2.5;fill-opacity:1}}
     .date,.month {{font-family:ui-monospace,Consolas,monospace;letter-spacing:.4px}}
     .date {{fill:{muted};font-size:19px}}
     .month {{font-size:22px;font-weight:600}}
@@ -200,18 +285,18 @@ def render(lang, theme):
     @keyframes drift {{from{{transform:translateX(-3px)}}to{{transform:translateX(6px)}}}}
   </style>
   <defs>{defs}
-    <linearGradient id="track" gradientUnits="userSpaceOnUse" x1="{TRACK_START}" x2="{TRACK_END}">
+    <linearGradient id="track" gradientUnits="userSpaceOnUse" x1="{TRACK_START}" x2="{track_end}">
       <stop stop-color="{blue}"/><stop offset="1" stop-color="{violet}"/>
     </linearGradient>
     <radialGradient id="dawn"><stop stop-color="{blue}" stop-opacity=".37"/><stop offset="1" stop-color="{blue}" stop-opacity="0"/></radialGradient>
   </defs>
-  {sky(light)}
+  {sky(light, width, height, profile)}
   <g text-anchor="middle" color="{blue}" fill="{text}">
     <g text-anchor="start" font-weight="700" font-size="20" letter-spacing="2">
       <text x="34" y="42" fill="{blue}">{'EDUCATION' if en else '学习经历'}</text>
       <text x="34" y="312" fill="{gold}">{'AWARDS' if en else '竞赛获奖'}</text>
     </g>
-    <path d="M{TRACK_START} 246H{TRACK_END}" stroke="url(#track)" stroke-width="2.5" opacity=".42"/>''']
+    <path d="M{TRACK_START} 246H{track_end}" stroke="url(#track)" stroke-width="2.5" opacity=".42"/>''']
     for i, (_, _, x, zh, english, dates, url) in enumerate(SCHOOLS):
         items.append(school(x, [(0, english if en else [zh], url, (212, 183, 174)[i] if en else len(zh)*23 + 34)], dates, i, en))
     university = 'Shanghai Jiao Tong University' if en else '上海交通大学'
@@ -221,18 +306,21 @@ def render(lang, theme):
         (155 if en else 97, [college], 'https://zhiyuan.sjtu.edu.cn/', 195 if en else 130),
     ]
     items.append(school(1362, names, '2025.09 — present' if en else '2025.09 — 至今', 3, en))
-    stops = [row[:2] for row in SCHOOLS] + [(1058, TRACK_END)]
+    stops = [row[:2] for row in SCHOOLS] + [(1058, track_end)]
     path = ' '.join(f'M{start} 246H{end}' for start, end in stops)
     items.append(f'''<path d="{path}" stroke="url(#track)" stroke-linecap="round" stroke-width="5"/>
     <g fill="{text}">
-      <animateMotion path="M{TRACK_START} 246H{TRACK_END}" dur="{TRAVEL_TIME}s" repeatCount="indefinite"/>
+      <animateMotion path="M{TRACK_START} 246H{track_end}" dur="{TRAVEL_TIME}s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.96;1" dur="{TRAVEL_TIME}s" repeatCount="indefinite"/>
       <circle r="12" opacity=".16"/><circle r="4"/>
     </g>
     <g color="{gold}">''')
     for x, date, ranks, zh, english in AWARDS:
-        items.append(award(x, date, english if en else zh, ranks, en))
-    items.append('    </g>\n  </g>\n</svg>\n')
+        items.append(award(x, date, english if en else zh, ranks, en, track_end))
+    items.append('    </g>')
+    accent = '#046856' if light else '#88ebd1'
+    items.append(development(en, accent, text, profile))
+    items.append('  </g>\n</svg>\n')
     return '\n'.join(items)
 
 
