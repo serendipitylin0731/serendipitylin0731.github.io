@@ -28,6 +28,9 @@
     panel.append(scroller);
     scroller.append(content);
     content.append(...group.sections);
+    // Keep the parent link outside the scrolling content so it never covers a card.
+    const catalogNav = content.querySelector('.catalog-nav');
+    if (catalogNav) panel.prepend(catalogNav);
     if (group.id === 'contact' && footer) content.append(footer);
     return { id: group.id, sections: group.sections, panel, scroller, readIndex: 0, readCount: 1, readTarget: null, readTimer: 0 };
   });

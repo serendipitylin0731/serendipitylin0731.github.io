@@ -120,6 +120,10 @@
   window.mountProjectCatalog = (section, overview, cards, assetPath) => {
     const projects = cards.map(indexCard);
     const heading = section.querySelector(':scope > .section-heading');
+    const navigation = document.createElement('nav');
+    navigation.className = 'catalog-nav wrap';
+    navigation.hidden = true;
+    section.prepend(navigation);
     const panel = document.createElement('div');
     panel.className = 'catalog-page';
     panel.hidden = true;
@@ -146,12 +150,14 @@
       const suffix = params.toString();
       return '#projects/' + type + (suffix ? '?' + suffix : '');
     }
-    function crumbs(type, detail) {
-      const home = `<a class="catalog-back" href="#projects">${icon('back')}${t('项目总览','All projects')}</a>`;
-      return `<nav class="catalog-crumbs" aria-label="${t('项目导航','Project navigation')}">${home}
-        <span>/</span>${detail ? `<a class="catalog-return" href="${esc(filterUrl(type))}">${typeName(type)}</a>` : typeName(type)}
-        ${detail && type==='software' ? `<span>/</span><a href="#projects/software?group=${detail.group}">${localized(groups[detail.group])}</a>` : ''}
-      </nav>`;
+    function setParentLink(type, detail) {
+      // The parent is determined by the catalog hierarchy, even on a shared detail URL.
+      const href = detail ? filterUrl(type) : '#projects';
+      const label = detail
+        ? t(type === 'extensions' ? '返回 VS Code 插件' : '返回软件项目', 'Back to ' + typeName(type))
+        : t('返回项目总览','Back to all projects');
+      navigation.setAttribute('aria-label',t('项目导航','Project navigation'));
+      navigation.innerHTML = `<a class="catalog-back" href="${esc(href)}">${icon('back')}${label}</a>`;
     }
     function cardLink(p) {
       return `<a class="catalog-tile" data-project="${p.id}" href="${projectUrl(p)}">
@@ -182,7 +188,7 @@
         ${Object.keys(labels).map(k => `<button type="button" data-group="${k==='all' ? '' : k}">${icon(k)}${localized(labels[k])}<span></span></button>`).join('')}
         </div>` : '';
       const placeholder = t('搜索名称、功能或关键词','Search names, features, or keywords');
-      panel.innerHTML = `${crumbs(type)}
+      panel.innerHTML = `
         <div class="catalog-heading">
           <div><p class="eyebrow">${software ? '02 / SOFTWARE' : '01 / EXTENSIONS'}</p>
           <h2 id="catalog-title" tabindex="-1">${typeName(type)}</h2></div>
@@ -267,7 +273,7 @@
       const name = bilingual
         ? esc(p.short[0]) + ' <small>' + esc(p.titles[1]) + '</small>'
         : esc(localized(p.titles));
-      const home = esc(filterUrl(p.type));
+      const category = p.type === 'software' ? `<span class="story-category">${localized(groups[p.group])}</span>` : '';
       const links = p.links.map(url => {
         const platform = p.links.length > 1 ? ' · ' + url.split('_').pop() : '';
         return `<a class="project-repo" target="_blank" rel="noopener noreferrer" href="${esc(url)}"><svg class="icon" aria-hidden="true"><use href="#ic-github"/></svg>GitHub${platform}${icon('external')}</a>`;
@@ -280,11 +286,11 @@
           <p>${t(bodyZh,bodyEn)}</p>
         </section>`;
       }).join('');
-      panel.innerHTML = `${crumbs(p.type,p)}
+      panel.innerHTML = `
         <article class="project-story">
           <div class="story-intro">
             <div class="story-copy">
-              <div class="tile-meta">${dateTag(p)}${status(p)}</div>
+              <div class="tile-meta">${dateTag(p)}${category}${status(p)}</div>
               <h2 id="catalog-title" tabindex="-1">${name}</h2>
               <p>${esc(localized(p.intro))}</p>
               <div class="story-actions">${links}</div>
@@ -292,7 +298,6 @@
             <div class="story-art">${picture(p)}</div>
           </div>
           ${points ? `<h3 class="guide-heading">${t('功能与设计亮点','Features & design')}</h3><div class="guide-grid">${points}</div>` : ''}
-          <a class="catalog-return story-return" href="${home}">${icon('back')}${t('返回','Back to')} ${typeName(p.type)}</a>
         </article>`;
     }
     function show(target, relabel = false) {
@@ -307,7 +312,7 @@
       }
       route = target;
       if (!active && panel.hidden) return;
-      panel.hidden = !active;
+      navigation.hidden = panel.hidden = !active;
       heading.hidden = overview.hidden = active;
       section.setAttribute('aria-labelledby', active ? 'catalog-title' : 'projects-title');
       if (!active) {
@@ -320,6 +325,7 @@
         if (!last.startsWith('projects/' + type)) delete filters[type];
         renderDetail(detail);
       } else renderCatalog(type, new URLSearchParams(query));
+      setParentLink(type, detail);
       const title = panel.querySelector('h2');
       document.title = title.textContent + ' · Hanfeng Lin';
       if (scroll && !relabel) {

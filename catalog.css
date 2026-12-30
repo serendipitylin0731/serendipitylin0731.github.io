@@ -8,14 +8,22 @@
 }
 .catalog-page :is(h2,h3,h4,p,a){overflow-wrap:anywhere}
 .catalog-page h2:focus{outline:none}
-.catalog-crumbs,.catalog-crumbs a,.catalog-heading,.catalog-tools,.catalog-group-title,.guide-heading,.tile-meta,.story-actions,.project-repo,.story-return{
+.catalog-back,.catalog-heading,.catalog-tools,.catalog-group-title,.guide-heading,.tile-meta,.story-actions,.project-repo{
   display:flex;align-items:center
 }
-.catalog-crumbs{flex-wrap:wrap;gap:8px 15px;color:var(--muted);font-size:.92rem;line-height:1.45;margin:0 0 clamp(18px,3dvh,32px)}
-.catalog-crumbs>span{opacity:.6}
-.catalog-crumbs a,.story-return{gap:9px;min-height:32px}
-.catalog-crumbs .icon,.story-return .icon{transition:translate .25s}
-.catalog-crumbs a:hover .icon,.story-return:hover .icon{translate:-3px 0}
+.story-page[data-page=projects]{display:flex;flex-direction:column}
+.catalog-nav:not([hidden])+.story-page-scroll{position:relative;flex:1;min-height:0}
+.catalog-nav{padding-block:clamp(6px,1.4dvh,16px) 6px}
+.catalog-nav:not([hidden])+.story-page-scroll #projects{padding-top:clamp(8px,1.6dvh,20px)}
+.catalog-back{
+  width:fit-content;gap:9px;min-height:42px;padding:7px 16px 7px 13px;
+  font-size:.92rem;font-weight:550;line-height:1.4;color:var(--accent);
+  border:1px solid var(--line);border-radius:50px;background:var(--glass)
+}
+.catalog-back .icon{transition:translate .25s}
+.catalog-back:is(:hover,:focus-visible){color:var(--gold);border-color:var(--outline)}
+.catalog-back:is(:hover,:focus-visible) .icon{translate:-3px 0}
+.story-category{color:var(--muted);font:500 .9rem/1.4 "DM Sans",sans-serif;letter-spacing:0}
 .catalog-heading{gap:20px;justify-content:space-between;margin-bottom:clamp(22px,3dvh,32px)}
 .catalog-heading .eyebrow{margin-bottom:6px}
 .catalog-search{
@@ -154,7 +162,6 @@ html[lang=en] .story-copy h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.
 @keyframes scan {to{transform:translateY(26px)}}
 .guide-point h4{font-size:clamp(1.1rem,1.38vw,1.36rem)}
 .guide-point p{color:var(--body);margin-top:10px;font-size:.96rem;line-height:1.76;text-wrap:pretty}
-.story-return{margin-top:32px;width:fit-content}
 @media(prefers-reduced-motion:no-preference){
   .catalog-page:not([hidden])>.catalog-heading,.project-story,.catalog-filters{animation:appear .43s var(--ease) backwards}
   .catalog-group{animation:appear .34s var(--ease) backwards}
@@ -177,7 +184,11 @@ html[lang=en] .story-copy h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.
 }
 @media(max-width:680px),(max-height:500px){
   .catalog-page{--catalog-gap:13px}
-  .catalog-crumbs{font-size:.84rem;gap:0 9px;margin-bottom:16px}
+  .catalog-nav{padding-block:4px}
+  .catalog-back{font-size:.86rem;min-height:44px;gap:7px}
+  .story-category{font-size:.8rem}
+  /* Chapter arrows are distinct from the catalog's single parent link. */
+  .story-page.is-active:has(.catalog-nav:not([hidden]))~.deck-rail .deck-controls{display:none}
   .catalog-heading{display:block;margin-bottom:15px}
   .catalog-heading h2,html[lang=en] .catalog-heading h2{font-size:1.85rem}
   .catalog-search{margin-top:16px;width:100%}
