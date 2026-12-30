@@ -223,7 +223,7 @@ html.deck-ready,.deck-ready body{height:100%;overflow:hidden;scroll-behavior:aut
 .hero{min-height:calc(100dvh - var(--bar));display:flex;flex-direction:column;justify-content:center}
 .story-page-content>.hero{padding:0}
 .hero-copy{align-self:flex-start;margin-block:auto;padding-block:3dvh}
-.signature,.eyebrow,.gateway-kicker,.recommendation-kind,.carousel-bar,.resource-tag,.beyond-visual-label,.project-category-count,.repository-body time{
+.signature,.eyebrow,.gateway-kicker,.recommendation-kind,.carousel-bar,.resource-tag,.beyond-visual-label,.project-category-count{
   font-size:.71rem;font-weight:650;text-transform:uppercase;letter-spacing:.19em;line-height:1.5;color:var(--gold)
 }
 .signature,.eyebrow,.recommendation-title,.recommendation-name{display:flex;align-items:center;gap:10px}
@@ -297,12 +297,12 @@ h3,.project-category-heading h4{font-size:clamp(1.38rem,2.1vw,2rem)}
 h4{font-size:clamp(1.14rem,1.6vw,1.48rem)}
 html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display);letter-spacing:-.035em}
 .section-symbol{font:italic 600 clamp(1.3rem,2.4vw,2.5rem)/1 var(--display);color:var(--muted)}
-:is(.about-aside,.timeline-frame,.project-card,.project-gateway,.current-projects,.resource-card,.project-skills,.repository-list,.beyond-card,.other-games,.contact-methods){
+:is(.about-aside,.timeline-frame,.project-card,.project-gateway,.current-projects,.resource-card,.project-skills,.beyond-card,.other-games,.contact-methods){
   background:linear-gradient(110deg,var(--inner),transparent 55%),var(--glass);border:1px solid var(--line);
   border-radius:var(--radius);box-shadow:0 15px 45px -25px var(--shade);overflow:hidden
 }
-.is-active :is(.section-heading,.contact-copy,.project-overview,.repository-list,.beyond-grid>[role=tabpanel]:not([hidden])){animation:appear .6s var(--ease) backwards}
-.is-active :is(.project-overview,.repository-list){animation-delay:.08s}
+.is-active :is(.section-heading,.contact-copy,.project-overview,.beyond-grid>[role=tabpanel]:not([hidden])){animation:appear .6s var(--ease) backwards}
+.is-active .project-overview{animation-delay:.08s}
 
 /* Profile and timeline */
 .about-grid{display:grid;grid-template-columns:1.36fr 1fr;gap:clamp(38px,6vw,102px);align-items:center}
@@ -310,7 +310,7 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .intro-copy p+p{margin-top:1em}
 .intro-copy .lead{font-size:1.52em;font-weight:550;color:var(--text);line-height:1.55}
 .lead strong{color:var(--gold)}
-.intro-copy a,.current-item a,.repository-body p a{border-bottom:1px solid var(--line)}
+.intro-copy a,.current-item a{border-bottom:1px solid var(--line)}
 .about-aside{--pad:clamp(18px,2vw,30px);padding:0 var(--pad) var(--pad);font-size:clamp(.86rem,1.1vw,1rem)}
 .aside-top,.aside-row{display:flex;align-items:center;gap:10px}
 .aside-top{font-weight:600;letter-spacing:.05em;margin-block:var(--pad) .95em}
@@ -346,7 +346,7 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .project-overview>*{min-width:0;scroll-margin-top:16px}
 @supports (animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
-    .project-gateway,.repository-row,.resource-card,.current-item,.project-skills{
+    .project-gateway,.resource-card,.current-item,.project-skills{
       animation:surface linear backwards;animation-timeline:view();animation-range:entry 0 entry 38%
     }
     @keyframes surface{from{opacity:.45;translate:0 16px}to{opacity:1;translate:0 0}}
@@ -362,12 +362,12 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .project-card{display:grid;grid-template-columns:51% minmax(0,1fr);align-items:center;background:color-mix(in srgb,var(--solid) 34%,var(--glass))}
 .featured-carousel .project-card{grid-area:1/1}
 .project-art{margin:16px 0 16px 16px;overflow:hidden;border-radius:14px}
-.project-art img,.repository-art img,.resource-media img{width:100%;aspect-ratio:5/3}
+.project-art img,.resource-media img{width:100%;aspect-ratio:5/3}
 .project-body{padding:clamp(20px,2.45vw,44px)}
 .project-body h4{font-size:clamp(1.35rem,2.1vw,2rem);line-height:1.34}
-.project-body p,.resource-content p,.repository-body p{font-size:clamp(.93rem,1.12vw,1.04rem);line-height:1.8;color:var(--body);margin-top:1em}
+.project-body p,.resource-content p{font-size:clamp(.93rem,1.12vw,1.04rem);line-height:1.8;color:var(--body);margin-top:1em}
 .project-number{font-size:.8rem;letter-spacing:.08em;color:var(--accent);margin-bottom:1em}
-.project-link-group{display:flex;gap:18px}
+.project-link-group{display:flex;flex-wrap:wrap;gap:0 18px}
 .project-link,.resource-content a,.contact-repos{display:inline-flex;gap:.42em;align-items:center;color:var(--accent);font-size:.97rem;font-weight:600;margin-top:1.3em}
 .project-preview{
   position:relative;grid-row:1;grid-column:1;display:grid;justify-self:start;justify-items:start;
@@ -388,7 +388,7 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .carousel-dot[aria-current]::before{width:23px;background:var(--gold);opacity:1}
 .carousel-dot:hover::before{background:var(--gold)}
 
-/* Category entrances, resources, toolbox and repository lists */
+/* Category entrances, resources and toolbox */
 .project-gateways,.resource-grid,.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .project-gateway{
   position:relative;display:grid;grid-template-columns:41% 1fr;grid-template-rows:1fr auto 1fr;
@@ -400,9 +400,11 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .project-gateway strong{line-height:1.35;font-size:clamp(1.16rem,1.55vw,1.52rem)}
 .gateway-note{align-self:start;color:var(--muted);font-size:.84rem}
 .gateway-arrow{position:absolute;top:12px;right:20px;font-size:1.25rem;color:var(--muted);transition:transform .4s var(--ease)}
-.project-gateway:hover{transform:translateY(-4px);border-color:var(--accent)}
+.project-body h4 a,.project-gateway{color:var(--text)}
+.project-body h4 a:hover{color:var(--accent)}
+.project-gateway:hover{color:var(--text);transform:translateY(-4px);border-color:var(--accent)}
 .project-gateway:hover .gateway-arrow{transform:translate(4px,-4px);color:var(--gold)}
-.current-projects,.project-skills,.repository-list{padding:clamp(20px,3vw,46px)}
+.current-projects,.project-skills{padding:clamp(20px,3vw,46px)}
 .current-projects{display:grid;gap:6%;grid-template-columns:26% minmax(0,1fr)}
 .current-intro>p:last-child{margin-top:18px;color:var(--muted);text-wrap:balance}
 .current-item{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;color:var(--body);line-height:1.85}
@@ -423,15 +425,7 @@ html[lang=en] h2{font:600 clamp(2.6rem,min(4.6vw,8dvh),4.75rem)/1 var(--display)
 .skill-category h4{font-size:1.05rem;color:var(--body);margin-bottom:8px}
 .skill-category p{color:var(--muted);font-size:.95rem}
 .skill-category span{color:var(--accent)}
-.catalog-back{color:var(--accent);font-weight:550;margin-bottom:22px}
-.catalog-back:hover{color:var(--gold)}
-.repository-row{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,50px);padding-top:30px;border-top:1px solid var(--line)}
-.repository-row+.repository-row{margin-top:30px}
-.repository-art{border-radius:14px;overflow:hidden}
-.repository-body time{display:block;color:var(--muted);margin-bottom:9px;font-variant-numeric:tabular-nums}
-.repository-body p{margin-top:.7em}
 .repository-status{display:inline-block;font-size:.82rem!important;color:var(--gold)!important}
-.repository-list .project-link{margin-top:1em}
 
 /* Off the clock */
 #beyond{
@@ -803,7 +797,7 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   html[lang=en] h2{font-size:clamp(2rem,9.4vw,2.8rem)}
   h3,.project-category-heading h4{font-size:1.26rem}
   .section-heading,.resources-heading,.project-category-heading{gap:6px}
-  .about-grid,.current-projects,.resource-grid,.contact-panel,.repository-row,.project-card{grid-template-columns:minmax(0,1fr);gap:18px}
+  .about-grid,.current-projects,.resource-grid,.contact-panel,.project-card{grid-template-columns:minmax(0,1fr);gap:18px}
   .intro-copy .lead{font-size:1.25em}
   .about-aside{margin-top:8px}
   .timeline-frame :is(img,object){min-width:1640px}
@@ -827,11 +821,7 @@ html[lang=en] .beyond-pair li{grid-template-columns:7.6em 1fr}
   .gateway-cover{border-radius:0;margin-bottom:4px}
   .gateway-kicker{font-size:.55rem;align-self:center}
   .gateway-note{display:none}
-  .catalog-back{margin-bottom:15px}
-  .repository-list{padding:16px}
-  .repository-row{padding-top:18px}
-  .repository-row+.repository-row{margin-top:21px}
-  .repository-body time,.project-category-count{font-size:.61rem}
+  .project-category-count{font-size:.61rem}
   .current-projects,.project-skills{padding:18px}
   .current-intro>p:last-child{font-size:.9rem;margin-top:8px}
   .current-item{font-size:.92rem;grid-template-columns:22px minmax(0,1fr);gap:10px;line-height:1.77}

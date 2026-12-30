@@ -71,12 +71,17 @@
   const english = () => root.lang === 'en';
   const mobileLayout = () => matchMedia('(max-width: 680px), (max-height: 500px)').matches;
   const nameOf = page => labels[page.id][english() ? 1 : 0];
+  const isCatalog = target => target?.startsWith('projects/');
   const hashTarget = () => {
     let hash = location.hash.slice(1);
+    if (isCatalog(hash)) return hash;
     try { hash = decodeURIComponent(hash); } catch (error) { /* Ignore malformed fragments. */ }
     return hash;
   };
-  const indexForTarget = target => pages.findIndex(page => page.sections.some(section => section.id === target || (target === 'skills' && section.id === 'projects')));
+  const indexForTarget = target => {
+    const id = isCatalog(target) || target === 'skills' ? 'projects' : target;
+    return pages.findIndex(page => page.sections.some(section => section.id === id));
+  };
   const indexFromHash = () => {
     const index = indexForTarget(hashTarget());
     return index < 0 ? 0 : index;
@@ -236,15 +241,16 @@
     if (index < 0 || index >= pages.length) return;
     const destination = pages[index];
     resetBoundaryProgress();
-    if (options.target === 'projects' && !options.viaShortcut && readingProjectList(destination)) {
-      destination.panel.querySelector('.catalog-back')?.click();
+    // Resolve the nested project page before measuring the destination.
+    if (destination.id === 'projects' || pages[current].id === 'projects') {
+      document.dispatchEvent(new CustomEvent('deck:route', { detail: options.target || destination.id }));
     }
     if (options.target === 'skills') document.getElementById('project-tab-skills')?.click();
     if (index === current) {
       measurePage(destination);
-      if (options.target) {
+      if (options.target && !isCatalog(options.target)) {
         if (!scrollToMobileSection(destination, options.target, true)) readPage(destination, columnForSection(destination, options.target), true, false);
-      } else if (options.reset) readPage(destination, 0, false, false);
+      } else if (options.reset && !isCatalog(options.target)) readPage(destination, 0, false, false);
       writeHash(options.target || destination.id, options.history || 'none');
       if (options.focus) destination.scroller.focus({ preventScroll: true });
       updateLabels();
@@ -663,7 +669,7 @@
     const index = id === 'main' ? 0 : indexForTarget(id);
     if (index < 0) return;
     event.preventDefault();
-    showPage(index, { history: 'push', viaShortcut: link.classList.contains('recommendation-card'), reset: true, focus: id === 'main', target: id === 'main' ? undefined : id });
+    showPage(index, { history: 'push', reset: true, focus: id === 'main', target: id === 'main' ? undefined : id });
   });
   previous.addEventListener('click', () => showPage(current - 1, { history: 'push' }));
   next.addEventListener('click', () => showPage(current + 1, { history: 'push' }));

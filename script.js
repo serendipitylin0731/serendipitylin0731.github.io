@@ -36,7 +36,7 @@
   }
   function updateMeta() {
     const en = currentLang() === 'en';
-    document.title = en ? 'Hanfeng Lin · Personal homepage' : '林函锋 · 个人主页';
+    if (!document.querySelector('.project-overview[hidden]')) document.title = en ? 'Hanfeng Lin · Personal homepage' : '林函锋 · 个人主页';
     document.querySelector('meta[name="description"]').content = en
       ? 'Hanfeng Lin · Computer Science student at SJTU Zhiyuan College. Software projects, teaching tools, education, and interests.'
       : '林函锋 Hanfeng Lin · 上海交通大学致远学院 JOHN 班学生。分享软件开发、铁路出行规划、教学工具与学习经历。';
@@ -610,7 +610,13 @@
       [...item.querySelectorAll(':scope > p')].forEach(p => card.querySelector('.project-body').append(p.cloneNode(true)));
       return card;
     });
-    const cards = [...categories.flatMap(category => [...category.querySelectorAll('.project-card')]), ...currentCards];
+    const cards = categories.flatMap((category, index) => {
+      const type = index === 0 ? 'extensions' : 'software';
+      return [...category.querySelectorAll('.project-card')].map(card => {
+        card.dataset.category = type;
+        return card;
+      });
+    }).concat(currentCards);
     const overview = document.createElement('div');
     overview.className = 'project-overview';
     const featured = document.createElement('div');
@@ -620,57 +626,59 @@
     featured.innerHTML = '<div class="carousel-bar"><p><span data-lang="zh">精选 / FEATURED</span><span data-lang="en">SELECTED / FEATURED</span></p></div><div class="project-viewport" tabindex="0"><div class="project-track"></div></div>';
     ['yunxi-gaming', 'desktop-pet', 'sunson-oj', 'canvas-helper', 'markdown', 'rail', 'canvas-yearly-report'].forEach(asset => {
       const card = cards.find(card => card.querySelector(`[data-asset="${asset}"]`));
-      if (card) { const clone = card.cloneNode(true); clone.querySelector('.project-number')?.remove(); featured.querySelector('.project-track').append(clone); }
+      if (!card) return;
+      const clone = card.cloneNode(true);
+      clone.querySelector('.project-number')?.remove();
+      const link = document.createElement('a');
+      link.href = `#projects/${card.dataset.category}/${asset}`;
+      const title = clone.querySelector('h4');
+      link.append(...title.childNodes);
+      title.append(link);
+      const actions = document.createElement('div');
+      actions.className = 'project-link-group';
+      const detailLink = link.cloneNode(false);
+      detailLink.className = 'project-link';
+      detailLink.innerHTML = '<span data-lang="zh">查看详情</span><span data-lang="en">View details</span> →';
+      actions.append(detailLink);
+      const repository = clone.querySelector('.project-link') || clone.querySelector('p a');
+      if (repository) {
+        const github = repository.cloneNode(false);
+        github.className = 'project-link';
+        github.textContent = 'GitHub ↗';
+        actions.append(github);
+      }
+      if (repository?.matches('p a')) repository.replaceWith(...repository.childNodes);
+      else repository?.remove();
+      clone.querySelector('.project-body').append(actions);
+      featured.querySelector('.project-track').append(clone);
     });
     const gateways = document.createElement('div');
     gateways.className = 'project-gateways';
     overview.append(featured, gateways, current, resources, skills);
     section.querySelector(':scope > .section-heading').after(overview);
-    const back = document.createElement('button');
-    back.type = 'button'; back.className = 'catalog-back';
-    back.innerHTML = '<span data-lang="zh">← 项目总览</span><span data-lang="en">← All projects</span>';
-    section.insertBefore(back, overview);
-    function notify() { document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } })); }
-    function open(index) {
-      overview.hidden = index !== null;
-      back.hidden = index === null;
-      categories.forEach((category, i) => category.hidden = i !== index);
-      notify();
-    }
-    back.addEventListener('click', () => { open(null); section.querySelector('.project-gateway').focus({ preventScroll: true }); });
     categories.forEach((category, index) => {
-      category.classList.add('repository-list');
-      category.id = `project-view-${index === 0 ? 'extensions' : 'software'}`;
-      const button = document.createElement('button');
-      button.type = 'button'; button.className = 'project-gateway';
-      button.id = `project-tab-${index === 0 ? 'extensions' : 'software'}`;
-      button.innerHTML = `<img class="gateway-cover" data-asset="${index === 0 ? 'extensions-cover' : 'software-cover'}" src="assets/projects/${index === 0 ? 'extensions-cover' : 'software-cover'}-visual-${currentTheme()}.svg?v=sky-1" alt="" width="600" height="360"><span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span><strong><span data-lang="zh">${index === 0 ? 'VS Code 插件' : '软件项目'}</span><span data-lang="en">${index === 0 ? 'VS Code extensions' : 'Software projects'}</span></strong><span class="gateway-note"><span data-lang="zh">查看完整列表</span><span data-lang="en">Browse all projects</span></span><span class="gateway-arrow" aria-hidden="true">↗</span>`;
-      button.addEventListener('click', () => open(index)); gateways.append(button);
-      const list = document.createElement('div'); list.className = 'repository-rows';
-      // Keep the published order and append new work at the end of each catalog.
-      const entries = [...category.querySelectorAll('.project-card')];
-      const categoryKey = index === 0 ? 'extensions' : 'software';
-      entries.push(...currentCards.filter(card => card.dataset.category === categoryKey));
-      category.querySelector('.project-category-count').textContent = `${String(entries.length).padStart(2, '0')} PROJECTS`;
-      entries.forEach(card => {
-        card.className = 'repository-row';
-        card.querySelector('.project-art')?.classList.replace('project-art', 'repository-art');
-        card.querySelector('.project-number')?.remove();
-        const body = card.querySelector('.project-body'); body.className = 'repository-body';
-        const stamp = document.createElement('time'); stamp.dateTime = card.dataset.created; stamp.textContent = card.dataset.created;
-        body.prepend(stamp); list.append(card);
-      });
-      category.querySelector('.project-carousel').remove(); category.append(list);
+      const type = index === 0 ? 'extensions' : 'software';
+      const link = document.createElement('a');
+      link.className = 'project-gateway';
+      link.id = `project-tab-${type}`;
+      link.href = `#projects/${type}`;
+      link.innerHTML = `<img class="gateway-cover" data-asset="${type}-cover" src="${assetPath(type + '-cover')}" alt="" width="600" height="360">
+        <span class="gateway-kicker">${index === 0 ? '01 / EXTENSIONS' : '02 / SOFTWARE'}</span>
+        <strong>${category.querySelector('h4').innerHTML}</strong>
+        <span class="gateway-note"><span data-lang="zh">${index === 0 ? '按时间浏览插件' : '按类别探索软件'}</span><span data-lang="en">${index === 0 ? 'Browse by date' : 'Browse by category'}</span></span>
+        <span class="gateway-arrow" aria-hidden="true">→</span>`;
+      gateways.append(link);
+      category.remove();
     });
+    window.mountProjectCatalog(section, overview, cards, assetPath);
     current.id = 'current-projects';
     function shortcut(id, target) {
       const button = document.createElement('button'); button.id = `project-tab-${id}`; button.type = 'button'; button.hidden = true;
-      button.addEventListener('click', () => { open(null); requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))); });
+      button.addEventListener('click', () => requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))));
       section.append(button);
     }
     shortcut('current', current); shortcut('resources', resources); shortcut('skills', skills);
     resources.id = 'project-resources';
-    open(null);
   }
   function setupBeyondViews() {
     const section = document.getElementById('beyond');
@@ -754,8 +762,8 @@
       { zh: '关于我', en: 'About me', href: '#about' },
       { zh: '成长足迹', en: 'Milestones', href: '#journey' },
       { zh: '近期项目', en: 'Current projects', href: '#projects', tab: 'project-tab-current' },
-      { zh: 'VS Code 插件', en: 'VS Code extensions', href: '#projects', tab: 'project-tab-extensions' },
-      { zh: '软件项目', en: 'Software projects', href: '#projects', tab: 'project-tab-software' },
+      { zh: 'VS Code 插件', en: 'VS Code extensions', href: '#projects/extensions' },
+      { zh: '软件项目', en: 'Software projects', href: '#projects/software' },
       { zh: '资料分享', en: 'Shared resources', href: '#projects', tab: 'project-tab-resources' },
       { zh: '技术与工具', en: 'Languages & tools', href: '#skills' },
       { zh: '游戏', en: 'Games', href: '#beyond', tab: 'beyond-tab-0' },
