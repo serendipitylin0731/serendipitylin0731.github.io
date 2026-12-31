@@ -1,9 +1,14 @@
 (() => {
+  // Classify software by its main use. Secondary uses belong in search keywords.
   const groups = {
-    campus: ['校园与教学', 'Campus & teaching'],
-    documents: ['文档与效率', 'Productivity'],
-    everyday: ['出行与桌面', 'Travel & desktop'],
-    games: ['游戏与赛事', 'Games & racing']
+    campus:      {name:['校园服务','Campus'], hint:['课表 · 年报 · 考勤','Reports and payroll']},
+    learning:    {name:['学习辅助','Learning'], hint:['编程评测 · 答疑 · 解题','Practice and tutoring']},
+    documents:   {name:['资料整理','Documents'], hint:['笔记 · 文字识别 · 纪要','Notes, OCR, minutes']},
+    racing:      {name:['赛事管理','Race tools'], hint:['车队 · 抽图 · 计分','Teams, tracks, scores']},
+    games:       {name:['休闲游戏','Games'], hint:['策略推理 · 叠牌消除','Strategy and puzzles']},
+    development: {name:['开发工具','Dev tools'], hint:['Codex 任务调度','Codex scheduling']},
+    travel:      {name:['出行规划','Travel'], hint:['车次查询 · 换乘规划','Trains and transfers']},
+    creative:    {name:['创意设计','Design'], hint:['桌宠制作 · 动画设计','Desktop pet animation']}
   };
   const sections = {extensions: ['VS Code 插件', 'VS Code extensions'], software: ['软件项目', 'Software']};
   const root = document.documentElement;
@@ -25,7 +30,11 @@
     all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
     campus:'m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7',
     documents:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
-    everyday:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
+    learning:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1',
+    racing:'M6 4h12v5a6 6 0 0 1-12 0zM6 6H2q0 6 5 6m11-6h4q0 6-5 6m-5 3v5m-4 0h8',
+    development:'m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16',
+    creative:'M4 4l11 2 5 8-6 6-8-5zM4 4l6 6m-1 1.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 22l10-10',
+    travel:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
     games:'M8 6h8q4 0 5 6l1 5c.5 3-2.6 4-4.2 2l-2.6-3H8.8l-2.6 3c-1.6 2-4.7 1-4.2-2l1-5q1-6 5-6ZM6 11h4M8 9v4M15 12h.1M18 10h.1',
     sort:'M3 6h10M3 11h7M3 16h4M17 4v16m-4-4 4 4 4-4',
     arrow:'M4 12h16m-6-6 6 6-6 6', back:'M20 12H4m6-6-6 6 6 6',
@@ -55,7 +64,8 @@
     const links = [...new Set([...body.querySelectorAll('a')].map(link => link.href))];
     const intro = guide?.intro || description;
     const type = card.dataset.category;
-    const context = type === 'extensions' ? ['vs', 'vscode', '插件'] : groups[guide?.group] || [];
+    const group = Object.hasOwn(groups, guide?.group) ? guide.group : type;
+    const context = type === 'extensions' ? ['vs', 'vscode', '插件'] : groups[group]?.name || [];
     const fields = [id, ...titles, ...context, ...links.map(url => url.split('/').pop()), ...(guide?.keywords.split(' ') || [])];
     const terms = [...fields, ...fields.flatMap(s => s.split(/[^\p{L}\p{N}+]+/u))].map(compact).filter(Boolean);
     const featureCopy = guide?.features.flatMap(row => row.slice(2)) || [];
@@ -68,7 +78,7 @@
     const shortWords = new Set([...terms, ...source.flatMap(s => s.toLowerCase().match(/[a-z]+/g) || [])]);
     for (const term of terms) shortWords.add(term.slice(0,3));
     return {id, titles, intro, short: names[id] || titles, date, active, type, links,
-      group: guide?.group || (card.dataset.category === 'extensions' ? 'extensions' : 'everyday'), caption, guide,
+      group, caption, guide,
       matchCost(word) {
         if (/^[a-z]{1,3}$/.test(word)) return shortWords.has(word) ? 0 : Infinity;
         if (terms.some(term => term.includes(word)) || info.some(term => term.includes(word))) return 0;
@@ -119,6 +129,11 @@
 
   window.mountProjectCatalog = (section, overview, cards, assetPath) => {
     const projects = cards.map(indexCard);
+    // Leave new projects visible while their metadata is being prepared.
+    if (projects.some(p => p.type === 'software' && !groups[p.group])) {
+      groups.software = {name:['其他软件','Other apps'], hint:['','']};
+      paths.software = paths.all;
+    }
     const heading = section.querySelector(':scope > .section-heading');
     const navigation = document.createElement('nav');
     navigation.className = 'catalog-nav wrap';
@@ -171,23 +186,29 @@
       </a>`;
     }
     function groupSection(key, items, showHeading) {
-      const label = showHeading ? `<h3 class="catalog-group-title">${icon(key)}${localized(groups[key])}<span>${items.length}</span></h3>` : '';
-      return `<section class="catalog-group">${label}<div class="tile-grid" data-count="${items.length}">${items.map(cardLink).join('')}</div></section>`;
+      const label = showHeading ? `<h3 class="catalog-group-title">${icon(key)}${localized(groups[key].name)}<span>${items.length}</span></h3>` : '';
+      return `<section class="catalog-group${showHeading && items.length===1 ? ' single-project' : ''}">${label}<div class="tile-grid" data-count="${items.length}">${items.map(cardLink).join('')}</div></section>`;
     }
     function renderCatalog(type, params) {
       const software = type === 'software';
-      const group = params.get('group');
+      // Preserve bookmarks to the former travel and desktop section.
+      const requested = params.get('group');
+      const group = requested === 'everyday' ? 'travel' : requested;
       const state = filters[type] = {
         group: software && Object.hasOwn(groups, group) ? group : '',
         ascending: params.get('sort') === 'asc',
         query: (params.get('q') || '').slice(0,80)
       };
       const entries = projects.filter(p => p.type === type);
-      const labels = {all:['全部','All'],...groups};
-      const tabs = software ? `<div class="catalog-filters" role="group" aria-label="${t('软件类别','Software categories')}">
-        ${Object.keys(labels).map(k => `<button type="button" data-group="${k==='all' ? '' : k}">${icon(k)}${localized(labels[k])}<span></span></button>`).join('')}
+      const total = Object.keys(groups).length;
+      const labels = {all:{name:['全部项目','All apps'], hint:[`按用途分为 ${total} 类`,`${total} categories`]}, ...groups};
+      const tabs = software ? `<div class="catalog-filters" role="group" aria-label="${t('按用途筛选软件','Filter software by purpose')}">
+        ${Object.entries(labels).map(([key, group]) => `<button type="button" data-group="${key==='all' ? '' : key}">
+          ${icon(key)}<span class="filter-label">${localized(group.name)}</span>
+          <small>${localized(group.hint)}</small><span class="filter-count"></span>
+        </button>`).join('')}
         </div>` : '';
-      const placeholder = t('搜索名称、功能或关键词','Search names, features, or keywords');
+      const placeholder = t('搜索名称、功能或关键词','Search projects');
       panel.innerHTML = `
         <div class="catalog-heading">
           <div><p class="eyebrow">${software ? '02 / SOFTWARE' : '01 / EXTENSIONS'}</p>
@@ -221,7 +242,7 @@
         clear.hidden = !state.query;
         for (const button of buttons) {
           button.setAttribute('aria-pressed', String(button.dataset.group === state.group));
-          button.querySelector('span').textContent = subset(button.dataset.group).length;
+          button.querySelector('.filter-count').textContent = subset(button.dataset.group).length;
         }
         const description = words.length ? t('匹配到','Found') : t('共','Showing');
         panel.querySelector('[role=status]').textContent = t(`${description} ${n} 个项目`, `${description} ${n} project${n===1?'':'s'}`);
@@ -273,7 +294,7 @@
       const name = bilingual
         ? esc(p.short[0]) + ' <small>' + esc(p.titles[1]) + '</small>'
         : esc(localized(p.titles));
-      const category = p.type === 'software' ? `<span class="story-category">${localized(groups[p.group])}</span>` : '';
+      const category = p.type === 'software' ? `<span class="story-category">${localized(groups[p.group].name)}</span>` : '';
       const links = p.links.map(url => {
         const platform = p.links.length > 1 ? ' · ' + url.split('_').pop() : '';
         return `<a class="project-repo" target="_blank" rel="noopener noreferrer" href="${esc(url)}"><svg class="icon" aria-hidden="true"><use href="#ic-github"/></svg>GitHub${platform}${icon('external')}</a>`;
