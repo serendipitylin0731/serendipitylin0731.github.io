@@ -32,7 +32,7 @@
     const catalogNav = content.querySelector('.catalog-nav');
     if (catalogNav) panel.prepend(catalogNav);
     if (group.id === 'contact' && footer) content.append(footer);
-    return { id: group.id, sections: group.sections, panel, scroller, readIndex: 0, readCount: 1, readTarget: null, readTimer: 0 };
+    return { id: group.id, sections: group.sections, panel, scroller, readIndex: 0, readCount: 1 };
   });
 
   const rail = document.createElement('nav');
@@ -62,14 +62,11 @@
   const readerPosition = reader.querySelector('.reader-position');
   const readerPrevious = reader.querySelector('.reader-previous');
   const readerNext = reader.querySelector('.reader-next');
-  const sweep = document.createElement('div');
-  sweep.className = 'deck-sweep';
-  sweep.setAttribute('aria-hidden', 'true');
   const announcement = document.createElement('div');
   announcement.className = 'sr-only';
   announcement.setAttribute('aria-live', 'polite');
   announcement.setAttribute('aria-atomic', 'true');
-  main.append(sweep, rail, reader, announcement);
+  main.append(rail, reader, announcement);
 
   const english = () => root.lang === 'en';
   const mobileLayout = () => matchMedia('(max-width: 680px), (max-height: 500px)').matches;
@@ -91,7 +88,7 @@
   };
   let current = indexFromHash();
   let moving = false;
-  let motionTimer = 0;
+  let pendingPage = null;
   let refreshFrame = 0;
   let refreshReset = false;
   let refreshAnchor = null;
@@ -107,7 +104,7 @@
     return Math.max(0, page.sections.findIndex(item => item.id === target));
   }
 
-  function updateLabels(announce = false) {
+  function updateLabels(announce = false, scrub = true) {
     const en = english();
     const page = pages[current];
     rail.setAttribute('aria-label', en ? 'Page navigation' : '页面导航');
@@ -131,12 +128,17 @@
     const viewport = page.scroller.getBoundingClientRect();
     const journeyTop = journey ? journey.getBoundingClientRect().top : Infinity;
     const atEnd = page.scroller.scrollTop + page.scroller.clientHeight >= page.scroller.scrollHeight - 2;
+    const travel = Math.max(0,Math.min(1,(viewport.bottom-journeyTop)/Math.max(1,viewport.height)));
     const journeyActive = journey && (mobileLayout()
-      ? journeyTop <= viewport.top + 90 || (atEnd && journeyTop < viewport.bottom)
-      : page.readIndex >= journeyStart);
+      ? moving ? page.activeSection==='journey' : travel>=.5 || (atEnd && journeyTop<viewport.bottom)
+      : page.readIndex>=journeyStart);
     const activeId = journeyActive ? 'journey' : page.id;
     page.activeSection = activeId;
     if (root.dataset.view !== activeId) root.dataset.view = activeId;
+    if(scrub && journey && mobileLayout() && !moving && !motionPreference.matches){
+      const progress=page.scroller.scrollTop<1 ? 0 : atEnd && journeyActive ? 1 : (travel-.07)/.86;
+      window.sceneTravel?.scrub(progress);
+    }
     page.sectionOffset = activeId === 'journey' ? page.readIndex - journeyStart : page.readIndex;
     document.querySelectorAll('.main-nav a[href^="#"]').forEach(link => {
       if (link.getAttribute('href') === `#${activeId}`) link.setAttribute('aria-current', 'page');
@@ -162,8 +164,6 @@
   }
 
   function measurePage(page, reset = false) {
-    clearTimeout(page.readTimer);
-    page.readTarget = null;
     page.panel.style.setProperty('--reading-height', `${page.scroller.clientHeight}px`);
     const width = page.scroller.clientWidth;
     if (!width) return;
@@ -200,24 +200,50 @@
     });
   }
 
+  function moveTogether(from, leaving, entering, complete, offset=null, origin) {
+    const to = root.dataset.view;
+    root.classList.add('has-travelled');
+    if (from===to || motionPreference.matches || !window.sceneTravel || document.hidden) {
+      complete?.();
+      return;
+    }
+    moving=true;
+    main.classList.add('deck-travelling');
+    window.sceneTravel.travel({
+      from, to, leaving, entering, offset, origin,
+      done(){
+        main.classList.remove('deck-travelling');
+        moving=false;
+        complete?.();
+        const pending=pendingPage;
+        pendingPage=null;
+        if(pending)showPage(pending.index,pending.options);
+        else if(mobileLayout() && pages[current].sections.length>1)updateLabels();
+      }
+    });
+  }
+
   function readPage(page, index, smooth = true, announce = true) {
-    clearTimeout(page.readTimer);
     if (mobileLayout()) {
       page.readIndex = 0;
       page.scroller.scrollTo({ left: 0, top: 0, behavior: smooth && !motionPreference.matches ? 'smooth' : 'auto' });
       if (page === pages[current]) updateLabels(announce);
       return;
     }
+    const old=page.readIndex;
     page.readIndex = Math.max(0, Math.min(index, page.readCount - 1));
-    page.readTarget = smooth && !motionPreference.matches ? page.readIndex : null;
-    page.scroller.scrollTo({ left: page.readIndex * page.scroller.clientWidth, top: 0,
-      behavior: smooth && !motionPreference.matches ? 'smooth' : 'auto' });
-    if (page.readTarget !== null) page.readTimer = window.setTimeout(() => {
-      page.readTarget = null;
-      page.readIndex = Math.max(0, Math.min(page.readCount - 1, Math.round(page.scroller.scrollLeft / page.scroller.clientWidth)));
-      if (page === pages[current]) updateLabels();
-    }, 600);
-    if (page === pages[current]) updateLabels(announce);
+    // Use the same travel clock for both columns and the camera. Native
+    // smooth scrolling would otherwise use a separate easing and end early.
+    page.scroller.scrollTo({ left: page.readIndex * page.scroller.clientWidth, top: 0, behavior:'instant' });
+    if (page === pages[current]) {
+      updateLabels(announce);
+      if(smooth && old!==page.readIndex && !moving){
+        const article=page.sections[old];
+        moveTogether(article.id,article,page.sections[page.readIndex],null,{
+          x:(page.readIndex-old)*page.scroller.clientWidth,y:0
+        });
+      }
+    }
   }
 
   function scrollToMobileSection(page, target, smooth = false) {
@@ -228,7 +254,17 @@
     const top = section && section.id !== page.id
       ? page.scroller.scrollTop + (section.getBoundingClientRect().top - viewport.top) / scale
       : 0;
-    page.scroller.scrollTo({ left: 0, top: Math.max(0, top), behavior: smooth && !motionPreference.matches ? 'smooth' : 'auto' });
+    const source=page.sections.find(item=>item.id===page.activeSection);
+    const shoot=smooth && source && section && section!==source && !motionPreference.matches;
+    const before=page.scroller.scrollTop;
+    const origin=shoot?window.sceneTravel?.release():undefined;
+    page.scroller.scrollTo({ left:0, top:Math.max(0,top), behavior:smooth && !shoot && !motionPreference.matches ? 'smooth' : 'instant' });
+    if(shoot){
+      // A tap selects the whole shot. Native finger scrolling still scrubs
+      // through this window and may stop anywhere between the two sections.
+      updateLabels(false,false);
+      moveTogether(source.id,source,section,null,{x:0,y:page.scroller.scrollTop-before},origin);
+    }
     return true;
   }
 
@@ -242,10 +278,14 @@
 
   function showPage(index, options = {}) {
     if (index < 0 || index >= pages.length) return;
+    if (moving) {
+      pendingPage={index,options};
+      return;
+    }
     const destination = pages[index];
     resetBoundaryProgress();
     // Resolve the nested project page before measuring the destination.
-    if (destination.id === 'projects' || pages[current].id === 'projects') {
+    if (destination.id === 'projects') {
       document.dispatchEvent(new CustomEvent('deck:route', { detail: options.target || destination.id }));
     }
     if (options.target === 'skills') document.getElementById('project-tab-skills')?.click();
@@ -259,18 +299,15 @@
       updateLabels();
       return;
     }
-    clearTimeout(motionTimer);
-    pages.forEach(page => page.panel.classList.remove('is-exiting-up', 'is-exiting-down', 'is-before'));
+    const origin=window.sceneTravel?.release();
     const outgoing = pages[current];
+    const from = root.dataset.view;
     const direction = index > current ? 1 : -1;
     const focusWasInside = outgoing.panel.contains(document.activeElement);
     measurePage(destination);
-    if (direction < 0) destination.panel.classList.add('is-before');
-    void destination.panel.offsetWidth;
     setAvailable(outgoing, false);
     outgoing.panel.classList.remove('is-active');
-    outgoing.panel.classList.add(direction > 0 ? 'is-exiting-up' : 'is-exiting-down');
-    destination.panel.classList.remove('is-before');
+    outgoing.panel.classList.add('is-leaving');
     destination.panel.classList.add('is-active');
     setAvailable(destination, true);
     current = index;
@@ -282,15 +319,13 @@
     writeHash(options.target || destination.id, options.history || 'replace');
     updateLabels(true);
     if (focusWasInside || options.focus) destination.scroller.focus({ preventScroll: true });
-    main.classList.remove('deck-forward', 'deck-backward');
-    void main.offsetWidth;
-    if (!motionPreference.matches) main.classList.add(direction > 0 ? 'deck-forward' : 'deck-backward');
-    moving = !motionPreference.matches;
-    motionTimer = window.setTimeout(() => {
-      outgoing.panel.classList.remove('is-exiting-up', 'is-exiting-down');
-      main.classList.remove('deck-forward', 'deck-backward');
-      moving = false;
-    }, motionPreference.matches ? 0 : 820);
+    moveTogether(from,outgoing.panel,destination.panel,()=>{
+      outgoing.panel.classList.remove('is-leaving');
+      // Leave the open catalog and scroll position intact until the last frame.
+      if (outgoing.id==='projects') {
+        document.dispatchEvent(new CustomEvent('deck:route',{detail:destination.id}));
+      }
+    },null,origin);
   }
 
   function advance(direction) {
@@ -360,6 +395,7 @@
       : element.scrollTop + element.clientHeight < element.scrollHeight - 1;
   }
   function handleWheel(event) {
+    if(moving && !event.ctrlKey && !event.metaKey){event.preventDefault();return;}
     const active = pages[current];
     if (!verticalReader(active)) {
       const screen = active.sections[active.readIndex];
@@ -403,6 +439,7 @@
   function startTouch(event, object = null) {
     if (event.touches.length !== 1) return;
     initialAnchorPending = false;
+    if(moving)return;
     const point = event.touches[0];
     const timeline = object && object.closest('.timeline-frame');
     const source = object || event.target;
@@ -529,11 +566,16 @@
     }, { passive: true });
   }
 
+  let pauseTour;
   function bindEmbeddedDocument(object) {
     let embedded;
     try { embedded = object.contentDocument; } catch (error) { return; }
     if (!embedded || !embedded.documentElement || embedded.documentElement.dataset.deckBound === 'true') return;
     embedded.documentElement.dataset.deckBound = 'true';
+    // Events inside the interactive timeline belong to a separate document.
+    for (const type of ['pointerdown','wheel','keydown']) {
+      embedded.addEventListener(type,event=>pauseTour?.(event),{capture:true,passive:true});
+    }
     const timeline = object.closest('.timeline-frame');
     if (timeline) {
       embedded.documentElement.style.touchAction = 'none';
@@ -578,7 +620,7 @@
         return;
       }
       const width = page.scroller.clientWidth;
-      if (!width || page.readTarget !== null) return;
+      if (!width || moving) return;
       page.readIndex = Math.max(0, Math.min(page.readCount - 1, Math.round(page.scroller.scrollLeft / width)));
       if (index === current) updateLabels();
     }, { passive: true });
@@ -647,7 +689,23 @@
     scheduleRefresh(Boolean(event.detail && event.detail.reset));
   });
   document.addEventListener('toggle', () => scheduleRefresh(), true);
-  window.addEventListener('resize', () => scheduleRefresh());
+  let wasMobile = mobileLayout();
+  window.addEventListener('resize', () => {
+    const page=pages[current], anchor=page.activeSection;
+    if (wasMobile!==mobileLayout()) {
+      window.sceneTravel?.finish();
+      wasMobile=mobileLayout();
+      if (page.sections.length>1 && anchor) {
+        measurePage(page);
+        if (!scrollToMobileSection(page,anchor)) readPage(page,columnForSection(page,anchor),false,false);
+      }
+    }
+    scheduleRefresh();
+  });
+  motionPreference.addEventListener('change',()=>window.sceneTravel?.finish());
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)window.sceneTravel?.finish();
+  });
   new MutationObserver(() => {
     const page = pages[current];
     const anchor = page.sections.length > 1
@@ -676,8 +734,8 @@
   });
   previous.addEventListener('click', () => showPage(current - 1, { history: 'push' }));
   next.addEventListener('click', () => showPage(current + 1, { history: 'push' }));
-  readerPrevious.addEventListener('click', () => readPage(pages[current], pages[current].readIndex - 1));
-  readerNext.addEventListener('click', () => readPage(pages[current], pages[current].readIndex + 1));
+  readerPrevious.addEventListener('click', () => !moving && readPage(pages[current], pages[current].readIndex - 1));
+  readerNext.addEventListener('click', () => !moving && readPage(pages[current], pages[current].readIndex + 1));
   const restoreHash = () => showPage(indexFromHash(), { history: 'none', reset: true, target: hashTarget() });
   window.addEventListener('popstate', restoreHash);
   window.addEventListener('hashchange', restoreHash);
@@ -698,4 +756,56 @@
     event.preventDefault();
     advance(direction);
   });
+
+  // The tour uses the real deck and replaces each stop in browser history.
+  if (new URLSearchParams(location.search).get('demo') === '1') {
+    const tour = document.createElement('button');
+    tour.type = 'button';
+    tour.className = 'utility-button tour-toggle';
+    tour.innerHTML = `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="currentColor">
+      <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-opacity=".25" fill="none"/>
+      <circle cx="18" cy="18" r="14" stroke="var(--gold)" stroke-width="1.6" fill="none" pathLength="1"
+        transform="rotate(-90 18 18)" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path/></svg>`;
+    document.querySelector('.header-actions').prepend(tour);
+    const progress = tour.querySelector('circle:last-of-type');
+    const stops = sections.map(section => section.id);
+    let playing = !motionPreference.matches, clock;
+    function label() {
+      const text = playing ? ['暂停自动导览','Pause tour'] : ['播放自动导览','Play tour'];
+      tour.title = text[english() ? 1 : 0];
+      tour.setAttribute('aria-label',tour.title);
+      tour.querySelector('path').setAttribute('d',playing
+        ? 'M13.8 13h2.7v10h-2.7zM19.5 13h2.7v10h-2.7z' : 'M14 11.8 24 18 14 24.2Z');
+    }
+    function schedule() {
+      label();
+      clock?.cancel();
+      if (!playing || document.hidden) return;
+      const here = root.dataset.view;
+      const duration = here === 'top' ? 3300 : here === 'projects' ? 6200 : 5300;
+      clock = progress.animate([{strokeDashoffset:1},{strokeDashoffset:0}],duration);
+      clock.onfinish = () => {
+        if (!playing || document.hidden) return;
+        const target = stops[(stops.indexOf(root.dataset.view)+1) % stops.length];
+        showPage(indexForTarget(target),{target, history:'replace', reset:true});
+        if (target === 'top') playing=false;
+        schedule();
+      };
+    }
+    pauseTour = event => {
+      if (!playing) return;
+      const toggleKey=event.type==='keydown' && ['Enter',' '].includes(event.key);
+      if ((event.type==='pointerdown' || toggleKey) && tour.contains(event.target)) return;
+      playing=false;
+      schedule();
+    };
+    tour.addEventListener('click',()=>{playing=!playing;schedule();});
+    for (const type of ['wheel','pointerdown','keydown'])
+      document.addEventListener(type,pauseTour,{capture:true,passive:true});
+    document.addEventListener('visibilitychange',schedule);
+    motionPreference.addEventListener('change',pauseTour);
+    new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['lang']});
+    schedule();
+  }
 })();

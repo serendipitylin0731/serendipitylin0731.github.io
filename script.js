@@ -145,8 +145,6 @@
     let height = 0;
     let frame = 0;
     let lastFrame = 0;
-    let meteor = null;
-    let nextMeteorAt = 0;
     const pointer = { active: false, x: 0, y: 0 };
     const influenceRadius = 260;
 
@@ -179,67 +177,6 @@
       object.addEventListener('load', bind);
       bind();
     });
-
-    function updateMeteor(now, elapsed) {
-      if (!meteor) {
-        if (!nextMeteorAt) nextMeteorAt = now + 900 + Math.random() * 1700;
-        if (now < nextMeteorAt) return;
-        const padding = 12;
-        const fromLeft = Math.random() < .68;
-        const x = fromLeft ? -padding : width + padding;
-        const y = height * (.12 + Math.random() * .31);
-        const dx = width + 2 * padding;
-        const dy = height * (.56 + Math.random() * .29) - y;
-        const distance = Math.hypot(dx, dy);
-        const scale = Math.min(1.25, Math.max(.65, Math.min(width, height) / 700));
-        meteor = {
-          x, y, dx: (fromLeft ? dx : -dx) / distance, dy: dy / distance,
-          speed: (.18 + Math.random() * .09) * scale,
-          length: (72 + Math.random() * 78) * scale,
-          radius: (1.1 + Math.random() * .65) * scale,
-          opacity: .72 + Math.random() * .23
-        };
-      }
-      const { dx, dy, speed, length, radius } = meteor;
-      meteor.x += dx * speed * elapsed;
-      meteor.y += dy * speed * elapsed;
-      const tailX = meteor.x - dx * length;
-      // Keep drawing after the head exits until the trail and its glow have cleared the edge.
-      if (dx > 0 ? tailX > width + radius * 2 : tailX < -radius * 2) {
-        meteor = null;
-        nextMeteorAt = now + 1400 + Math.random() * 4200;
-      }
-    }
-
-    function drawMeteor(light) {
-      if (!meteor) return;
-      const { x: headX, y: headY, dx, dy, length, radius, opacity } = meteor;
-      const tailX = headX - dx * length;
-      const tailY = headY - dy * length;
-      const core = light ? '48,84,157' : '255,247,213';
-      const tint = light ? '66,126,212' : '146,201,255';
-      const trail = context.createLinearGradient(tailX, tailY, headX, headY);
-      trail.addColorStop(0, `rgba(${tint},0)`);
-      trail.addColorStop(.72, `rgba(${tint},.55)`);
-      trail.addColorStop(1, `rgba(${core},.94)`);
-      context.save();
-      context.globalAlpha = opacity * .23;
-      context.strokeStyle = trail;
-      context.lineCap = 'round';
-      context.lineWidth = radius * 4;
-      context.beginPath();
-      context.moveTo(tailX, tailY);
-      context.lineTo(headX, headY);
-      context.stroke();
-      context.globalAlpha = opacity;
-      context.lineWidth = radius;
-      context.stroke();
-      context.fillStyle = `rgb(${core})`;
-      context.beginPath();
-      context.arc(headX, headY, radius * .85, 0, Math.PI * 2);
-      context.fill();
-      context.restore();
-    }
 
     function draw() {
       context.clearRect(0, 0, width, height);
@@ -292,7 +229,6 @@
         context.fill();
       }
       context.restore();
-      drawMeteor(light);
     }
     function resize() {
       const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -307,15 +243,6 @@
           dot.x *= scaleX; dot.homeX *= scaleX;
           dot.y *= scaleY; dot.homeY *= scaleY;
         });
-        if (meteor) {
-          meteor.x *= scaleX;
-          meteor.y *= scaleY;
-          const dx = meteor.dx * scaleX;
-          const dy = meteor.dy * scaleY;
-          const distance = Math.hypot(dx, dy);
-          meteor.dx = dx / distance;
-          meteor.dy = dy / distance;
-        }
       }
       const pixelWidth = Math.round(width * ratio);
       const pixelHeight = Math.round(height * ratio);
@@ -392,7 +319,6 @@
         }
         dot.phase += .012 * step;
       }
-      updateMeteor(now, step * 16.67);
       draw();
       frame = requestAnimationFrame(animate);
     }
@@ -400,8 +326,6 @@
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       lastFrame = 0;
-      meteor = null;
-      nextMeteorAt = 0;
       resize();
       animate();
     }
@@ -411,8 +335,6 @@
         cancelAnimationFrame(frame);
         frame = 0;
         lastFrame = 0;
-        meteor = null;
-        nextMeteorAt = 0;
       }
       else if (!document.hidden && !frame) animate();
     });
@@ -770,6 +692,22 @@
       { zh: '文艺与运动', en: 'Arts & sports', href: '#beyond', tab: 'beyond-tab-1' },
       { zh: '联系我', en: 'Get in touch', href: '#contact' }
     ];
+    // Reserve the personal landmark, then give the two work cards different
+    // views of the harbour. Only the three visible films need a decoder.
+    const artwork = Array.from({ length: 3 }, () => {
+      const clip = document.createElement('video');
+      clip.loop = clip.muted = clip.playsInline = true;
+      clip.preload = 'none';
+      clip.setAttribute('aria-hidden', 'true');
+      return clip;
+    });
+    const landmarks = {
+      'project-tab-resources': ['about', 'journey', 'projects'],
+      'project-tab-current': ['projects', 'top', 'journey'],
+      '#projects/software': ['top', 'projects', 'journey'],
+      '#projects/extensions': ['projects', 'journey', 'top'],
+      '#skills': ['journey', 'projects', 'top']
+    };
     let previous = [];
     function render() {
       const projectChoices = choices.slice(2, 7);
@@ -783,7 +721,13 @@
         return pool.slice(0, count);
       }
       previous = [...pick(projectChoices, 2), ...pick(personalChoices, 1)];
-      container.replaceChildren(...previous.map(choice => {
+      const scenes = [];
+      scenes[2] = previous[2].href.slice(1);
+      for (let i = 0; i < 2; i++) {
+        const options = landmarks[previous[i].tab || previous[i].href];
+        scenes[i] = options.find(name => !scenes.includes(name));
+      }
+      container.replaceChildren(...previous.map((choice, index) => {
         const link = document.createElement('a');
         link.href = choice.href;
         const isProject = projectChoices.includes(choice);
@@ -791,6 +735,16 @@
         link.dataset.group = isProject ? 'work' : 'life';
         const caption = isProject ? (choice.tab === 'project-tab-resources' ? 'Resources' : choice.href === '#skills' ? 'Toolkit' : 'Projects') : (choice.href === '#beyond' ? 'Life' : 'Profile');
         link.innerHTML = `<span class="recommendation-kind" aria-hidden="true">${caption}</span><span class="recommendation-name"><span data-lang="zh">${choice.zh}</span><span data-lang="en">${choice.en}</span><svg class="icon" aria-hidden="true"><use href="#ic-link"/></svg></span>`;
+        const clip = artwork[index];
+        if (clip.dataset.scene !== scenes[index]) {
+          clip.dataset.scene = scenes[index];
+          clip.poster = skyAsset(scenes[index] + '-small', 'webp');
+          if (clip.hasAttribute('src')) {
+            clip.removeAttribute('src');
+            clip.load();
+          }
+        }
+        link.prepend(clip);
         if (choice.tab) link.addEventListener('click', () => document.getElementById(choice.tab)?.click());
         return link;
       }));

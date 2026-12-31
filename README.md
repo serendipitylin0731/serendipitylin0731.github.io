@@ -19,12 +19,15 @@
 python3 -m http.server 8000
 ```
 
-然后打开 `http://localhost:8000/`。
+打开 [主页](http://localhost:8000/) 自由浏览，或打开 [环岛夜航](http://localhost:8000/demo.html) 自动绕岛一周。也可以直接打开本地的 `demo.html`。导览在回到首页时结束。滚动、触摸或用键盘翻页可随时接管，右上角的圆环按钮可暂停或继续。系统启用减少动态效果时，导览默认暂停。
+
+网页默认根据屏幕像素密度设置画质。设备负载较高时，镜头移动期间可临时减少采样，停稳后恢复。需要查看细节或录屏时，可以打开[高清主页](https://serendipitylin0731.github.io/?quality=high)或[高清导览](https://serendipitylin0731.github.io/demo.html?quality=high)。高清模式对图形处理性能要求更高。
 
 ## 视觉素材
 
-- 首屏以日夜两幅观星插画为背景。Canvas 绘制星光、流星和鼠标附近的星座连线，SVG 负责月球轨道和星盘标志。姓名、学校和邮件等链接均为 HTML。
-- [插画与生成提示词](assets/sky/README.md)记录了四张 WebP 图的构图。关于、足迹、项目、生活和联系章节依次取用雪峰、上海列车、天文台、湖面和山间邮局。全屏星轨仅在首页渲染，其他页面保留星光与流星。
+- 六个取景点共用一座海岛。镜头从飞艇旁降到钟楼，跟着电车越过拱桥，沿岸经过星盘工坊、游乐场和灯塔。回到首页时，镜头越过港湾，重新升到飞艇的高度。
+- [环岛镜头与构图](assets/sky/README.md)使用本地 Three.js 实时渲染。文字与卡片随各自的地标移出画面。逆向翻页沿原路返回，跨章节导航会拉高视角飞越港湾。手机上可以点选“关于”和“足迹”，也可以直接上下滑动控制这段镜头。
+- 推荐卡分别使用同一座岛上的三个近景，每次展示两项作品或资料和一项个人内容。缺少可用的 WebGL 环境时，浏览器按当前主题加载一条可双向定位的环岛短片。选择减少动态效果时显示横屏或竖屏静帧。
 - 项目和资料分享使用 600 × 360 的动态 SVG，运行 `python3 tools/generate-project-visuals.py` 可生成明暗两套插图。中英文时间轴运行 `python3 tools/generate-timeline.py` 生成，嵌入的 SVG 支持直接点击校名和开发实践卡片。
 - 字体保存在 `assets/fonts/`，拉丁字母使用 [Cormorant Garamond](assets/fonts/cormorant-LICENSE.txt) 和 [DM Sans](assets/fonts/dm-sans-LICENSE.txt)。中文沿用系统字体。
 
