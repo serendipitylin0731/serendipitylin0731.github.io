@@ -1,14 +1,15 @@
 (() => {
   // Classify software by its main use. Secondary uses belong in search keywords.
   const groups = {
-    campus:      {name:['校园服务','Campus'], hint:['课表 · 年报 · 考勤','Reports and payroll']},
-    learning:    {name:['学习辅助','Learning'], hint:['编程评测 · 答疑 · 解题','Practice and tutoring']},
-    documents:   {name:['资料整理','Documents'], hint:['笔记 · 文字识别 · 纪要','Notes, OCR, minutes']},
-    racing:      {name:['赛事管理','Race tools'], hint:['车队 · 抽图 · 计分','Teams, tracks, scores']},
-    games:       {name:['休闲游戏','Games'], hint:['策略推理 · 叠牌消除','Strategy and puzzles']},
-    development: {name:['开发工具','Dev tools'], hint:['Codex 任务调度','Codex scheduling']},
-    travel:      {name:['出行规划','Travel'], hint:['车次查询 · 换乘规划','Trains and transfers']},
-    creative:    {name:['创意设计','Design'], hint:['桌宠制作 · 动画设计','Desktop pet animation']}
+    games:        {name:['游戏与竞技','Games & Esports'], hint:['策略游戏 · 车队赛事','Strategy, racing, puzzles']},
+    productivity: {name:['效率与规划','Productivity'], hint:['任务调度 · 出行规划 · 统计','Scheduling, travel, payroll']},
+    documents:    {name:['文档与笔记','Docs & Notes'], hint:['资料摘录 · 文字识别 · 转写','Notes, OCR, transcription']},
+    education:    {name:['教育与研究','Education & Research'], hint:['课程管理 · 编程评测 · 答疑','Courses, grading, tutoring']},
+    creative:     {name:['创意与互动','Creative Media'], hint:['互动年报 · 桌宠制作','Year in review, desktop pets']}
+  };
+  const previousGroups = {
+    racing:'games', development:'productivity', travel:'productivity', everyday:'productivity',
+    campus:'education', learning:'education'
   };
   const sections = {extensions: ['VS Code 插件', 'VS Code extensions'], software: ['软件项目', 'Software']};
   const root = document.documentElement;
@@ -28,13 +29,10 @@
   const paths = {
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
     all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-    campus:'m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7',
+    education:'m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7',
     documents:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
-    learning:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1',
-    racing:'M6 4h12v5a6 6 0 0 1-12 0zM6 6H2q0 6 5 6m11-6h4q0 6-5 6m-5 3v5m-4 0h8',
-    development:'m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16',
+    productivity:'M12 3a9 9 0 1 1-9 9M12 7v5l3 2M2 6l2 2 5-5',
     creative:'M4 4l11 2 5 8-6 6-8-5zM4 4l6 6m-1 1.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 22l10-10',
-    travel:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
     games:'M8 6h8q4 0 5 6l1 5c.5 3-2.6 4-4.2 2l-2.6-3H8.8l-2.6 3c-1.6 2-4.7 1-4.2-2l1-5q1-6 5-6ZM6 11h4M8 9v4M15 12h.1M18 10h.1',
     sort:'M3 6h10M3 11h7M3 16h4M17 4v16m-4-4 4 4 4-4',
     arrow:'M4 12h16m-6-6 6 6-6 6', back:'M20 12H4m6-6-6 6 6 6',
@@ -191,9 +189,8 @@
     }
     function renderCatalog(type, params) {
       const software = type === 'software';
-      // Preserve bookmarks to the former travel and desktop section.
       const requested = params.get('group');
-      const group = requested === 'everyday' ? 'travel' : requested;
+      const group = Object.hasOwn(previousGroups, requested) ? previousGroups[requested] : requested;
       const state = filters[type] = {
         group: software && Object.hasOwn(groups, group) ? group : '',
         ascending: params.get('sort') === 'asc',

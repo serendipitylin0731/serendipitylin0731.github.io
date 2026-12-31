@@ -225,6 +225,7 @@ html[lang=en] .story-copy h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.
   .catalog-tools{padding-bottom:7px;font-size:.84rem}
   .catalog-sort{font-size:.83rem}
   .catalog-filters{gap:6px}
+  html[lang=en] .catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .catalog-filters button{display:flex;min-height:44px;padding:6px 10px;gap:6px;font-size:.84rem;border-radius:11px;line-height:1.25;justify-content:space-between}
   .catalog-filters :is(.icon,small){display:none}
   .filter-count{font-size:.74rem}
@@ -256,7 +257,8 @@ html[lang=en] .story-copy h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.
 }
 @media(max-width:359px){
   .tile-grid{grid-template-columns:minmax(0,1fr)}
-  .catalog-filters button{font-size:.76rem;padding-inline:7px}
+  .catalog-filters button{font-size:.76rem;padding-inline:6px;gap:4px}
+  html[lang=en] .catalog-filters button{font-size:.79rem}
   .guide-point{grid-template-columns:minmax(0,1fr) 112px}
 }
 @media(prefers-reduced-motion:reduce){

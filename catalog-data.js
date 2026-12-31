@@ -52,7 +52,7 @@ window.projectGuides = {
     ]
   },
   'sunson-oj': {
-    group: 'learning', keywords: 'xinghuo xhoj 星火OJ sunsononlinejudge 书生中学 在线评测 算法 教师 局域网 python judge 编程教学 编程评测 习题 课堂 教育 考试 校园 learning programming',
+    group: 'education', keywords: 'xinghuo xhoj 星火OJ sunsononlinejudge 书生中学 在线评测 算法 教师 局域网 python judge 编程教学 编程评测 习题 课堂 教育 考试 校园 learning programming',
     caption: ["机房里的编程课堂与竞赛平台", "A programming classroom on a school network"],
     intro: ["为台州市书生中学开发的 Python 3 在线评测平台。教师在校内网络中管理班级与题库，随堂练习、课后作业和校内竞赛共用同一套评测环境。", "Built for Taizhou Sunson Middle School, this Python 3 judge gives teachers a shared space for classes, problems, assignments, and contests on the school network."], highlight: 0,
     features: [
@@ -62,7 +62,7 @@ window.projectGuides = {
     ]
   },
   'canvas-helper': {
-    group: 'campus', keywords: 'canvashelper sjtu 交大助手 交大课表 提醒 待办 成绩 ddl 录播 课程 android windows 校园服务 学习 课程管理 课表 schedules',
+    group: 'education', keywords: 'canvashelper sjtu 交大助手 交大课表 提醒 待办 成绩 ddl 录播 课程 android windows 校园服务 学习 课程管理 课表 校园学习 schedules',
     caption: ["课程、教务与截止时间一览", "Classes, grades, and deadlines in one place"],
     intro: ["交大学生的课程日程与学习资料分散在 Canvas 和教务系统中。这款助手把两边的信息汇集到网页、Android 和 Windows 客户端。", "SJTU students use separate systems for coursework and academic records. This companion combines both sources on the web, Android, and Windows."], highlight: 0,
     features: [
@@ -72,7 +72,7 @@ window.projectGuides = {
     ]
   },
   'zhiye': {
-    group: 'learning', keywords: 'zhiye zy ta agent 交我创 智能体 问答 课程 讲义 助教 交大 ai 课程问答 答疑 课堂 学习 校园 lecture',
+    group: 'education', keywords: 'zhiye zy ta agent 交我创 智能体 问答 课程 讲义 助教 交大 ai 课程问答 答疑 课堂 学习 校园 lecture',
     caption: ["带有讲义出处的课程问答", "Course Q&A grounded in lecture notes"],
     intro: ["面向交大师生的课程助教原型，围绕教师提供的资料解答学生在复习中遇到的问题。上海交通大学“交我创”智能体大赛参赛作品。", "A teaching assistant prototype that answers questions using materials supplied by instructors. Developed for SJTU’s Jiao Wo Chuang AI agent competition."], highlight: 2,
     features: [
@@ -82,7 +82,7 @@ window.projectGuides = {
     ]
   },
   '3820': {
-    group: 'learning', keywords: '3820agent fuzhou 福州 知识助手 战略 资料 检索 教育 数据分析 agent AI 课堂 教学 研究 知识问答 research teaching',
+    group: 'education', keywords: '3820agent fuzhou 福州 知识助手 战略 资料 检索 教育 数据分析 agent AI 课堂 教学 研究 知识问答 research teaching',
     caption: ["福州“3820”战略的历史资料与发展指标", "Fuzhou’s 3820 initiative in documents and data"],
     intro: ["围绕福州“3820”战略工程的课堂研究平台，结合政策原文、历年统计与空间分布，呈现福州的发展变化。获中国教育技术协会“AI+教育”创新应用技能大赛二等奖。", "A classroom research platform for Fuzhou’s 3820 initiative, combining policy documents, statistics, and spatial analysis. It won second prize in the China Association for Educational Technology’s AI + Education competition."], highlight: 1,
     features: [
@@ -92,7 +92,7 @@ window.projectGuides = {
     ]
   },
   'salary': {
-    group: 'campus', keywords: 'salary computing 工资 统计 津贴 教师 坐班 书生 考勤 出勤 excel xlsx tkinter 学校 教务 行政 薪酬 自动化 payroll attendance',
+    group: 'productivity', keywords: 'salary computing 工资 统计 津贴 教师 坐班 书生 考勤 出勤 excel xlsx tkinter 学校 教务 行政 薪酬 表格统计 津贴核算 自动化 payroll attendance',
     caption: ["教师坐班记录校验与津贴汇总", "Attendance checks and allowance summaries"],
     intro: ["为书生中学开发的本地桌面工具。它把分散在各班的坐班记录整理为每位教师的津贴明细，同时保留学校原有的 Excel 表格格式。", "A desktop tool for Sunson Middle School that turns classroom attendance sheets into individual teacher allowance statements using the school’s existing Excel formats."], highlight: 1,
     features: [
@@ -102,7 +102,7 @@ window.projectGuides = {
     ]
   },
   'canvas-yearly-report': {
-    group: 'campus', keywords: '年报 nianbao 年度报告 一路向上 2026 canvas sjtu 交大 学习报告 教学足迹 纪念卡 校园 yearly report 学年回顾 年度总结 学习记录',
+    group: 'creative', keywords: '年报 nianbao 年度报告 一路向上 2026 canvas sjtu 交大 学习报告 教学足迹 纪念卡 校园 yearly report 学年回顾 年度总结 学习记录 海报设计 校园叙事 教育 成长回顾 互动年报',
     caption: ["一段校园旅程，一年的教学与学习足迹", "A year of learning and teaching at SJTU"],
     intro: ["「一路向上」为交大师生呈现同一年的两种视角。学生沿校园路线回望自己的学习足迹，教师则从四季更替中看到授课节奏。", "The 2026 report tells the story of one year from two perspectives. Students retrace their learning across campus, while instructors see their teaching through the seasons."], highlight: 0,
     features: [
@@ -142,7 +142,7 @@ window.projectGuides = {
     ]
   },
   'snap-solve': {
-    group: 'learning', keywords: 'snapsolve 截图 转写 解题 数学 题目 公式 deepseek markdown windows 答题 公式识别 学习 笔记 equation solver',
+    group: 'documents', keywords: 'snapsolve 截图 转写 解题 数学 题目 公式 deepseek markdown windows 答题 公式识别 公式转写 学习 学习辅助 笔记 equation solver',
     caption: ["屏幕题目的 Markdown 转写与解答", "Screen captures, Markdown, and worked solutions"],
     intro: ["面向 Windows 的题目整理工具，把屏幕上的题干和公式转成可编辑的 Markdown，便于将原题、推导和答案一起收入复习笔记。", "A Windows study tool that turns on-screen questions and formulas into editable Markdown, keeping the problem, reasoning, and answer together in revision notes."], highlight: 0,
     features: [
@@ -152,7 +152,7 @@ window.projectGuides = {
     ]
   },
   'hello-codex': {
-    group: 'development', keywords: 'hellocodex codex 额度 启动器 定时 窗口 windows chatgpt plus 自动化 quota 开发辅助 编程工具 任务调度 定时任务 scheduling automation',
+    group: 'productivity', keywords: 'hellocodex codex 额度 启动器 定时 窗口 windows chatgpt plus 自动化 quota 开发辅助 编程工具 任务调度 定时任务 开发工具 scheduling automation',
     caption: ["随额度窗口安排的 Codex 任务", "Codex scheduling around quota windows"],
     intro: ["常驻 Windows 系统托盘的 Codex 启动器。任务可按每天的时间安排自动发送，也能保留手动确认，适合有固定工作时段的开发者。", "A Codex launcher that lives in the Windows system tray. It can dispatch scheduled tasks automatically or wait for confirmation during regular working hours."], highlight: 2,
     features: [
@@ -162,7 +162,7 @@ window.projectGuides = {
     ]
   },
   'rail': {
-    group: 'travel', keywords: 'guiji gj trajectory 轨迹 高铁 火车 火车票 铁路 车次 中转 换乘 旅行 出行 路线 12306 ticket planner tickerplanner 出行规划 车次查询 换乘规划 换乘查询 交通 出行工具 行程规划 路线规划 train transit',
+    group: 'productivity', keywords: 'guiji gj trajectory 轨迹 高铁 火车 火车票 铁路 车次 中转 换乘 旅行 出行 路线 12306 ticket planner tickerplanner 出行规划 车次查询 换乘规划 换乘查询 交通 出行工具 行程规划 路线规划 train transit',
     caption: ["途经站、直达与换乘路线规划", "Rail trips with ordered stops and transfers"],
     intro: ["一趟行程既要经过指定城市，又要赶上当天的接续列车。「轨迹」在网页和 Android 上把沿途停靠与列车时刻放在一起考虑，找出符合要求的走法。", "A rail planner for trips with stops along the way. The web and Android apps match the places a traveler wants to visit with trains that connect on the chosen day."], highlight: 1,
     features: [
@@ -182,7 +182,7 @@ window.projectGuides = {
     ]
   },
   'yunxi-gaming': {
-    group: 'racing', keywords: 'yunxi yx qqspeed QQ 飞车 车队 赛事 云曦 排行榜 作业 抽图 记分 计分 战报 游戏 赛事管理 竞速 车队管理 比赛 游戏工具 esports games',
+    group: 'games', keywords: 'yunxi yx qqspeed QQ 飞车 车队 赛事 云曦 排行榜 作业 抽图 记分 计分 战报 游戏 赛事管理 竞速 车队管理 比赛 游戏工具 esports games',
     caption: ["从入队审核到赛后战报的车队主页", "A team hub from tryouts to race reports"],
     intro: ["为 QQ 飞车手游云曦车队搭建的队伍主页。车队管理者可以统筹队员与赛事，成员也能在同一处了解训练进度和比赛结果。", "A team site for YunXi Gaming in QQ Speed Mobile. Organizers coordinate members and events, while racers follow practice and competition results."], highlight: 2,
     features: [
@@ -192,7 +192,7 @@ window.projectGuides = {
     ]
   },
   'qqspeed': {
-    group: 'racing', keywords: 'jisu cangku jskc qq speed 飞车 赛车 赛道 转盘 地图 赛事 计分 记分 garage 游戏 赛事管理 竞速 比赛 游戏工具 esports games',
+    group: 'games', keywords: 'jisu cangku jskc qq speed 飞车 赛车 赛道 转盘 地图 赛事 计分 记分 garage 游戏 赛事管理 竞速 比赛 游戏工具 esports games',
     caption: ["赛道、赛车与赛事记录的本地图鉴", "A local archive of tracks, cars, and races"],
     intro: ["为 QQ 飞车玩家设计的本地赛事工具，既能整理个人收藏，也能为朋友间的比赛提供选图和记分功能。", "A local companion for QQ Speed players. A personal collection of tracks and cars doubles as a resource for choosing courses and scoring races with friends."], highlight: 1,
     features: [
