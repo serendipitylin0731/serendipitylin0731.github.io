@@ -1,11 +1,11 @@
 // Four physical ridgelines behind an island of rock, pines and terraces.
 // All the quays, buildings and rails are placed against this same coastline.
 window.Bay && (window.Bay.coast = ctx=>{
-  const {T,scene,uniforms,random:R,pick,tint,clamp,mix,tau,rad,polar,group,Batch,small}=ctx;
-  const {sin,cos,pow,abs,max,min,PI}=Math;
+  const {T,scene,uniforms,random:R,pick,tint,clamp,mix,tau,rad,polar,Batch,small}=ctx;
+  const {sin,cos,abs,max,min,PI}=Math;
   function ridges(){
     const mountains=new T.Group();
-    const pos=[],index=[],sparse=[],colors=[];
+    const pos=[],index=[],sparse=[],colors=[],timberline=[];
     const peak=(angle,n)=>.42*sin(n*angle+.46)+.25*sin((n*2+1)*angle-1.28)+
       .16*sin((3*n+7)*angle+1.67)+.085*sin((9*n+2)*angle)+.025*cos(n*23*angle);
     // Broken, asymmetric crests in world space. More samples go along the
@@ -21,6 +21,7 @@ window.Bay && (window.Bay.coast = ctx=>{
       const distance=315+j*133;
       const start=pos.length/3;
       const rows=j===3?5:3;
+      if(j<2)timberline.push({j,start,steps,rows});
       for(let i=0;i<steps;i++) {
         const a=tau*i/steps;
         const belly=.61+.28*sin(5*a+1.63*j)+.20*sin(12*a-1.2*j);
@@ -37,23 +38,41 @@ window.Bay && (window.Bay.coast = ctx=>{
           colors.push(f,j/3,R());
           const u=i*rows+k+start,v=((i+1)%steps)*rows+k+start;
           if(k>0)index.push(u-1,u,v-1,v-1,u,v);
-          if(i%2===0&&k>0){
+          if(j===0&&k>0)sparse.push(u-1,u,v-1,v-1,u,v);
+          if(j!==0&&i%2===0&&k>0){
             const s=(i+2>=steps?0:i+2)*rows+k+start;
             sparse.push(u-1,u,s-1,s-1,u,s);
           }
         }
       }
     }
+    const reflectedCount=sparse.length;
+    // The two low crests carry small stands of fir. Root their silhouettes
+    // in interpolated survey points so they never slide when the camera
+    // rounds a headland. Keep the nearest crest intact in the light tier.
+    for(const {j,start,steps,rows} of timberline){
+      for(let i=0;i<steps;i++){
+        const a=i*tau/steps,u=3*(start+i*rows),v=3*(start+((i+1)%steps)*rows);
+        const patch=.56+.26*sin(a*17+j)+.21*cos(a*31)+.17*sin(a*58);
+        const count=Math.floor(patch*(j?3.6:5.3)+R());
+        for(let k=0;k<count;k++){
+          const t=(k+.14+.75*R())/count,h=(1.04+3.37*R())*(.39+.66*patch);
+          const w=(.178+.15*R())*h;
+          const x=mix(pos[u],pos[v],t),y=mix(pos[u+1],pos[v+1],t),z=mix(pos[u+2],pos[v+2],t);
+          const q=pos.length/3,c=R();
+          pos.push(x-w*cos(a),y-.86,z+w*sin(a),x+w*cos(a),y-.86,z-w*sin(a),
+            x-.47*sin(a),y+h,z-.47*cos(a));
+          colors.push(0,-1-j,c,0,-1-j,c,1,-1-j,c);
+          index.push(q,q+1,q+2);
+          if(!j)sparse.push(q,q+1,q+2);
+        }
+      }
+    }
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
     geo.setAttribute('heightData',new T.Float32BufferAttribute(colors,3));
-    geo.setIndex(index);
-    const compact=new T.BufferGeometry();
-    compact.setAttribute('position',geo.attributes.position);
-    compact.setAttribute('heightData',geo.attributes.heightData);
-    compact.setIndex(sparse);
-    ctx.keep(geo);
-    ctx.keep(compact);
+    const fullCount=index.length,compactCount=sparse.length;
+    geo.setIndex(index.concat(sparse));
     const material=new T.ShaderMaterial({uniforms,extensions:{derivatives:true},side:T.DoubleSide,
       vertexShader:`
         attribute vec3 heightData;
@@ -79,28 +98,56 @@ window.Bay && (window.Bay.coast = ctx=>{
         }
         void main(){
           vec3 n=normalize(cross(dFdx(world),dFdy(world)));
+          if(data.y<0.){
+            vec3 fir=mix(vec3(.094,.139,.274),vec3(.282,.433,.603),day);
+            fir+=vec3(.055,.04,.119)*(-1.-data.y)+.048*(data.z-.5)+data.x*.028;
+            gl_FragColor=vec4(fir,1.);
+            return;
+          }
           float ridge=clamp(dot(n,vec3(-.61,.61,-.51)),0.,1.);
           float high=world.y/length(world.xz);
           float longitude=atan(world.x,world.z)*(512./6.2831853);
-          vec2 p=vec2(longitude+.067*world.y,world.y);
-          float folds=vein(p*vec2(1.,.049));
-          float cut=vein(p*vec2(4.,.226)+1.44*folds);
-          float sun=smoothstep(.26,1.,.65*ridge+.39*folds+.25*(cut-.5));
-          vec3 cold=mix(vec3(.038,.098,.233),vec3(.236,.249,.549),data.y);
-          cold+=vec3(.137,.136,.196)*(.75*sun+.23*folds+.18*cut);
-          vec3 rock=mix(cold,cold*.76+vec3(.24,.331,.427),day);
-          float line=high*4.2+.33*data.x+.29*folds+.17*cut+.181*sun+.13*data.z;
-          float snow=smoothstep(.964,1.137,line)*smoothstep(.35,.99,data.y);
-          vec3 ice=mix(vec3(.437,.476,.769),vec3(.979,.735,.729),sun);
-          ice=mix(ice,vec3(.783,.859,.976)+sun*.21,day);
-          vec3 light=mix(rock,ice,snow*(.69+.28*cut));
-          float band=.73+sin(world.x*.031+world.z*.016+world.y*.06)*.139;
-          float fog=band*(1.-smoothstep(.08,.86,data.x+.21*(folds-.5)));
-          gl_FragColor=vec4(mix(light,mix(vec3(.468,.474,.781),vec3(.806,.86,.982),day),fog),1.);
+          // All the noise periods close at the meridian. Warp the smaller
+          // erosion channels around the larger folds of the rock.
+          vec2 p=vec2(longitude,world.y*.058);
+          float folds=vein(p);
+          float cut=vein(p*vec2(3.,1.94)+vec2(.77*p.y,.36)+1.96*folds);
+          bool reflected=cameraPosition.y<0.;
+          float scree=reflected?.5:vein(p*vec2(9.,4.7)+vec2(-5.*p.y,1.2)+cut*2.88+folds*1.7);
+          float sun=smoothstep(.23,.93,.57*ridge+.46*folds+.29*(cut-.49)+.17*(scree-.5));
+          vec3 cold=mix(vec3(.042,.119,.245),vec3(.226,.237,.507),data.y);
+          cold+=vec3(.139,.137,.194)*(.78*sun+.21*folds+.14*cut+.09*scree);
+          vec3 rock=mix(cold,cold*.78+vec3(.22,.319,.403),day);
+          // Snow collects on high shelves and falls in narrow gullies.
+          // Peach light grazes only the tips of the lit faces at dusk.
+          float altitude=smoothstep(.35,.99,data.y);
+          float line=3.47*high+.42*data.x+.22*folds+.22*cut+.17*scree+.126*sun+.087*data.z;
+          float cap=smoothstep(.945,1.074,line);
+          float ledge=smoothstep(.84,1.,data.x)*(.29+.71*scree);
+          float snow=max(cap,ledge)*altitude*(.85+.15*sun);
+          vec3 ice=mix(vec3(.407,.476,.745),vec3(1.,.741,.697),sun);
+          ice=mix(ice,vec3(.76,.84,.97)+sun*.236,day);
+          vec3 light=mix(rock,ice,snow*(.65+.35*cut));
+          // A second, flatter stratum of mist pools across the valleys.
+          float banks=reflected?.5:vein(vec2(longitude,world.y*.233+folds));
+          float haze=1.-smoothstep(.09,.86,data.x+.196*(folds-.5)+.076*(scree-.5));
+          float fog=haze*(.59+.205*banks+.091*sin(world.x*.031+world.z*.016+world.y*.06));
+          float ribbon=1.-smoothstep(.025,.205,abs(data.x-.326-.151*(banks-.5)));
+          fog+=.093*ribbon*smoothstep(.19,.8,banks);
+          vec3 air=mix(vec3(.485,.481,.79),vec3(.823,.876,.986),day);
+          gl_FragColor=vec4(mix(light,air,fog),1.);
         }`
     });
     const ridge=new T.Mesh(geo,material);
-    ctx.onQuality(level=>{ridge.geometry=level?compact:geo;});
+    // Both cameras share the same vertices. The water pass needs the
+    // larger folds, but individual firs are smaller than its wave ripples.
+    let compact=false;
+    ctx.onQuality(level=>{compact=!!level;});
+    ridge.onBeforeRender=(_renderer,_scene,camera)=>{
+      if(camera!==ctx.camera)geo.setDrawRange(fullCount,reflectedCount);
+      else if(compact)geo.setDrawRange(fullCount,compactCount);
+      else geo.setDrawRange(0,fullCount);
+    };
     mountains.add(ctx.stationary(ridge));scene.add(mountains);
   }
   ridges();
@@ -109,10 +156,13 @@ window.Bay && (window.Bay.coast = ctx=>{
   const angleDiff=(a,b)=>Math.atan2(sin(a-b),cos(a-b));
   const bump=(a,b,w)=>Math.exp(-((angleDiff(a,b*rad)/(w*rad))**2));
   const shore=a=>51+5*cos(a*5+.1)+3*sin(13*a)+1.83*sin(21*a)+12*bump(a,30,17)-11*bump(a,110,13)+10*bump(a,190,27);
-  function hill(a,r) {
+  function slope(a,r) {
     const level=clamp(1-r/shore(a));
     const y=26*level+5*sin(a*3+1)*level+4*level*cos(a*7)+2.27*cos(r*.16+4*a)+.99*sin(a*16+r*.32);
-    return max(1.4,2.8+y-11*bump(a,108,25)*level)*clamp(level*24);
+    // Ease the slopes into one summit. The circular gallery sits on this
+    // shelf, clear of the steep folds of the inland rock.
+    const t=clamp((r-5.8)/13);
+    return mix(28,max(1.4,2.8+y-11*bump(a,108,25)*level)*clamp(level*24),t*t*(3-2*t));
   }
   const base=new Batch(),edge=new Batch();
   const grid=[];
@@ -120,7 +170,7 @@ window.Bay && (window.Bay.coast = ctx=>{
     const a=tau*i/163,row=[];
     for(let j=0;j<=16;j++){
       const r=shore(a)*(j/16);
-      const y=j===0?28:j===16?-1.6:hill(a,r);
+      const y=j===16?-1.6:slope(a,r);
       const colour=tint(0x0e2550,0x477874,R()*.77+.1);
       row.push([polar(a,r,y),colour]);
     }
@@ -129,6 +179,21 @@ window.Bay && (window.Bay.coast = ctx=>{
   for(let i=0;i<grid.length;i++)for(let k=0;k<16;k++){
     const a=grid[i],b=grid[(i+1)%grid.length];
     base.quad(a[k][0],b[k][0],b[k+1][0],a[k+1][0],a[k][1],0,b[k][1],b[k+1][1],a[k+1][1]);
+  }
+  // Sample the two actual triangles of the terrace. An analytic height
+  // alone leaves floating trunks where the slope changes abruptly.
+  function hill(a,r) {
+    const step=tau/grid.length;
+    const i=Math.floor(a/step),t=a-i*step;
+    const left=grid[(i%grid.length+grid.length)%grid.length];
+    const right=grid[((i+1)%grid.length+grid.length)%grid.length];
+    const u=16*r*sin(step-t)/(sin(step)*shore(i*step));
+    const v=16*r*sin(t)/(sin(step)*shore((i+1)*step));
+    const k=Math.floor(u+v),f=u+v-k;
+    if(k>=16)return -1.6;
+    const br=min(f,v/(k+1)),tl=k?min(1-f,u/k):1-f;
+    return left[k][0][1]*tl+right[k][0][1]*(1-f-tl)+
+           left[k+1][0][1]*(f-br)+right[k+1][0][1]*br;
   }
   function rock(target,x,y,z,r,h,col) {
     const a=R()*tau,k=5;
@@ -166,54 +231,27 @@ window.Bay && (window.Bay.coast = ctx=>{
   }
   quay(25,75,26,72,5.8);quay(138,188,23,73,4.6);
   quay(193,242,28,81,2.1);quay(276,337,23,61,3.4);
-  // Terraces made of gabled workers' cottages. Their irregular lit windows
-  // also provide the fine points reflected between the larger landmarks.
-  const bld=new Batch(),lights=new Batch();
-  const tile=[0x336678,0x344063,0x284159,0x74506a,0x663947,0x425f72];
-  const plaster=[0xad795c,0x917989,0xad8b87,0xd2b18c,0xafa6a6,0x92647a];
-  function cottage(a,r,y,w,h,d){
-    const base=polar(a,r,y);
-    const cs=cos(a),sn=sin(a);
-    const at=(x,z,j)=>[base[0]+x*cs+z*sn,y+j,base[2]-x*sn+z*cs];
-    const wall=pick(plaster),roof=pick(tile);
-    bld.box(base[0],y+(h-3)/2,base[2],w,h+3,d,wall,a);
-    const rise=.65+R()*1.65;
-    for(const dir of [-1,1]) {
-      const v=dir*(w*.5+.19),u=d*.5+.22;
-      bld.quad(at(v,u,h),at(v,-u,h),at(0,-u,h+rise),at(0,u,h+rise),roof);
-      bld.tri(at(-w*.5,dir*d*.5,h),at(w*.5,dir*d*.5,h),at(0,dir*d*.5,h+rise),wall);
-    }
-    if(R()<.46) {
-      const [x,,z]=at(w*.21,-d*.29,0);
-      bld.box(x,y+h+.85,z,.62,2.12,.63,0x503f58,a);
-    }
-    for(let row=h-1.36;row>.04;row-=2.13){
-      for(let s=-1;s<=1;s++){
-        if(R()<.41)continue;
-        const x=w*.291*s,z=d*.5+.057;
-        const light=pick([0xffba62,0xffd381,0xe68c33,0xff9349,0xa3d5ff]);
-        lights.quad(at(x-.31,z,row),at(x+.31,z,row),at(x+.31,z,row+.82),at(x-.31,z,row+.82),light,.6+R()*.38);
-        if(R()<.23)lights.glow(at(x,z+.15,row+.44),2.83,light,.41);
-      }
-    }
-  }
-  for(let r=13;r<54;r+=7.25){
-    const count=Math.floor(tau*r/6.3);
-    for(let k=0;k<count;k++){
-      const a=tau*(k+R()*.18)/count;
-      if(R()<.19||r>ctx.radius(a)-6.7||r>shore(a)-4 || r>39&&bump(a,106,22)>.54)continue;
-      const y=hill(a,r);
-      cottage(a,r,y-.9,3.54+R()*2.38,3.3+R()*5.1,3.1+R()*2.24);
-    }
-  }
+  const plant=window.Bay.village(ctx,hill,shore);
+  ctx.reseed(367434985);
+  const shale=[0x336678,0x344063,0x284159,0x74506a,0x663947,0x425f72];
   // On the far shore only the silhouettes and a handful of lights remain.
   for(let i=0;i<180;i++){
     const a=tau*R(),r=232+32*R(),h=1.7+R()*4;
     const [x,,z]=polar(a,r);
-    rock(base,x,-1.5,z,9+7*R(),h*1.03,pick(tile));
+    rock(base,x,-1.5,z,9+7*R(),h*1.03,pick(shale));
+    // Small wooded outcrops break up the waterline beneath the taller
+    // ridges. Leave the lower skerries bare and open to the swell.
+    if(i%3===0&&h>3.5){
+      for(let j=-3;j<=3;j++){
+        const s=1.29*j+.29*sin(i+j),w=1.09+.28*cos(i*j);
+        const tip=h+1.48+.77*cos(i+7*j)+1.61*(1-abs(j)/3);
+        const p=(d,y)=>[x+d*cos(a),y,z-d*sin(a)];
+        base.tri(p(s-w,1),p(s+w,1),p(s,tip),0x193152,0,0x193152,0x467777);
+      }
+    }
     base.glow([x,h,z],4,0xffab60,.57);
   }
-  ctx.stationary(base.finish(scene),edge.finish(scene,true),bld.finish(scene),lights.finish(scene,true));
+  ctx.stationary(base.finish(scene),edge.finish(scene,true));
   // Hand-placed trees are also used around the clock and wheel.
   const trees=new Batch();
   function pine(target,x,y,z,h) {
@@ -236,12 +274,12 @@ window.Bay && (window.Bay.coast = ctx=>{
   for(let i=0;i<(small?120:197);i++){
     if(i===(small?84:134))innerGrove=trees.index.length;
     const a=R()*tau,r=R()*39+6;
-    const [x,,z]=polar(a,r);
-    pine(trees,x,hill(a,r)-.16,z,3.6+6.3*R());
+    const [x,y,z,scale]=plant(a,r,.75);
+    pine(trees,x,y-.16,z,(3.6+6.3*R())*scale);
   }
   const forest=trees.finish(scene);
   forest.layers.set(2);
   ctx.stationary(forest);
   ctx.onQuality(level=>forest.geometry.setDrawRange(0,level?innerGrove:Infinity));
-  Object.assign(ctx,{pine,rock,shore,hill});
+  Object.assign(ctx,{pine,rock,shore,hill,plant});
 });

@@ -17,34 +17,41 @@ const enabled=which=>!args.length||args.includes('--'+which);
 // H.264 is decoded natively. The ring needs short random-access intervals
 // for reverse playback. Small loops can use normal inter-frame compression.
 async function movie(target,fps,frames,sample,loop=false) {
-  // Give each landing frame extra bits. It stays on screen while reading,
-  // unlike the intermediate frames seen only for a fraction of a second.
-  const stops=names.map((_,i)=>(i*48)+','+(i*48)+',q=16').join('/');
+  // Give each landing frame extra bits. The wide opening shot also has
+  // the most fine detail. Two passes keep this allocation within budget.
+  const stops=names.map((_,i)=>[i*48,i*48,i?'b=3':'b=3.65'].join(',')).join('/');
   const overlap=loop?Math.round(fps*.625):0;
   const filter='[0:v]split[a][b];[a]trim=start_frame='+overlap+',setpts=PTS-STARTPTS[body];'+
     '[b]trim=end_frame='+overlap+',setpts=PTS-STARTPTS[head];'+
     '[body][head]xfade=transition=fade:duration='+overlap/fps+':offset='+(frames-overlap)/fps;
   const file=path.join(out,target+'.mp4');
-  const temporary=file+'.part-'+process.pid+'.mp4';
-  const ff=spawn('ffmpeg',['-y','-nostdin','-loglevel','error','-f','image2pipe',
-    '-framerate',String(fps),'-c:v','mjpeg','-i','-',
-    ...(loop?['-filter_complex_threads','2','-filter_complex',filter]:[]),
-    '-frames:v',String(frames),'-an','-c:v','libx264','-threads','3','-pix_fmt','yuv420p',
-    '-preset','slow','-crf',loop?'24':'22',
-    ...(loop?['-maxrate','296k','-bufsize','355k']:
-      ['-g','8','-bf','0','-rc-lookahead','16','-maxrate','1960k','-bufsize','2200k',
-        '-x264-params','scenecut=0:ipratio=1.55:zones='+stops]),
-    '-movflags','+faststart',temporary],{stdio:['pipe','ignore','inherit']});
-  const result=once(ff,'close');
+  const scratch=fs.mkdtempSync(path.join(out,'.sky-'));
+  const source=path.join(scratch,'frames.mjpg'),temporary=path.join(scratch,'result.mp4');
+  async function encode(pass) {
+    const ff=spawn('ffmpeg',['-y','-nostdin','-loglevel','error','-f','image2pipe',
+      '-framerate',String(fps),'-c:v','mjpeg','-i',source,
+      ...(loop?['-filter_complex_threads','2','-filter_complex',filter]:[]),
+      '-frames:v',String(frames),'-an','-c:v','libx264','-threads','3','-pix_fmt','yuv420p',
+      ...(loop?['-preset','slow','-crf','24','-maxrate','296k','-bufsize','355k']:
+        ['-preset','veryslow','-refs','4','-g','8','-bf','0','-b:v','2010k','-tune','ssim',
+          '-x264-params','scenecut=0:ipratio=1.35:zones='+stops,
+          '-pass',String(pass),'-passlogfile',path.join(scratch,'stats')]),
+      ...(pass===1?['-f','null','-']:['-movflags','+faststart',temporary])],
+      {stdio:['ignore','ignore','inherit']});
+    const [code]=await once(ff,'close');
+    if(code!==0)throw Error('ffmpeg exited with code '+code);
+  }
   try {
+    // Render only once. Reuse the same samples for both encoder passes
+    // without keeping the entire sequence in memory.
     for(let i=0;i<frames+overlap;i++){
       if(!loop&&i%48===0)console.log(target,names[i/48],i,'/',frames);
-      if(!ff.stdin.write(await sample(i)))await once(ff.stdin,'drain');
+      fs.appendFileSync(source,await sample(i));
     }
-  }finally{ff.stdin.end();}
-  const [code]=await result;
-  if(code)throw Error('ffmpeg exited with code '+code);
-  fs.renameSync(temporary,file);
+    if(!loop)await encode(1);
+    await encode(loop?0:2);
+    fs.renameSync(temporary,file);
+  }finally{fs.rmSync(scratch,{recursive:true,force:true});}
   console.log(target,fs.statSync(file).size);
 }
 

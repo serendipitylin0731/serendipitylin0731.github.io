@@ -25,7 +25,7 @@
     const portrait = matchMedia('(max-aspect-ratio: 3/4)');
     const portraitCover = matchMedia('(max-aspect-ratio: 3/5)');
     function skyAsset(name, format) {
-      return 'assets/sky/frames/' + name + '.' + format + '?v=midway-1';
+      return 'assets/sky/frames/' + name + '.' + format + '?v=highlands-1';
     }
     function poster(section, light) {
       const tall = (section === 'top' ? portraitCover : portrait).matches;
@@ -61,14 +61,15 @@
   <script src="assets/sky/three.min.js?v=world-2" defer></script>
   <script src="sky-world.js?v=midway-1" defer></script>
   <script src="sky-atmosphere.js?v=coast-1" defer></script>
-  <script src="sky-landscapes.js?v=coast-1" defer></script>
+  <script src="sky-village.js?v=highlands-1" defer></script>
+  <script src="sky-landscapes.js?v=highlands-1" defer></script>
   <script src="sky-camera.js?v=midway-1" defer></script>
   <script src="sky-town.js?v=coast-1" defer></script>
-  <script src="sky-rail.js?v=coast-1" defer></script>
+  <script src="sky-rail.js?v=highlands-1" defer></script>
   <script src="sky-harbour.js?v=midway-1" defer></script>
   <script src="sky-bandstand.js?v=midway-1" defer></script>
   <script src="sky-airship.js?v=coast-1" defer></script>
-  <script src="sky-waterfront.js?v=midway-1" defer></script>
+  <script src="sky-waterfront.js?v=highlands-1" defer></script>
   <script src="island.js?v=midway-1" defer></script>
   <script src="sky-stage.js?v=midway-1" defer></script>
 </head>

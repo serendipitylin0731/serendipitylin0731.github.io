@@ -5,7 +5,8 @@ window.Bay && (window.Bay.waterfront=ctx=>{
   const {sin,cos,PI,abs,sqrt}=Math;
   const wood=0x92563e,metal=0x34324e,brass=0xd49956,cream=0xffd787,stone=0x94858a;
   const detail=new Batch(),deck=new Batch();
-  const leaves=[],sprigs=[];
+  // Keep some foliage on every tree in the lighter rendering tier.
+  const leaves=[],sprigs=[],extraLeaves=[],extraSprigs=[];
   function tree(p,h,c){
     const foot=p,root=add(foot,[0,h*.36,0]);
     deck.rod(foot,root,h*.046,0x4e2831,5,h*.035);
@@ -18,8 +19,9 @@ window.Bay && (window.Bay.waterfront=ctx=>{
       for(let k=0;k<(small?9:16);k++) {
         const a=R()*tau,r=sqrt(R())*.75*size;
         const at=add(tip,polar(a,r,size*.71*(R()-.3)));
-        leaves.push(...at);
-        sprigs.push(size*(.53+.62*R()),R(),c,(at[1]-p[1])/h);
+        const extra=k>=(small?5:9);
+        (extra?extraLeaves:leaves).push(...at);
+        (extra?extraSprigs:sprigs).push(size*(.53+.62*R()),R(),c,(at[1]-p[1])/h);
       }
     }
   }
@@ -36,15 +38,15 @@ window.Bay && (window.Bay.waterfront=ctx=>{
     tree(add(p,polar(a*rad-1.37,1.73)),2.1+.51*R(),R());
     detail.glow(add(p,polar(a*rad,.42,1.27)),3.58,0xff873e,.66);
   }
-  let grove;
   for(let i=0;i<123;i++){
-    if(i===60)grove=leaves.length/3;
     const a=i*tau/123,r=R()*35+8;
-    tree(polar(a,r,ctx.hill(a,r)),3.45+R()*3.8,R()*.76);
+    const [x,y,z,scale]=ctx.plant(a,r,1.12);
+    tree([x,y,z],(3.45+R()*3.8)*scale,R()*.76);
   }
+  const grove=leaves.length/3;
   const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.Float32BufferAttribute(leaves,3));
-  g.setAttribute('sprig',new T.Float32BufferAttribute(sprigs,4));
+  g.setAttribute('position',new T.Float32BufferAttribute(leaves.concat(extraLeaves),3));
+  g.setAttribute('sprig',new T.Float32BufferAttribute(sprigs.concat(extraSprigs),4));
   // Each tuft is a separate crown in the tree. Vertex motion affects
   // both the sprigs and their image in the water.
   const branches=new T.Points(g,new T.ShaderMaterial({uniforms,
