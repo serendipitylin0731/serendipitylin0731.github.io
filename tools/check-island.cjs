@@ -63,8 +63,10 @@ async function tour(browser,phone){
   assert.equal(clock.time,clock.iso.slice(11,19));
   assert.ok(Math.abs(clock.seconds-(clock.now/1000+8*3600)%86400)<.1);
   const rows=page.locator('#about .aside-row');
-  assert.match(await rows.first().innerText(),phone?/Minhang, Shanghai, China/:/中国-上海-闵行/);
-  assert.match(await rows.nth(1).innerText(),/Shanghai Jiao Tong University/);
+  assert.deepEqual(await rows.locator('span').allInnerTexts(),['Location','University','Focus']);
+  assert.deepEqual(await rows.locator('strong').allInnerTexts(),[
+    'Minhang, Shanghai, China','Shanghai Jiao Tong University','CS · Tools · Education'
+  ]);
   await hit('clock');
   await visible('journey');
   const path=page.locator('.rail-strip:visible');

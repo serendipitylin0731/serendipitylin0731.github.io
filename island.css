@@ -122,7 +122,7 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 #top .mooring::before,#top .mooring::after{content:"";position:absolute;inset:18%;background:#fff0c3;clip-path:var(--star)}
 #top .mooring::after{inset:41%;background:#fff;clip-path:none;border-radius:50%;box-shadow:0 0 9px 4px #ffbb46}
 #top .recommendation-name{
-  position:relative;font-size:clamp(.93rem,1.32vw,1.32rem);line-height:1.4;max-width:none;gap:.5em;letter-spacing:.03em;
+  position:relative;font-size:calc(clamp(.93rem,1.32vw,1.32rem) * var(--copy-scale));line-height:1.4;max-width:none;gap:.5em;letter-spacing:.03em;
   text-shadow:0 1px 7px var(--shadow-ink),0 0 12px var(--shadow-ink)
 }
 #top .recommendation-name .icon{color:var(--gold)}
@@ -143,16 +143,16 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 @media(min-width:681px) and (min-height:501px) and (min-aspect-ratio:11/10){
   #top{height:calc(100dvh - var(--bar));justify-content:center}
   #top .hero-copy{margin:0 0 min(12dvh,7.25rem);padding:0;align-self:flex-start;max-width:42vw;text-align:left}
-  #top h1{font-size:clamp(4.875rem,min(10.8vw,17dvh),13.125rem);line-height:.78;letter-spacing:-.052em;margin:.19em 0 .22em -.025em}
+  #top h1{font-size:calc(clamp(4.875rem,min(10.8vw,17dvh),13.125rem) * var(--heading-scale));line-height:.78;letter-spacing:-.052em;margin:.19em 0 .22em -.025em}
   #top h1 em{display:block;padding-left:.47em;line-height:.92;position:relative;width:max-content}
   #top h1 em::after{content:"";position:absolute;left:calc(100% + .18em);top:53%;width:.16em;height:.16em;clip-path:var(--star);background:currentColor;rotate:12deg}
-  #top .identity{font-size:clamp(.91rem,1.23vw,1.38rem);max-width:41vw;line-height:1.72;text-shadow:0 1px 9px var(--shadow-ink)}
-  #top .typing-line{margin-top:1.35dvh;font-size:clamp(.78rem,1.11vw,1.16rem)}
+  #top .identity{font-size:calc(clamp(.91rem,1.23vw,1.38rem) * var(--copy-scale));max-width:41vw;line-height:1.72;text-shadow:0 1px 9px var(--shadow-ink)}
+  #top .typing-line{margin-top:1.35dvh;font-size:clamp(.78rem,1.11vw * var(--copy-scale),1.16rem * var(--copy-scale))}
   #top .hero-links{width:max-content;margin-top:clamp(14px,3.2dvh,2.125rem)}
   #top .button{font-weight:550}
 }
 @media(min-width:681px) and (max-width:1100px){
-  #top .recommendation-name{font-size:clamp(.77rem,1.47vw,.98rem)}
+  #top .recommendation-name{font-size:clamp(.77rem,1.47vw * var(--copy-scale),.98rem * var(--copy-scale))}
   html[lang=en] #top .recommendation-name{max-width:15vw;text-wrap:balance}
   #top .recommendation-heading{gap:10px}
   #top .recommendation-heading::after{width:21px}
@@ -171,7 +171,7 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   }
   #top{height:calc(100dvh - var(--bar) - var(--pager,0px));min-height:0;justify-content:flex-end}
   #top .hero-copy{margin:0 0 6.8dvh;align-self:center;text-align:center;padding:0}
-  #top h1{font-size:min(16.7vw,8.4dvh);line-height:1.02;margin:.11em 0 .22em}
+  #top h1{font-size:calc(min(16.7vw,8.4dvh) * var(--heading-scale));line-height:1.02;margin:.11em 0 .22em}
   #top .identity{max-width:none;line-height:1.52}
   #top .hero-links{margin-top:1.45dvh}
   #top .signature{font-size:clamp(.57rem,1.35dvh,.9rem)}
@@ -181,8 +181,8 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   #top .recommendation-card{--x:19vw;--y:42dvh;width:30vw;--tail:3.65dvh;padding-top:calc(var(--tail) + 6px)}
   #top .recommendation-card:nth-child(2){--x:51vw;--y:43dvh;--tail:4.9dvh}
   #top .recommendation-card:nth-child(3){--x:82vw;--y:42dvh}
-  #top .recommendation-name{font-size:clamp(.78rem,3.44vw,1.07rem);text-wrap:balance;line-height:1.25}
-  html[lang=en] #top .recommendation-name{font-size:clamp(.72rem,3.2vw,.98rem)}
+  #top .recommendation-name{font-size:clamp(.78rem,3.44vw * var(--copy-scale),1.07rem * var(--copy-scale));text-wrap:balance;line-height:1.25}
+  html[lang=en] #top .recommendation-name{font-size:clamp(.72rem,3.2vw * var(--copy-scale),.98rem * var(--copy-scale))}
   #top .recommendation-kind,#top .recommendation-card video,#top .scroll-cue{display:none}
   #top .recommendation-card::after{inset:calc(var(--tail) - 22px) -15px -18px}
   #top .hero-links{width:auto}
@@ -199,7 +199,7 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 }
 @media(max-width:680px) and (max-height:725px){
   #top .signature{display:none}
-  #top h1{font-size:min(15.7vw,8dvh)}
+  #top h1{font-size:calc(min(15.7vw,8dvh) * var(--heading-scale))}
   #top .hero-links{margin-top:.6dvh}
   #top .hero-copy{margin-bottom:max(38px,5.7dvh)}
   #top .recommendation-heading{bottom:0}
@@ -233,11 +233,11 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 }
 #projects .project-art img,#projects .glass-plate img{--notch:12px;clip-path:inherit}
 #projects .project-body{padding:0}
-#projects .project-body h4{font-size:clamp(1.65rem,min(2.8vw,4.5dvh),3.2rem);letter-spacing:-.03em}
+#projects .project-body h4{font-size:calc(clamp(1.65rem,min(2.8vw,4.5dvh),3.2rem) * var(--heading-scale));letter-spacing:-.03em}
 #projects .project-body h4 a{color:var(--paper)}
 #projects .project-link-group{gap:1.375rem}
 #projects .project-link{color:var(--gold);border-bottom:1px solid var(--rule);padding-bottom:3px;font-weight:550}
-#projects .project-body p{max-width:56ch;margin-top:1em;line-height:1.85;font-size:clamp(.97rem,min(1.19vw,1.98dvh),1.21rem)}
+#projects .project-body p{max-width:56ch;margin-top:1em;line-height:1.85;font-size:calc(clamp(.97rem,min(1.19vw,1.98dvh),1.21rem) * var(--copy-scale))}
 #projects .carousel-navigation{width:fit-content;border-top:1px solid var(--hair);padding-top:14px;margin-top:clamp(1.25rem,4.5dvh,3.5rem)}
 #projects .carousel-arrow{color:var(--gold);border-color:var(--rule)}
 #projects .carousel-dot::before{border-radius:1px;rotate:45deg;transition:rotate .4s,width .46s var(--ease),background .4s}
@@ -304,14 +304,14 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   #projects .feature-count{font-size:.68rem}
   #projects .featured-carousel .project-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:clamp(14px,2.3dvh,28px)}
   #projects .project-art{width:min(100%,54dvh);margin-inline:auto;padding:4px}
-  #projects .project-body h4{font-size:clamp(1.25rem,4.9vw,1.9rem)}
-  #projects .project-body p{font-size:clamp(.92rem,3.4vw,1.05rem);line-height:1.67;margin-top:.65em}
+  #projects .project-body h4{font-size:calc(clamp(1.25rem,4.9vw,1.9rem) * var(--heading-scale))}
+  #projects .project-body p{font-size:calc(clamp(.92rem,3.4vw,1.05rem) * var(--copy-scale));line-height:1.67;margin-top:.65em}
   #projects .project-stage{display:block;overflow:visible}
   #projects .project-preview{display:none}
   #projects .carousel-navigation{margin:12px auto 0;max-width:100%;gap:10px}
   #projects .carousel-dot{width:min(7.6vw,30px)}
   #projects .project-gateway{padding:10px 7px;gap:6px;align-items:center}
-  #projects .project-gateway strong{font-size:clamp(.97rem,4vw,1.28rem)}
+  #projects .project-gateway strong{font-size:calc(clamp(.97rem,4vw,1.28rem) * var(--copy-scale))}
 }
 
 
@@ -321,7 +321,11 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
     linear-gradient(0deg,var(--ink),var(--trace) 34%,transparent 58%)
 }
 #about .about-grid{grid-template-columns:1.48fr 1fr;gap:10%;align-items:center}
-#about .intro-copy{font-size:clamp(.95rem,min(1.22vw,1.96dvh),1.2rem);line-height:1.86}
+#about .intro-copy{font-size:calc(clamp(.95rem,min(1.22vw,1.96dvh),1.2rem) * var(--copy-scale));line-height:1.86}
+#about .intro-copy [data-lang=zh] p{text-wrap:balance}
+/* Keep the university, college and subject together when the line permits. */
+#about .intro-copy [data-lang=zh] .lead+p{word-break:keep-all;overflow-wrap:anywhere}
+#about .intro-copy [data-lang=zh] a{white-space:nowrap}
 #about .lead{font-weight:500;line-height:1.5;font-size:1.53em;letter-spacing:-.022em}
 #about .lead strong{color:var(--gold)}
 #about .about-aside{
@@ -334,14 +338,14 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   gap:.7em;line-height:1.4
 }
 #about .aside-top .status-dot{width:6px;height:6px;color:var(--gold);background:currentColor;box-shadow:0 0 8px currentColor}
-#about .aside-row{font-size:clamp(.9rem,1.1vw,1.14rem);color:var(--body)}
+#about .aside-row{font-size:calc(clamp(.9rem,1.1vw,1.14rem) * var(--copy-scale));color:var(--body)}
 #about .aside-row strong{color:var(--text)}
 #about .code-foot{font-size:.93em;color:var(--gold);border-top-style:solid}
 .departure{
   display:flex;align-items:center;color:var(--paper);gap:10px;font-weight:500;
   padding:.75rem 0;margin-bottom:.75rem;border-bottom:1px solid var(--rule)
 }
-.departure time{font:italic 600 clamp(1.75rem,min(3.23vw,6vh),3.5rem)/1 var(--display);letter-spacing:.02em;margin-right:auto;color:var(--gold);font-variant-numeric:tabular-nums}
+.departure time{font:italic 600 calc(clamp(1.75rem,min(3.23vw,6vh),3.5rem) * var(--heading-scale))/1 var(--display);letter-spacing:.02em;margin-right:auto;color:var(--gold);font-variant-numeric:tabular-nums}
 .departure span:last-child{color:var(--gold);transition:translate .4s}
 .departure:hover span:last-child{translate:4px -4px}
 @media(min-width:681px) and (min-height:501px){
@@ -360,13 +364,13 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 }
 @media(min-width:681px) and (max-width:1060px) and (min-height:501px){
   #about .about-grid{grid-template-columns:1.5fr 1fr;gap:5%}
-  #about .intro-copy{font-size:.91rem;line-height:1.71}
+  #about .intro-copy{font-size:calc(.91rem * var(--copy-scale));line-height:1.71}
   #about .aside-row{font-size:.86rem}
-  #about .departure{font-size:.91rem;gap:7px}
+  #about .departure{font-size:calc(.91rem * var(--copy-scale));gap:7px}
 }
 @media(min-width:681px) and (min-height:501px) and (max-height:730px){
-  #about .intro-copy{font-size:.92rem;line-height:1.7}
-  html[lang=en] #about .intro-copy{font-size:.9rem;line-height:1.58}
+  #about .intro-copy{font-size:calc(.92rem * var(--copy-scale));line-height:1.7}
+  html[lang=en] #about .intro-copy{font-size:calc(.9rem * var(--copy-scale));line-height:1.58}
   #about>.section-heading{margin-bottom:2.3dvh}
   #about .intro-copy p+p{margin-top:.65em}
   #about .about-aside{font-size:.88rem}
@@ -377,15 +381,14 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   #about .lead{font-size:1.27em}
   #about .intro-copy,html[lang=en] #about .intro-copy{font-size:.86rem;line-height:1.54}
   #about .departure{font-size:.82rem;gap:3px}
-  #about .departure time{font-size:1.44rem}
+  #about .departure time{font-size:calc(1.44rem * var(--heading-scale))}
 }
 @media(max-width:680px),(max-height:500px){
   #about .about-grid{display:flex;flex-direction:column;gap:22px;align-items:stretch}
   #about .about-aside{max-width:none;align-self:stretch}
-  #about .aside-row{flex-direction:row;gap:6px;font-size:.84rem;align-items:center}
-  #about .aside-row strong{text-align:right}
-  #about .intro-copy{font-size:.96rem;line-height:1.8}
-  #about .lead{font-size:1.3em}
+  #about .aside-row{font-size:.84rem}
+  #about .intro-copy{font-size:calc(.96rem * var(--copy-scale));line-height:1.8}
+  #about .lead{font-size:clamp(1.16em,5.51vw,1.3em)}
   #about .departure{margin-bottom:8px}
   .sky-shot[data-shot=about] .shot-shade{
     background:var(--rim),linear-gradient(100deg,var(--ink),transparent 58%),
@@ -421,10 +424,10 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 }
 #contact .contact-method-value{
   display:block;text-align:left;color:var(--text);line-height:1.48;
-  font-size:clamp(1.25rem,1.9vw,2.08rem);font-weight:500;letter-spacing:.01em;
+  font-size:calc(clamp(1.25rem,1.9vw,2.08rem) * var(--copy-scale));font-weight:500;letter-spacing:.01em;
   transition:color .4s,text-shadow .4s
 }
-#contact .contact-method-label{font-size:clamp(.8rem,1.04vw,1.02rem);letter-spacing:.12em;color:var(--body)}
+#contact .contact-method-label{font-size:clamp(.8rem,1.04vw * var(--copy-scale),1.02rem * var(--copy-scale));letter-spacing:.12em;color:var(--body)}
 #contact .contact-method-note{margin-top:.35em}
 #contact .receiving .contact-method-value{color:var(--gold);text-shadow:0 0 21px var(--hair)}
 .copy-signal::after{
@@ -438,13 +441,13 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 @media(max-width:1000px){#contact .contact-panel{margin-left:49%}}
 @media(min-width:681px) and (max-height:740px) and (min-height:501px){
   #contact .contact-copy{margin-bottom:1.6dvh}
-  #contact .contact-intro{font-size:.93rem;line-height:1.63;margin-top:.67em}
+  #contact .contact-intro{font-size:calc(.93rem * var(--copy-scale));line-height:1.63;margin-top:.67em}
   #contact .contact-methods li{padding-block:1.65dvh}
   #contact .contact-repos{margin-top:1.32dvh}
 }
 @media(min-width:681px) and (max-width:800px) and (min-height:501px){
-  html[lang=en] #contact .contact-copy h2{font-size:2.25rem}
-  #contact .contact-method-value{font-size:1.1rem}
+  html[lang=en] #contact .contact-copy h2{font-size:calc(2.25rem * var(--heading-scale))}
+  #contact .contact-method-value{font-size:calc(1.1rem * var(--copy-scale))}
 }
 @media(max-width:680px),(max-height:500px){
   .sky-shot[data-shot=contact] .shot-shade{
@@ -453,19 +456,19 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   }
   #contact .contact-panel{margin:0}
   #contact .contact-copy{margin:0 0 2dvh 47%}
-  #contact .contact-intro{font-size:clamp(.77rem,3.62vw,.99rem);line-height:1.58;margin-top:.6em}
+  #contact .contact-intro{font-size:clamp(.77rem,3.62vw * var(--copy-scale),.99rem * var(--copy-scale));line-height:1.58;margin-top:.6em}
   #contact .contact-methods{margin-left:clamp(3px,4vw,24px)}
   #contact .contact-methods li{padding:1.1dvh 0 1.1dvh 21px}
-  #contact .contact-method-value{font-size:clamp(1rem,4.94vw,1.27rem)}
+  #contact .contact-method-value{font-size:calc(clamp(1rem,4.94vw,1.27rem) * var(--copy-scale))}
   #contact .contact-method-label,#contact .contact-method-note{font-size:.8rem}
-  #contact .contact-repos{margin:1.65dvh 0 0 calc(29px + 4vw);font-size:.9rem}
+  #contact .contact-repos{margin:1.65dvh 0 0 calc(29px + 4vw);font-size:calc(.9rem * var(--copy-scale))}
   .story-page[data-page=contact] .story-page-content::before{flex-basis:10dvh}
   #contact .eyebrow{letter-spacing:.09em}
 }
 @media(max-width:680px) and (max-height:680px){
   #contact .contact-methods li{padding-block:.8dvh}
   #contact .contact-copy{margin-bottom:1.1dvh}
-  #contact .contact-method-value{font-size:1rem}
+  #contact .contact-method-value{font-size:calc(1rem * var(--copy-scale))}
   #contact .contact-method-label,#contact .contact-method-note{font-size:.73rem}
   #contact .contact-intro{line-height:1.44}
   #contact .contact-repos{margin-top:4px}
@@ -512,7 +515,7 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
   background:var(--gold);box-shadow:0 0 9px var(--hair)
 }
 .school-stop:nth-child(2n)::after{background:var(--accent)}
-.school-stop strong{color:var(--paper);line-height:1.42;letter-spacing:.02em;font-size:clamp(.99rem,1.24vw,1.34rem);font-weight:550}
+.school-stop strong{color:var(--paper);line-height:1.42;letter-spacing:.02em;font-size:calc(clamp(.99rem,1.24vw,1.34rem) * var(--copy-scale));font-weight:550}
 .school-stop a{color:inherit}
 .school-stop a:hover,.practice-stop:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .rail-line time{display:block;letter-spacing:.025em;font:500 clamp(.73rem,.94vw,1rem)/1.5 var(--mono)}
@@ -522,7 +525,7 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 }
 .rail-stop{
   position:relative;padding:clamp(1.5rem,4dvh,3.25rem) 10px 0;display:flex;flex-direction:column;align-items:center;
-  gap:.68em;color:var(--body);font-size:clamp(.89rem,1.1vw,1.12rem);line-height:1.6;text-wrap:balance
+  gap:.68em;color:var(--body);font-size:calc(clamp(.89rem,1.1vw,1.12rem) * var(--copy-scale));line-height:1.6;text-wrap:balance
 }
 .rail-stop::before{
   content:"";position:absolute;top:-8px;left:50%;translate:-50% -50%;rotate:45deg;border:2px solid var(--gold);
@@ -563,14 +566,14 @@ html:not(.island-live) .map-engine{display:none}
   #journey>.section-heading{height:max(93px,calc(39dvh - var(--bar)));padding-top:2dvh}
   .rail-line{--unit:158px;--early:.94}
   .rail-line [data-lang=en]{--unit:179px}
-  .school-stop strong{font-size:1rem}
+  .school-stop strong{font-size:calc(1rem * var(--copy-scale))}
   .rail-line time{font-size:.71rem}
   #journey .figure-hint,#journey .timeline-details{line-height:1.66;font-size:.82rem}
 }
 @media(min-width:681px) and (max-height:815px){
   html[lang=en] #journey .rail-line{--unit:clamp(202px,16vw,251px)}
   html[lang=en] #journey .rail-stop{font-size:.86rem;line-height:1.51;gap:.45em}
-  html[lang=en] #journey .school-stop strong{font-size:.95rem}
+  html[lang=en] #journey .school-stop strong{font-size:calc(.95rem * var(--copy-scale))}
 }
 @media(min-width:681px) and (max-height:700px){
   #journey>.section-heading{height:max(95px,calc(36dvh - var(--bar)));padding-top:1.8dvh}
@@ -615,14 +618,13 @@ html:not(.island-live) .map-engine{display:none}
   #journey .timeline-details:not([open]),#journey .figure-hint{font-size:.72rem;margin-top:5px}
 }
 @media(min-width:681px) and (min-height:501px) and (max-height:585px){
-  #main :is(#journey,#about) h2{font-size:1.88rem}
+  #main :is(#journey,#about) h2{font-size:calc(1.88rem * var(--heading-scale))}
   #about .about-grid{gap:4%;grid-template-columns:1.74fr 1fr}
   #about .intro-copy,html[lang=en] #about .intro-copy{font-size:.86rem;line-height:1.55}
   #about .intro-copy p+p{margin-top:.47em}
   #about .lead{font-size:1.17em}
   #about .eyebrow,#about>.section-heading{margin-bottom:6px}
   #about .aside-top,#about .aside-row{margin-block:.45em}
-  #about .aside-row{flex-flow:row wrap;align-items:center;gap:2px 8px}
   #about .departure{padding-block:7px;margin-bottom:7px}
   #about .code-foot{margin-top:7px;padding-top:8px}
   #journey>.section-heading{height:calc(33dvh - var(--bar))}
@@ -641,11 +643,11 @@ html:not(.island-live) .map-engine{display:none}
   #top{height:calc(100dvh - var(--bar) - var(--pager));justify-content:center}
   #top .hero-copy{align-self:flex-start;margin:0 0 32px;max-width:41vw;text-align:left;width:41vw;padding:0}
   #top .signature,#top .scroll-cue,#top .recommendation-kind,#top .recommendation-card video{display:none}
-  #top h1{font-size:min(8vw,13.6dvh);line-height:1;margin:.1em 0 .2em;white-space:nowrap}
-  #top .identity{font-size:clamp(.73rem,1.75vw,.96rem);line-height:1.53;text-wrap:balance;max-width:38vw}
+  #top h1{font-size:calc(min(8vw,13.6dvh) * var(--heading-scale));line-height:1;margin:.1em 0 .2em;white-space:nowrap}
+  #top .identity{font-size:clamp(.73rem,1.75vw * var(--copy-scale),.96rem * var(--copy-scale));line-height:1.53;text-wrap:balance;max-width:38vw}
   #top .typing-line{font-size:clamp(.61rem,1.4vw,.88rem);margin-top:.7dvh}
   #top .hero-links{width:max-content;margin-top:1.1dvh;gap:18px}
-  #top .hero-links .button{font-size:clamp(.74rem,1.64vw,.95rem);min-height:28px;padding:3px 0}
+  #top .hero-links .button{font-size:clamp(.74rem,1.64vw * var(--copy-scale),.95rem * var(--copy-scale));min-height:28px;padding:3px 0}
   #top .recommendation-heading{
     left:var(--gutter);translate:0;bottom:1dvh;justify-content:start;gap:10px;white-space:nowrap
   }
@@ -660,10 +662,9 @@ html:not(.island-live) .map-engine{display:none}
   #about>.section-heading{min-height:22dvh;justify-content:center;align-items:flex-start;max-width:49%}
   #about .about-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:7%;align-items:end}
   #about .intro-copy{font-size:.86rem;line-height:1.61}
-  #about .aside-row{flex-wrap:wrap;gap:2px 5px}
   #about .aside-row strong{font-size:.76rem}
   #about .departure{gap:4px;font-size:.78rem}
-  #about .departure time{font-size:1.43rem}
+  #about .departure time{font-size:calc(1.43rem * var(--heading-scale))}
   #journey>.section-heading{height:calc(43dvh - var(--bar));padding-top:1dvh}
   #projects>.section-heading{height:max(68px,22dvh)}
   #projects .carousel-bar{margin-bottom:15dvh}
@@ -680,9 +681,9 @@ html:not(.island-live) .map-engine{display:none}
   #contact .contact-repos{width:max-content;margin:1dvh 0 0 29px;font-size:.76rem}
   #contact .contact-methods li{padding:1dvh 0 1dvh 18px}
   #contact .contact-method-label,#contact .contact-method-note{font-size:.72rem;line-height:1.28}
-  #contact .contact-method-value{font-size:clamp(.88rem,2.1vw,1.23rem);line-height:1.37}
+  #contact .contact-method-value{font-size:calc(clamp(.88rem,2.1vw,1.23rem) * var(--copy-scale));line-height:1.37}
   #contact .contact-intro{font-size:clamp(.72rem,1.55vw,.92rem);line-height:1.35;margin-top:5px}
-  #main #contact h2{font-size:min(7dvh,2.1rem)}
+  #main #contact h2{font-size:calc(min(7dvh,2.1rem) * var(--heading-scale))}
   #contact .eyebrow{margin-bottom:4px}
   [data-page=contact] .footer-bottom{font-size:.74rem;line-height:1.28;margin-top:5px;padding-top:5px}
 }
@@ -761,17 +762,17 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #projects .story-art{grid-row:1/4}
   #projects .plate-caption{
     display:flex;gap:.875rem;align-items:center;margin-top:1.1em;
-    border-top:1px solid var(--rule);padding:1em 0;font-size:1rem;color:var(--paper);
+    border-top:1px solid var(--rule);padding:1em 0;font-size:calc(1rem * var(--copy-scale));color:var(--paper);
     text-shadow:0 0 13px var(--shadow-ink)
   }
   #projects .plate-caption small{color:var(--gold);font:.83rem/1.4 var(--mono);white-space:nowrap}
   #projects .plate-caption .icon{margin-left:auto;color:var(--gold);flex:none;transition:translate .34s}
   #projects .catalog-projector:hover .icon{translate:4px -3px}
-  #main #projects .catalog-heading h2{font-size:clamp(1.93rem,3vw,3.55rem)}
+  #main #projects .catalog-heading h2{font-size:calc(clamp(1.93rem,3vw,3.55rem) * var(--heading-scale))}
   #projects .catalog-heading{align-items:end;gap:.875rem}
   #projects .catalog-search{width:43%;padding-inline:9px 0;gap:8px}
   #projects .catalog-search input{height:2.6875rem}
-  #projects .catalog-filters button{padding:10px 6px;gap:2px 7px;font-size:.91rem}
+  #projects .catalog-filters button{padding:10px 6px;gap:2px 7px;font-size:calc(.91rem * var(--copy-scale))}
   #projects .catalog-filters small{font-size:.74rem}
   #projects .catalog-filters .icon{width:1.12em;height:1.12em}
   #projects .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -780,7 +781,7 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #projects .catalog-tile.on-display .tile-open{background:var(--gold);color:var(--base)}
   #projects .story-intro{display:contents}
   #projects :is(.story-copy,.guide-heading,.guide-grid){grid-column:1}
-  #main #projects .story-copy h2{font-size:clamp(2.2rem,3.5vw,3.9rem)}
+  #main #projects .story-copy h2{font-size:calc(clamp(2.2rem,3.5vw,3.9rem) * var(--heading-scale))}
   #projects .guide-grid{grid-template-columns:1fr;gap:0}
   #projects .guide-point{
     display:grid;grid-template-columns:clamp(7.125rem,12.5vw,10.875rem) 1fr;align-items:start;
@@ -788,8 +789,8 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
     background:linear-gradient(90deg,transparent,var(--mist) 76%,transparent)
   }
   #projects .guide-point .guide-art{grid-row:1/3;padding:0;align-self:center}
-  #projects .guide-point h4{align-self:end;font-size:clamp(1.1rem,1.36vw,1.45rem);color:var(--paper)}
-  #projects .guide-point p{margin:0;font-size:clamp(.91rem,1.06vw,1.05rem);line-height:1.68}
+  #projects .guide-point h4{align-self:end;font-size:calc(clamp(1.1rem,1.36vw,1.45rem) * var(--copy-scale));color:var(--paper)}
+  #projects .guide-point p{margin:0;font-size:calc(clamp(.91rem,1.06vw,1.05rem) * var(--copy-scale));line-height:1.68}
   #projects .guide-highlight::after{display:none}
   #projects .guide-highlight h4{color:var(--gold)}
 }
@@ -798,7 +799,7 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #projects .catalog-filters button{grid-template-columns:1fr auto;font-size:.85rem}
   #projects .catalog-filters small{grid-column:1}
   #projects .tile-meta{font-size:.74rem;gap:5px 9px}
-  #projects .tile-copy h4{font-size:1.04rem}
+  #projects .tile-copy h4{font-size:calc(1.04rem * var(--copy-scale))}
   #projects .tile-copy p{font-size:.88rem}
 }
 @media(max-width:680px),(max-height:500px){
@@ -808,7 +809,7 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #projects .catalog-filters button small{display:none}
   #projects .tile-copy p{font-size:.82rem}
   #projects .catalog-heading>div:first-child{width:55%}
-  #main #projects .catalog-heading h2{font-size:clamp(1.67rem,7vw,2.2rem)}
+  #main #projects .catalog-heading h2{font-size:calc(clamp(1.67rem,7vw,2.2rem) * var(--heading-scale))}
   #projects .story-art{max-width:min(100%,69dvh);margin:auto}
   #projects .glass-plate{padding:4px}
 }
@@ -831,14 +832,14 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #projects .story-copy{display:contents}
   #projects .story-copy .tile-meta{grid-row:1;max-width:50%;gap:5px 10px;line-height:1.42}
   #main #projects .story-copy h2{
-    grid-row:2;max-width:50%;align-self:start;line-height:1.22;font-size:clamp(1.41rem,5.75vw,2.6rem);
+    grid-row:2;max-width:50%;align-self:start;line-height:1.22;font-size:calc(clamp(1.41rem,5.75vw,2.6rem) * var(--heading-scale));
     min-height:calc(var(--over-bench) - 40px);margin:7px 0 16px;
   }
   #projects .story-copy h2 small{font-size:.66em}
   #projects .story-art{
     grid-row:3;margin:0 auto max(22px,3dvh);max-width:min(100%,60dvh)
   }
-  #projects .story-copy p{font-size:1rem;line-height:1.74}
+  #projects .story-copy p{font-size:calc(1rem * var(--copy-scale));line-height:1.74}
 }
 @media(min-width:681px) and (min-height:501px) and (max-width:980px),(min-width:681px) and (max-aspect-ratio:23/20){
   #projects .catalog-search{width:47%}
@@ -859,7 +860,7 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
     padding-block:clamp(.5rem,4dvh,1.5rem) 1rem
   }
   #top .hero-copy{width:100%;max-width:none;margin:0}
-  #top h1{font-size:clamp(1.68rem,9.35vw,3.4rem)}
+  #top h1{font-size:calc(clamp(1.68rem,9.35vw,3.4rem) * var(--heading-scale))}
   #top .identity{max-width:59%;font-size:.79rem}
   #top .identity a{white-space:normal}
   #top .typing-line{font-size:clamp(.61rem,3.35vw,.79rem);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -879,11 +880,11 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #top .mooring{left:.61rem;top:50%;width:.8rem}
   #top .recommendation-name,html[lang=en] #top .recommendation-name{font-size:.77rem;line-height:1.42}
   #about .about-grid{display:flex;align-items:stretch;gap:1.2rem}
-  #about .intro-copy{font-size:.94rem}
+  #about .intro-copy{font-size:calc(.94rem * var(--copy-scale))}
   #about>.section-heading,#journey>.section-heading,#projects>.section-heading{
     max-width:100%;min-height:0;height:auto;margin:0 0 1rem;padding:0
   }
-  #main :is(#about,#journey,#contact,#projects) h2{font-size:clamp(1.6rem,6.4vw,2rem)}
+  #main :is(#about,#journey,#contact,#projects) h2{font-size:calc(clamp(1.6rem,6.4vw,2rem) * var(--heading-scale))}
   #projects .carousel-bar{margin-bottom:1.3rem;max-width:none}
   #contact .contact-panel{display:flex;align-items:stretch;gap:.8rem}
   #contact .contact-methods,#contact .contact-repos{margin-left:6px}
@@ -896,7 +897,7 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
 }
 @media(max-height:545px) and (orientation:portrait){
   #top{padding-top:max(7rem,calc(48dvh - var(--bar)))}
-  #top h1{font-size:12.7vw}
+  #top h1{font-size:calc(12.7vw * var(--heading-scale))}
   #top .identity{max-width:none}
   #top .hero-links{justify-content:center}
   #top .recommendation-heading{bottom:auto}
@@ -907,8 +908,6 @@ html[lang=en] #main .catalog-page h2{letter-spacing:-.025em}
   #projects .carousel-bar::after{flex:0 1 1.125rem}
 }
 @media(max-width:319px){
-  #about .aside-row{flex-wrap:wrap}
-  #about .aside-row strong{margin-left:auto}
   #projects .carousel-navigation{gap:4px}
   #projects .carousel-dot{width:6.6vw}
   #contact .contact-methods{margin-left:5px}
