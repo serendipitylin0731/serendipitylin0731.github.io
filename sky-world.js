@@ -270,7 +270,7 @@
     return mesh;
   }
 
-  function make(renderer,small=false,clock=t=>36960+t) {
+  function make(renderer,small=false,clock=t=>36960+t,featureCount=7) {
     const scene=new T.Scene(), camera=new T.PerspectiveCamera(42,1,.3,1150);
     // All moving parts are updated together, once for both views.
     scene.matrixWorldAutoUpdate=false;
@@ -292,6 +292,13 @@
     function random(){return ((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);}
     const pick=list=>list[Math.floor(random()*list.length)];
     const motions=[],resources=[],details=[],levels=[];
+    // Layers 0..2 are used by the two cameras. Keep the opaque scenery
+    // separate from the moving models and transparent lights at each stop.
+    const scenery=3,actors=4;
+    function stationary(...meshes){
+      for(const mesh of meshes)mesh.layers.enable(scenery);
+      return meshes[0];
+    }
     const centre=new T.Vector3();
     // The luff is sewn to the mast. A travelling fold displaces the free
     // end of each pennant, including in the reflection camera.
@@ -321,7 +328,25 @@
         positions.needsUpdate=true;
       });
     }
-    const ctx={scene,camera,uniforms,renderer,small,move:fn=>motions.push(fn),keep:rt=>resources.push(rt),
+    // The type and controls use the very same model transforms as the
+    // renderer, including moving wheels, the airship and the signal light.
+    const landmarks=new Map();
+    function mark(name,parent,x=0,y=0,z=0){
+      landmarks.set(name,{parent,point:new T.Vector3(x,y,z),projection:{}});
+    }
+    function locate(name){
+      const marker=landmarks.get(name);
+      if(!marker)return null;
+      const {parent,point,projection}=marker;
+      centre.copy(point).applyMatrix4(parent.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+      if(centre.z>=-.3)return null;
+      projection.unit=-.5*camera.projectionMatrix.elements[5]/centre.z;
+      centre.applyMatrix4(camera.projectionMatrix);
+      projection.x=.5+.5*centre.x;
+      projection.y=.5-.5*centre.y;
+      return projection;
+    }
+    const ctx={scene,camera,uniforms,renderer,small,stationary,mark,featureCount,move:fn=>motions.push(fn),keep:rt=>resources.push(rt),
       detail:(object,range)=>details.push({object,range}),onQuality:fn=>levels.push(fn),
       random,pick,clock,pennant,reseed:value=>{seed=value;},Batch:Paint,group,T,mix,tint,rgb,clamp,polar,add,sub,lerp,rad,tau,norm,cross,pass,fog};
     const sky=window.Bay.weather(ctx);
@@ -340,6 +365,33 @@
     const rig=window.Bay.camera(ctx);
     const screen=new T.Camera();
     const output=new T.WebGLRenderTarget(1,1);
+    let saved;
+    if(renderer.capabilities.isWebGL2){
+      scene.traverse(o=>{
+        if(o.geometry&&!o.layers.isEnabled(scenery))o.layers.enable(actors);
+      });
+      // Reuse both colour and depth. A passing train can still disappear
+      // behind the masonry, and a boat hides its reflection in the water.
+      saved=new T.WebGLRenderTarget(1,1,{
+        minFilter:T.NearestFilter,magFilter:T.NearestFilter,
+        depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)
+      });
+      resources.push(saved);
+      const base=pass({land:{value:saved.texture},depth:{value:saved.depthTexture}},`
+        varying vec2 uv0;
+        uniform sampler2D land,depth;
+        void main(){
+          gl_FragDepth=texture2D(depth,uv0).r;
+          gl_FragColor=texture2D(land,uv0);
+        }`);
+      base.material.depthTest=base.material.depthWrite=true;
+      base.material.depthFunc=T.AlwaysDepth;
+      base.renderOrder=-100;
+      base.layers.set(actors);
+      scene.add(base);
+    }
+    const savedCamera=new T.Matrix4(),savedLens=new T.Matrix4();
+    let savedDay;
     // Tiny ironwork, stays and spokes are thinner than one pixel in most
     // views. Multisampling keeps them from sparkling during the turn.
     if(renderer.capabilities.isWebGL2)output.samples=Math.min(4,renderer.capabilities.maxSamples);
@@ -379,12 +431,14 @@
         float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
         gl_FragColor=vec4(col+.012*(grain-.5),1.);
       }`);
-    let w=0,h=0,budget=0;
+    let w=0,h=0,budget=0,drift=0,lastTime=0;
     const multisampling=output.samples;
     uniforms.wireFloor.value=multisampling?0:1.08;
     function quality(level){
       if(level===budget)return;
       budget=level;
+      savedDay=undefined;
+      if(!budget&&saved)saved.setSize(1,1);
       if(level)post.material.defines.SIMPLE_LIGHT=1;
       else delete post.material.defines.SIMPLE_LIGHT;
       post.material.needsUpdate=true;
@@ -392,13 +446,15 @@
       if(!level)for(const {object} of details)object.visible=true;
       const samples=level?0:multisampling;
       uniforms.wireFloor.value=samples?0:1.08;
-      if(output.samples!==samples){output.dispose();output.samples=samples;w=0;}
+      if(output.samples!==samples){output.dispose();output.samples=samples;}
+      w=0;
       sea.quality(level);
     }
     function draw(t,at,day,parallax=[0,0],options={}) {
       const {width,height}=renderer.domElement;
       if(w!==width||h!==height) {
         w=width;h=height;
+        savedDay=undefined;
         pixel.value.set(1/w,1/h);
         output.setSize(w,h);
         sea.resize(w,h);
@@ -411,7 +467,13 @@
       output.viewport.set(0,0,rw,rh);
       output.scissor.set(0,0,rw,rh);
       output.scissorTest=rw<w||rh<h;
-      rig(at,w/h,parallax,t,options);
+      // Pause only the tiny idle camera sway on the cached path. Continue
+      // from this precise pose when full quality returns, without a cut.
+      ctx.delta=Math.max(0,t-lastTime);
+      if(!budget||!saved)drift+=t-lastTime;
+      lastTime=t;
+      rig(at,w/h,parallax,drift,options);
+      ctx.visit=options.visit;
       for (const move of motions)move(t,at);
       scene.updateMatrixWorld();
       if(budget){
@@ -427,8 +489,22 @@
       sky.update(day);
       sea.reflect(camera,h);
       uniforms.height.value=rh;
+      const mask=camera.layers.mask;
+      if(saved&&budget&&options.parked&&factor===1){
+        if(savedDay!==day||!savedCamera.equals(camera.matrixWorld)||!savedLens.equals(camera.projectionMatrix)){
+          saved.setSize(w,h);
+          camera.layers.set(scenery);
+          renderer.setRenderTarget(saved);
+          renderer.render(scene,camera);
+          savedDay=day;
+          savedCamera.copy(camera.matrixWorld);
+          savedLens.copy(camera.projectionMatrix);
+        }
+        camera.layers.set(actors);
+      }
       renderer.setRenderTarget(output);
       renderer.render(scene,camera);
+      camera.layers.mask=mask;
       renderer.setRenderTarget(null);
       renderer.render(post,screen);
     }
@@ -441,7 +517,7 @@
       });
       for(const item of owned)item.dispose();
     }
-    return {draw,dispose,scene,camera,quality,project:rig.project};
+    return {draw,dispose,scene,camera,quality,locate,plan:ctx.plan,project:rig.project};
   }
   window.Bay={make};
 })();

@@ -6,6 +6,7 @@ window.Bay && (window.Bay.airship = ctx=>{
   const brass=0xc4884b,fillet=0xffca73,gilt=0xe4a253,oak=0x5e3040;
   const plate=0x1f3651,navy=0x11233f,blue=0x266580,cream=0xffe8bb,light=0xffdc97;
   const ferry=group(scene,...polar(2*rad,109,55),.211);
+  ctx.mark('airship',ferry,0,.08,9.02);
   const fabric=new Batch(),trim=new Batch(),fine=new Batch(),keel=new Batch();
   const slices=small?32:48,gores=24;
   // A section through the bowed silk panels. Nose on -X, tail on +X.
@@ -82,7 +83,13 @@ window.Bay && (window.Bay.airship = ctx=>{
     trim.rod([0,.08,s*8.23],[0,.08,s*8.89],2.98,navy,40);
     trim.hoop([0,.08,s*8.93],2.866,.105,fillet,2,48,.86);
     trim.hoop([0,.08,s*8.93],2.599,.042,fillet,2,48,.54);
-    star(trim,0,.08,s*9.01,2.21,cream,.92);
+    // The compass on the envelope turns to the chosen mooring.
+    const compass=group(ferry,0,.08,s*9.01);
+    const needle=new Batch();
+    star(needle,0,0,0,2.21,cream,.92);
+    needle.glow([0,2.12,s*.11],1.32,light,.76);
+    needle.finish(compass);
+    move(t=>{compass.rotation.z=s*((ctx.visit?.bearing||0)+sin(t*.71)*.09);});
     for(let k=0;k<24;k++){
       const a=k*tau/24;
       fine.rod([2.37*cos(a),.08+2.37*sin(a),s*9],[2.52*cos(a),.08+2.52*sin(a),s*9],.033,fillet,3,.033,.94);

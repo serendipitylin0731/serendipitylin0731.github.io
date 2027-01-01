@@ -37,6 +37,7 @@ window.Bay && (window.Bay.harbour = ctx=>{
     const place=group(scene,...polar(221*rad,73,2.1),221*rad);
     const staticParts=new Batch(),wheel=new Batch(),fair=new Batch();
     const rotor=group(place,0,15.64,0),cabs=[];
+    ctx.mark('wheel',rotor,0,0,2.86);
     const radius=13.03,count=16;
     const at=(a,r,z)=>[r*cos(a),r*sin(a),z];
     const palette=[0xee6857,0x55bbcb,0xffaf57,0xcd749f];
@@ -86,7 +87,7 @@ window.Bay && (window.Bay.harbour = ctx=>{
       cabs.push(mount);
     }
     // The hub rotates but the cabins stay level under gravity.
-    wheel.finish(rotor,true);staticParts.finish(place);
+    wheel.finish(rotor,true);ctx.stationary(staticParts.finish(place));
     const stage=group(place,-14,0,-.89);
     pavilion(fair,-14,0,-.89,5.61,7.59,claret);
     fair.post(-14,0,-.89,1.31,5,brass,10);
@@ -97,7 +98,7 @@ window.Bay && (window.Bay.harbour = ctx=>{
       if(x<20)festoon(fair,[x,4.71,5.36],[x+10,4.71,5.36],1.085,10);
     }
     for(let i=0;i<10;i++)pine(fair,(i<5?-1:1)*(14.5+6.18*R()),-.24,-10.1-4*R(),5+R()*8.12);
-    fair.finish(place);
+    ctx.stationary(fair.finish(place));
     const carousel=new Batch();
     for(let i=0;i<8;i++){
       const a=i*tau/8;
@@ -107,7 +108,7 @@ window.Bay && (window.Bay.harbour = ctx=>{
     }
     carousel.finish(stage);
     move(t=>{
-      const phi=t*.098;
+      const phi=t*.098+(ctx.visit?.fair||0)*PI*.5;
       rotor.rotation.z=phi;
       cabs.forEach((cab,k)=>cab.rotation.z=-phi+.043*sin(1.11*t+k*2.17));
       stage.rotation.y=t*.268;
@@ -130,7 +131,7 @@ window.Bay && (window.Bay.harbour = ctx=>{
       if(sin(a)>.24&&cos(a)>.06)continue;
       pine(cliffs,...polar(a,7.92,6.2),1.47+R()*3.83);
     }
-    cliffs.finish(base);
+    ctx.stationary(cliffs.finish(base));
     const porcelain=0xf5dec1;
     const band=(y,r,h,c,r1=r,lit=.16)=>b.post(0,y,0,r,h,c,28,r1,lit);
     band(6.67,4.06,.68,iron);band(7.31,3.83,.49,cream);
@@ -175,30 +176,86 @@ window.Bay && (window.Bay.harbour = ctx=>{
       b.post(4.06,4.36-k*1.54,6.71+k*2.13,.108,3.57,brass,5);
       b.glow([4.06,7.87-k*1.54,6.71+k*2.13],1.74,0xff9938,.64);
     }
-    b.finish(base);g.finish(base,true);
+    ctx.stationary(b.finish(base),g.finish(base,true));
     // Sweeping Fresnel light. A very gradual falloff keeps the return
     // shot legible when the lamp turns past the lens.
     const optics=group(base,0,31.64,0);
+    ctx.mark('lantern',optics);
     const source=new Batch();
     source.glow([0,0,2.49],16.78,0xffdb86,.49);
     source.glow([0,0,3.08],7.2,0xfff3ae,.34);
     source.finish(optics);
     const cone=new T.CylinderGeometry(.96,9.48,56,32,1,true);
     cone.rotateX(-PI/2);cone.translate(0,0,28);
-    const beam=new T.Mesh(cone,new T.ShaderMaterial({uniforms,extensions:{derivatives:true},side:T.DoubleSide,depthWrite:false,
+    const aimed={value:0};
+    const beam=new T.Mesh(cone,new T.ShaderMaterial({uniforms:{...uniforms,aimed},extensions:{derivatives:true},side:T.DoubleSide,depthWrite:false,
       transparent:true,blending:T.AdditiveBlending,
       vertexShader:`varying float w;varying vec3 ray;
         void main(){w=uv.y;ray=(modelViewMatrix*vec4(position,1.)).xyz;
           gl_Position=projectionMatrix*vec4(ray,1.);}`,
-      fragmentShader:`uniform float day;varying float w;varying vec3 ray;
+      fragmentShader:`uniform float day,aimed;varying float w;varying vec3 ray;
         void main(){
           vec3 n=normalize(cross(dFdx(ray),dFdy(ray)));
           float facing=abs(dot(n,normalize(ray)));
           float hot=pow(w,1.74)*smoothstep(0.,.67,facing)*(.155-.131*day);
+          hot+=aimed*(.15+.1*w)*smoothstep(.0,.27,w)*smoothstep(.1,.88,facing);
           gl_FragColor=vec4(1.,.745,.366,hot);
         }`}));
     optics.add(beam);
-    move(t=>{optics.rotation.y=1.07-.321*t;});
+    // A narrower band travels along the optical axis. Its plane faces the
+    // eye so the centre of the ray stays on the selected address even when
+    // the light is pointing almost straight at the camera on a phone.
+    const ribbon=new T.PlaneGeometry(1,1);
+    const strip=ribbon.attributes.position;
+    const trail=new T.Mesh(ribbon,new T.ShaderMaterial({
+      uniforms:{...uniforms,aimed},side:T.DoubleSide,depthWrite:false,
+      transparent:true,blending:T.AdditiveBlending,
+      vertexShader:`varying vec2 st;
+        void main(){st=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+      fragmentShader:`uniform float aimed,day,time;varying vec2 st;
+        void main(){
+          float x=st.x,y=abs(2.*st.y-1.);
+          float pulse=fract(x-time*.68)-.5;
+          float glint=exp(-115.*pulse*pulse);
+          float glow=.11*pow(1.-y,2.)+.11*exp(-y*21.);
+          float streak=(.59+.39*glint)*exp(-y*114.);
+          float amount=(glow+streak)*aimed*aimed*(1.-.22*day);
+          gl_FragColor=vec4(1.,.79,.405,amount);
+        }`
+    }));
+    trail.frustumCulled=false;
+    scene.add(trail);
+    // Back-project the selected address to a plane in front of the pier.
+    // This keeps the beam inside the world and the light on its receiver,
+    // even when the text wraps or the user tilts the camera.
+    const target=new T.Vector3(),lamp=new T.Vector3(),roam=new T.Quaternion();
+    const spread=new T.Vector3(),eye=new T.Vector3();
+    move((t,at)=>{
+      optics.rotation.set(0,1.07-.321*t,0);
+      const signal=ctx.visit?.signal;
+      const q=signal?Math.max(0,1-Math.abs(((at+6)%6)-5)*2):0;
+      const k=aimed.value=q*q*(3-2*q);
+      trail.visible=k>.001;
+      optics.scale.set(1,1,1);
+      if(!k)return;
+      const camera=ctx.camera;
+      optics.getWorldPosition(lamp);
+      const depth=-target.copy(lamp).applyMatrix4(camera.matrixWorldInverse).z*.57;
+      target.set(signal.x*2-1,1-2*signal.y,0).applyMatrix4(camera.projectionMatrixInverse);
+      target.multiplyScalar(-depth/target.z).applyMatrix4(camera.matrixWorld);
+      roam.copy(optics.quaternion);
+      optics.lookAt(target);
+      optics.quaternion.slerp(roam,1-k);
+      optics.scale.z=1+(target.distanceTo(lamp)/56-1)*k;
+      optics.updateWorldMatrix(true,false);
+      target.set(0,0,56).applyMatrix4(optics.matrixWorld);
+      spread.subVectors(target,lamp).cross(eye.subVectors(camera.position,lamp)).normalize();
+      for(let i=0;i<4;i++){
+        const p=i%2?target:lamp,s=(i<2?1:-1)*(i%2?2.82:.67);
+        strip.setXYZ(i,p.x+spread.x*s,p.y+spread.y*s,p.z+spread.z*s);
+      }
+      strip.needsUpdate=true;
+    });
   }
   lighthouse();
 });

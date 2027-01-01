@@ -153,6 +153,18 @@
     const picture = p => `<img data-asset="${p.id}" src="${assetPath(p.id)}" alt="" width="600" height="360">`;
     let route = '';
     let focusedCard = '';
+    let updateExhibit;
+    let scrollFrame=0;
+    document.addEventListener('DOMContentLoaded',()=>{
+      scroller()?.addEventListener('scroll',followExhibit,{passive:true});
+    },{once:true});
+    function followExhibit(){
+      if(!updateExhibit||scrollFrame)return;
+      scrollFrame=requestAnimationFrame(()=>{
+        scrollFrame=0;
+        updateExhibit?.();
+      });
+    }
 
     function filterUrl(type) {
       const {group, query, ascending} = filters[type] || {};
@@ -187,6 +199,66 @@
       const label = showHeading ? `<h3 class="catalog-group-title">${icon(key)}${localized(groups[key].name)}<span>${items.length}</span></h3>` : '';
       return `<section class="catalog-group${showHeading && items.length===1 ? ' single-project' : ''}">${label}<div class="tile-grid" data-count="${items.length}">${items.map(cardLink).join('')}</div></section>`;
     }
+    // The index and the illustrated article use the same place on the
+    // workbench. Use the actual result order, including filtered searches.
+    function mountExhibit(results,screen){
+      const title=screen.querySelector('strong');
+      const glass=screen.querySelector('.glass-plate');
+      const number=screen.querySelector('small');
+      let slides=[],current;
+      let reveal;
+      function select(tile){
+        if(tile===current)return;
+        current?.classList.remove('on-display');
+        current=tile;
+        screen.hidden=!tile;
+        if(!tile){
+          screen.removeAttribute('href');
+          delete screen.dataset.preview;
+          section.dispatchEvent(new Event('catalog:project'));
+          return;
+        }
+        const index=slides.indexOf(tile);
+        tile.classList.add('on-display');
+        screen.href=tile.getAttribute('href');
+        screen.dataset.preview=tile.dataset.project;
+        screen.dataset.position=slides.length>1?index/(slides.length-1):.5;
+        title.textContent=tile.querySelector('h4').textContent;
+        number.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        const picture=tile.querySelector('img').cloneNode(true);
+        const animate=glass.firstChild&&screen.offsetWidth&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+        reveal?.cancel();
+        glass.replaceChildren(picture);
+        if(animate&&picture.animate)reveal=picture.animate([
+          {opacity:.16,transform:'scale(.97)'},{opacity:1,transform:'none'}
+        ],{duration:320,easing:'cubic-bezier(.18,.68,.32,1)'});
+        section.dispatchEvent(new Event('catalog:project'));
+      }
+      const choose=event=>{
+        const tile=event.target.closest('.catalog-tile');
+        if(tile&&event.pointerType!=='touch'&&tile!==current)select(tile);
+      };
+      results.addEventListener('pointermove',choose);
+      results.addEventListener('focusin',choose);
+      updateExhibit=()=>{
+        if(!current||!screen.offsetWidth)return;
+        const area=scroller().getBoundingClientRect();
+        const lit=current.getBoundingClientRect();
+        if(lit.top<area.bottom-32&&lit.bottom>area.top+32)return;
+        const centre=(area.top+area.bottom)/2;
+        let closest,least=Infinity;
+        for(const slide of slides){
+          const r=slide.getBoundingClientRect();
+          const distance=Math.abs((r.top+r.bottom)/2-centre);
+          if(distance<least){closest=slide;least=distance;}
+        }
+        if(closest)select(closest);
+      };
+      return ()=>{
+        slides=[...results.querySelectorAll('.catalog-tile')];
+        select(slides[0]);
+      };
+    }
     function renderCatalog(type, params) {
       const software = type === 'software';
       const requested = params.get('group');
@@ -207,6 +279,7 @@
         </div>` : '';
       const placeholder = t('搜索名称、功能或关键词','Search projects');
       panel.innerHTML = `
+        <div class="catalog-exhibit"><div class="catalog-index">
         <div class="catalog-heading">
           <div><p class="eyebrow">${software ? '02 / SOFTWARE' : '01 / EXTENSIONS'}</p>
           <h2 id="catalog-title" tabindex="-1">${typeName(type)}</h2></div>
@@ -220,14 +293,20 @@
           <span role="status" aria-live="polite"></span>
           <button type="button" class="catalog-sort"></button>
         </div>
-        <div id="catalog-results"></div>`;
+        <div id="catalog-results"></div></div>
+        <a class="catalog-projector" hidden tabindex="-1">
+          <span class="glass-plate"></span>
+          <span class="plate-caption"><small></small><strong></strong>${icon('arrow')}</span>
+        </a></div>`;
       const search = panel.querySelector('input');
       const clear = panel.querySelector('.catalog-search button');
       const sort = panel.querySelector('.catalog-sort');
       const results = panel.querySelector('#catalog-results');
+      const display=mountExhibit(results,panel.querySelector('.catalog-projector'));
       const buttons = panel.querySelectorAll('button[data-group]');
       search.value = state.query;
       function draw(updateUrl = true) {
+        results.classList.toggle('filtered', updateUrl);
         const words = state.query.trim().split(/\s+/).map(compact).filter(Boolean);
         // Fall back to spelling corrections only when the query has no literal matches.
         const costs = entries.map(p => words.reduce((sum, word) => sum + p.matchCost(word), 0));
@@ -262,6 +341,7 @@
           results.innerHTML = Object.keys(groups).filter(k => subset(k).length)
             .map(k => groupSection(k, ordered(subset(k)), true)).join('');
         } else results.innerHTML = groupSection(state.group, ordered(visible), false);
+        display();
         if (updateUrl) {
           const hash = filterUrl(type);
           route = hash.slice(1);
@@ -313,7 +393,7 @@
               <p>${esc(localized(p.intro))}</p>
               <div class="story-actions">${links}</div>
             </div>
-            <div class="story-art">${picture(p)}</div>
+            <div class="story-art glass-plate">${picture(p)}</div>
           </div>
           ${points ? `<h3 class="guide-heading">${t('功能与设计亮点','Features & design')}</h3><div class="guide-grid">${points}</div>` : ''}
         </article>`;
@@ -322,9 +402,12 @@
       const [path, query] = target.split('?');
       const [, type, id] = path.split('/');
       const active = path.startsWith('projects/') && Object.hasOwn(sections, type);
+      const detail = active && projects.find(p => p.type === type && p.id === id);
+      section.dataset.depth = detail ? '2' : active ? '1' : '0';
       const scroll = scroller();
       const last = route;
       if (!relabel && target === last) return;
+      updateExhibit=null;
       if (scroll && !relabel && last.startsWith('projects/') && !last.split('?')[0].split('/')[2]) {
         positions.set(last, {top:scroll.scrollTop,focus:focusedCard});
       }
@@ -338,7 +421,6 @@
         document.title = homeTitle();
         return;
       }
-      const detail = projects.find(p => p.type === type && p.id === id);
       if (detail) {
         if (!last.startsWith('projects/' + type)) delete filters[type];
         renderDetail(detail);
@@ -354,8 +436,8 @@
       }
     }
     panel.addEventListener('click', event => {
-      const tile = event.target.closest('[data-project]');
-      if (tile) focusedCard = tile.dataset.project;
+      const tile = event.target.closest('[data-project],[data-preview]');
+      if (tile) focusedCard = tile.dataset.project||tile.dataset.preview;
     });
     document.addEventListener('deck:route', event => show(event.detail));
     new MutationObserver(() => {

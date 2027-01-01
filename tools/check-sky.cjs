@@ -118,13 +118,47 @@ async function checkDensity(browser){
     await page.close();
   }
 }
+
+// Count actual presentations to the canvas, not just animation callbacks.
+// A parked scene must still draw each tick. Then force the light tier and
+// compare its cached foreground occlusion to a live departure at every stop.
+async function checkRefresh(browser){
+  const page=await browser.newPage({viewport:{width:800,height:480}});
+  const now=Date.now();
+  await page.clock.install({time:new Date(now)});
+  await page.clock.pauseAt(new Date(now+1000));
+  await page.goto(homepage);
+  await page.evaluate(()=>{
+    const gl=document.querySelector('canvas.live-sky').getContext('webgl2');
+    const draw=gl.drawElements.bind(gl);
+    window.samples={frames:0,ticks:0};
+    gl.drawElements=(...args)=>{
+      if(!gl.getParameter(gl.FRAMEBUFFER_BINDING))samples.frames++;
+      draw(...args);
+    };
+    requestAnimationFrame(function count(){
+      samples.ticks++;
+      requestAnimationFrame(count);
+    });
+  });
+  await page.clock.runFor(160);
+  const {frames,ticks}=await page.evaluate(()=>samples);
+  assert.ok(ticks>=9&&frames>=ticks-1,`Only ${frames} scene frames in ${ticks} refreshes`);
+  for(let i=0;i<14;i++)await page.clock.fastForward(110);
+  assert.deepEqual(await page.evaluate(checkOrbit),[]);
+  await page.close();
+  console.log('Refresh and parked scene PASS');
+}
 (async()=>{
   const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   try{
     const args=process.argv.slice(2);
     const sizes=args.filter(arg=>arg!=='--density');
     if(!args.length)sizes.push('1366x768','390x844','1536x648');
-    if(!args.length||args.includes('--density'))await checkDensity(browser);
+    if(!args.length||args.includes('--density')){
+      await checkRefresh(browser);
+      await checkDensity(browser);
+    }
     for(const size of sizes){
       const [width,height]=size.split('x').map(Number);
       const page=await browser.newPage({viewport:{width,height},colorScheme:width<height?'light':'dark'});

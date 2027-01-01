@@ -1,7 +1,7 @@
 // Two related civic buildings. The college keeps time, the workshop makes
 // the brass sky instruments found on the airship and in the harbour.
 window.Bay && (window.Bay.town=ctx=>{
-  const {T,scene,Batch,rad,polar,group,tau,move,pine,rock,random:R,pick,tint,add}=ctx;
+  const {T,scene,Batch,rad,polar,group,tau,move,pine,rock,random:R,pick,tint,add,clamp}=ctx;
   const {sin,cos,sqrt,PI,abs}=Math;
   const slate=0x253857,blue=0x295675,green=0x426e76,mortar=0xd3a587,ivory=0xf3cda4;
   const iron=0x302f4a,bronze=0xbd7443,gold=0xf5b564,brick=0xad5c4b,wine=0x733740;
@@ -40,6 +40,7 @@ window.Bay && (window.Bay.town=ctx=>{
   }
   function clock() {
     const front=group(scene,...polar(52*rad,62.3,5.8),52*rad);
+    ctx.mark('clock',front,0,16.36,4.86);
     const b=new Batch(),g=new Batch(),carving=new Batch();
     // Red brick arcade and lantern. The off-centre wings leave clearance
     // for the railway as it rounds the east end of the quay.
@@ -102,7 +103,7 @@ window.Bay && (window.Bay.town=ctx=>{
         dial.rod(tick(2.34,.239),tick(big?1.89:2.19,.239),big?.076:.035,iron,4);
       }
       dial.glow([0,0,.42],6.48,0xff9441,.27);
-      dial.finish(holder);
+      ctx.stationary(dial.finish(holder));
       for(const [interval,l,w,z] of [[43200,1.34,.21,.31],[3600,1.98,.125,.43],[60,2.15,.065,.54]]){
         const hand=group(holder,0,0,z);
         const g=new Batch();
@@ -137,7 +138,7 @@ window.Bay && (window.Bay.town=ctx=>{
     for(const s of [-1,1]){
       for(let i=0;i<6;i++)pine(g,s*(18.31+R()*6.39),.05,-2.7-R()*10.3,6.35+R()*8.23);
     }
-    b.finish(front);g.finish(front);ctx.detail(carving.finish(front,true),122);
+    ctx.stationary(b.finish(front),g.finish(front));ctx.detail(ctx.stationary(carving.finish(front,true)),122);
   }
   clock();
 
@@ -188,9 +189,10 @@ window.Bay && (window.Bay.town=ctx=>{
         for(let j=0;j<3;j++)b.post(p-3*i,3.72+h-.54*j,z-2.14,.92,.23,mortar,10);
       }
     }
-    b.finish(base);ctx.detail(fine.finish(base,true),158);
+    ctx.stationary(b.finish(base));ctx.detail(ctx.stationary(fine.finish(base,true)),158);
     // Driven, inclined brass gimbals. All bands turn about the same centre.
     const spindle=group(base,0,21.21,0);
+    ctx.mark('workshop',spindle);
     const core=new Batch();
     core.ball(0,0,0,2.37,2.37,2.37,0xffd487,22,15,.96);
     core.glow([0,0,2.52],10.6,0xffb03b,.93);
@@ -213,11 +215,81 @@ window.Bay && (window.Bay.town=ctx=>{
       circle.finish(bearing,true);
       rings.push(bearing);
     }
-    move(t=>{
+    // Each socket on the outer brass arc corresponds to a featured
+    // project. The moving lens and the smaller gimbals share its drive.
+    const scale=new Batch(),last=Math.max(1,ctx.featureCount-1);
+    const arc=(i,r=12.86,z=.42)=>{
+      const a=(i/last-.5)*3.37;
+      return [r*sin(a),21.21+r*cos(a),z];
+    };
+    for(let i=0;i<=last*12;i++){
+      const u=i/12;
+      if(i)scale.rod(arc(u-1/12),arc(u),.077,bronze,5,.077,.54);
+      scale.rod(arc(u,12.96),arc(u,i%6===0?12.23:12.66),.046,gold,4,.046,.85);
+      if(i%12===0){
+        const [x,y,z]=arc(u);
+        scale.ball(x,y,z,.66,.66,.66,bronze,12,6,.18);
+        scale.hoop([x,y,z+.4],.54,.085,ivory,2,20,.85);
+        scale.glow([x,y,z+.79],2.12,0xffd47f,.78);
+        ctx.mark('orbit'+u,base,x,y,z+.82);
+      }
+    }
+    scale.finish(base);
+    const slider=group(base),lens=new Batch();
+    lens.hoop([0,0,0],.92,.115,gold,2,24,.95);
+    lens.ball(0,0,0,.44,.44,.44,0xfff4ce,12,6,1);
+    lens.glow([0,0,.56],5.32,0xffbc51,.94);
+    lens.finish(slider);
+    // The projector starts at the brass spindle and fans out to the
+    // actual corners of the glass. The light is in front of the roof,
+    // but still clipped by the depth of the instrument itself.
+    const shape=new T.BufferGeometry();
+    const vertices=new T.BufferAttribute(new Float32Array(9),3);
+    shape.setAttribute('position',vertices);
+    shape.setAttribute('uv',new T.Float32BufferAttribute([.5,0,0,1,1,1],2));
+    const strength={value:0};
+    const fan=new T.Mesh(shape,new T.ShaderMaterial({
+      uniforms:{...ctx.uniforms,strength},side:T.DoubleSide,depthWrite:false,
+      transparent:true,blending:T.AdditiveBlending,
+      vertexShader:`varying vec2 v;
+        void main(){v=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+      fragmentShader:`varying vec2 v;uniform float time,strength;
+        void main(){
+          float q=(v.x-.5)/max(v.y,.0001);
+          float glitter=.08*sin(q*79.-time*1.6)+.045*sin(q*253.+time*1.2);
+          float glow=.24+glitter+.8*pow(2.*abs(q),94.)+.34*pow(1.-v.y,3.);
+          gl_FragColor=vec4(1.,.74,.36,glow*strength);
+        }`
+    }));
+    fan.frustumCulled=false;
+    scene.add(fan);
+    const pt=new T.Vector3();
+    function project(at){
+      const plate=ctx.visit?.plate,cam=ctx.camera;
+      const k=Math.max(0,1-Math.abs(at-3)*8);
+      fan.visible=!!(plate&&k);
+      if(!fan.visible)return;
+      spindle.getWorldPosition(pt);
+      vertices.setXYZ(0,pt.x,pt.y,pt.z);
+      const depth=-pt.applyMatrix4(cam.matrixWorldInverse).z*.64;
+      const screen=pt.applyMatrix4(cam.projectionMatrix);
+      const reach=clamp((plate.y-.5+.5*screen.y)*11);
+      strength.value=k*reach*reach*(3.-2.*reach)*(.62+.72*ctx.visit.pulse)*(1.-.45*ctx.uniforms.day.value);
+      for(let i=1;i<=2;i++){
+        pt.set((i===1?plate.x:plate.right)*2-1,1-plate.y*2,0).applyMatrix4(cam.projectionMatrixInverse);
+        pt.multiplyScalar(-depth/pt.z).applyMatrix4(cam.matrixWorld);
+        vertices.setXYZ(i,pt.x,pt.y,pt.z);
+      }
+      vertices.needsUpdate=true;
+    }
+    move((t,at)=>{
+      project(at);
+      const feature=ctx.visit?.feature||0;
+      slider.position.set(...arc(feature,12.86,1.25));
       spindle.rotation.y=.245*sin(t*.163);
-      rings[0].rotation.set(1.29,.18,t*.34,'YXZ');
+      rings[0].rotation.set(1.29,.18,t*.34+feature*.81,'YXZ');
       rings[1].rotation.set(.656,1.13,-t*.22,'YXZ');
-      rings[2].rotation.set(.262,-.288,t*.098,'ZXY');
+      rings[2].rotation.set(.262,-.288,t*.098-feature*.42,'ZXY');
     });
   }
   workshop();

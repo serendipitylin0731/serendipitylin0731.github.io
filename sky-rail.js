@@ -36,6 +36,31 @@ window.Bay && (window.Bay.rail = ctx=>{
     return add(p,[-t[2]*side,height,t[0]*side]);
   }
   const bed=new Batch(),details=new Batch();
+  // Three lamps on the seaside parapet. Their real position, including
+  // the curve of the line, determines where the landing links start.
+  for(const [i,angle] of [-34,7,29].entries()){
+    const f=angle*rad;
+    const post=pos(f,2.35,0);
+    const head=add(post,[0,3.18,0]);
+    const finial=add(head,[0,1.36,0]);
+    bed.rod(post,head,.15,steel,6,.086);
+    bed.rod(head,finial,.44,trim,7,.25,.93);
+    bed.rod(finial,add(finial,[0,.63,0]),.56,gold,7,.036,.69);
+    const lamp=group(scene,...add(head,[0,.72,0]));
+    ctx.mark('pier'+i,lamp);
+    const halo=new Batch();
+    halo.glow([0,0,.34],7.5,0xffc268,.95);
+    halo.finish(lamp);
+    const power=lamp.children[0].geometry.attributes.lamp;
+    let lit=0;
+    move(t=>{
+      if(ctx.visit?.mooring!==i&&!lit)return;
+      lit=clamp(lit+(ctx.visit?.mooring===i?1:-1)*ctx.delta*4);
+      const a=lit*lit*(3-2*lit);
+      power.setXY(0,7.5+a*(5+1.2*sin(5*t)),.95+a*.75);
+      power.needsUpdate=true;
+    });
+  }
   const A=66,B=140,arches=7;
   // The keystones and soffits share a curved centre line with the rails.
   for(let j=0;j<arches;j++) {
@@ -104,7 +129,7 @@ window.Bay && (window.Bay.rail = ctx=>{
       details.glow(pos(a,-1.78,4.52),1.4,0xffaa62,.64);
     }
   }
-  bed.finish(scene);details.finish(scene,true);
+  ctx.stationary(bed.finish(scene),details.finish(scene,true));
 
   // Narrow cream enamel cars with a brass belt, a pantograph, glazed
   // clerestory, individual seats, step and two pairs of wheels.
@@ -160,11 +185,18 @@ window.Bay && (window.Bay.rail = ctx=>{
   const cars=[];
   for(let k=0;k<5;k++)for(let j=0;j<4;j++) {
     const car=carriage(j,k%2?navy:red);
+    if(!j)ctx.mark('train'+k,car,0,3,0);
     cars.push({car,offset:lengths[Math.floor(112*steps/360)]+L*k/5-j*8.65});
   }
+  // Reuse the very same survey points and lead car on the small route
+  // chart in the chronology, so reversing the reader reverses both.
+  ctx.plan={
+    path:points.filter((_,i)=>i%4===0).map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+' '+(p.z*.51).toFixed(2)).join('')+'Z',
+    train:cars[0].car
+  };
   move(t=>{
     for(const {car,offset} of cars) {
-      const distance=offset+5.21*t;
+      const distance=offset+5.21*t+(ctx.visit?.line||0)*46;
       const a=along(distance-2.54),b=along(distance+2.54);
       car.position.copy(a).lerp(b,.5);
       const v=b.sub(a);

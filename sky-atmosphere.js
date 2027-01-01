@@ -246,23 +246,25 @@
    }));
    water.rotation.x=-Math.PI/2;
    scene.add(water);
-   let budget=0,first=true,lighting;
+   let budget=0,reflectedAt=-Infinity,lighting;
    return {
      quality(level){budget=level;},
      resize(w,h){
        const k=Math.min(budget?.52:.68,(budget?466:small?584:936)/Math.max(w,h));
-       first=true;
+       reflectedAt=-Infinity;
        reflection.setSize(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));
      },
      reflect(camera){
-       // Reproject the previous reflection onto the *same* patch of sea.
-       // For slower devices this saves a pass every other frame. Refresh on
-       // large moves, lighting changes or a resize to avoid stale edges.
+       // Waves still move at display refresh. Reuse the projected view
+       // only while the reflected scenery has barely moved, regardless of
+       // refresh rate. Resizes, jumps and lighting changes redraw at once.
        const step=Math.hypot(camera.position.x-mirror.position.x,
          camera.position.y+mirror.position.y,camera.position.z-mirror.position.z);
-       if(!first&&budget&&step<6.4&&lighting===uniforms.day.value){first=true;return;}
+       const age=uniforms.time.value-reflectedAt;
+       if(age>0&&lighting===uniforms.day.value&&
+          (step<.08&&age<(budget?1/18:1/36)||budget&&step<3&&age<1/30))return;
        lighting=uniforms.day.value;
-       first=false;
+       reflectedAt=uniforms.time.value;
        mirror.copy(camera);
        mirror.layers.disable(1);
        if(budget)mirror.layers.disable(2);

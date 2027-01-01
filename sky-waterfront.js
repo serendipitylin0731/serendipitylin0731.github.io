@@ -141,7 +141,7 @@ window.Bay && (window.Bay.waterfront=ctx=>{
       }
     }
   }
-  deck.finish(scene);detail.finish(scene,true);
+  ctx.stationary(deck.finish(scene),detail.finish(scene,true));
 
   // One launch and two small yachts carry the eye along the seawall.
   // The wake shares their heading but stays level as the hulls roll.

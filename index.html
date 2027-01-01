@@ -25,7 +25,7 @@
     const portrait = matchMedia('(max-aspect-ratio: 3/4)');
     const portraitCover = matchMedia('(max-aspect-ratio: 3/5)');
     function skyAsset(name, format) {
-      return 'assets/sky/frames/' + name + '.' + format + '?v=harbour-3';
+      return 'assets/sky/frames/' + name + '.' + format + '?v=coast-1';
     }
     function poster(section, light) {
       const tall = (section === 'top' ? portraitCover : portrait).matches;
@@ -49,24 +49,26 @@
       document.head.append(typeface);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=harbour-3">
-  <link rel="stylesheet" href="catalog.css?v=gallery-4">
+  <link rel="stylesheet" href="style.css?v=coast-1">
+  <link rel="stylesheet" href="catalog.css?v=coast-1">
+  <link rel="stylesheet" href="island.css?v=coast-1" media="not all and (scripting: none)">
   <script src="catalog-data.js?v=gallery-4" defer></script>
-  <script src="catalog.js?v=gallery-4" defer></script>
-  <script src="script.js?v=harbour-3" defer></script>
-  <script src="scene-travel.js?v=harbour-3" defer></script>
-  <script src="page-deck.js?v=harbour-3" defer></script>
+  <script src="catalog.js?v=coast-1" defer></script>
+  <script src="script.js?v=coast-1" defer></script>
+  <script src="scene-travel.js?v=coast-1" defer></script>
+  <script src="page-deck.js?v=coast-1" defer></script>
   <script src="assets/sky/three.min.js?v=world-2" defer></script>
-  <script src="sky-world.js?v=harbour-3" defer></script>
-  <script src="sky-atmosphere.js?v=harbour-3" defer></script>
-  <script src="sky-landscapes.js?v=harbour-3" defer></script>
-  <script src="sky-camera.js?v=harbour-3" defer></script>
-  <script src="sky-town.js?v=harbour-3" defer></script>
-  <script src="sky-rail.js?v=harbour-3" defer></script>
-  <script src="sky-harbour.js?v=harbour-3" defer></script>
-  <script src="sky-airship.js?v=harbour-3" defer></script>
-  <script src="sky-waterfront.js?v=harbour-3" defer></script>
-  <script src="sky-stage.js?v=harbour-3" defer></script>
+  <script src="sky-world.js?v=coast-1" defer></script>
+  <script src="sky-atmosphere.js?v=coast-1" defer></script>
+  <script src="sky-landscapes.js?v=coast-1" defer></script>
+  <script src="sky-camera.js?v=coast-1" defer></script>
+  <script src="sky-town.js?v=coast-1" defer></script>
+  <script src="sky-rail.js?v=coast-1" defer></script>
+  <script src="sky-harbour.js?v=coast-1" defer></script>
+  <script src="sky-airship.js?v=coast-1" defer></script>
+  <script src="sky-waterfront.js?v=coast-1" defer></script>
+  <script src="island.js?v=coast-1" defer></script>
+  <script src="sky-stage.js?v=coast-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main"><span data-lang="zh">跳到正文</span><span data-lang="en">Skip to content</span></a>
@@ -148,8 +150,8 @@
 
     <section id="journey" class="section wrap" aria-labelledby="journey-title">
       <div class="section-heading"><div><p class="eyebrow">02 / JOURNEY</p><h2 id="journey-title"><span data-lang="zh">成长足迹</span><span data-lang="en">Milestones</span></h2></div></div>
-      <div class="timeline-frame" role="region" tabindex="0" aria-labelledby="journey-title" aria-describedby="timeline-hint"><object data-asset="timeline" data="assets/timeline-medals-subtle-dark.svg?v=milestones-1" type="image/svg+xml" width="2324" height="565" aria-label="成长足迹时间轴，含学习经历、竞赛获奖与开发实践。校名和项目卡片均可点击。"><img data-asset="timeline" src="assets/timeline-medals-subtle-dark.svg?v=milestones-1" alt="2013–2019 温岭市城东小学；2019–2022 台州椒江北书学校；2022–2025 台州市书生中学；2025 至今上海交通大学致远学院。竞赛节点：2023 全国中学生数学奥林匹克三等奖；2024 台州市数学、物理、信息学一等奖与化学二等奖、全国中学生物理竞赛三等奖；2025 全国大学生数学竞赛三等奖；2026 年“AI+教育”创新应用技能大赛二等奖、中国电信星辰杯高校AI算子开发挑战赛一等奖。2026 年 12 月开发书生中学在线评测平台、上海交通大学 Canvas 年度学习报告和云曦车队主页。" width="2324" height="565"></object></div>
-      <p class="figure-hint" id="timeline-hint"><span data-lang="zh">左右滑动或拖动时间轴，点击校名或项目卡片查看详情。</span><span data-lang="en">Swipe or drag to explore the timeline. Select a school or project to learn more.</span></p>
+      <div class="timeline-frame" role="region" tabindex="0" aria-labelledby="journey-title" aria-describedby="timeline-hint"><div class="rail-line"></div></div>
+      <p class="figure-hint" id="timeline-hint"><span data-lang="zh">左右滑动或拖动时间轴，点击学校或项目名称查看详情。</span><span data-lang="en">Swipe or drag to explore the timeline. Select a school or project to learn more.</span></p>
       <details class="timeline-details"><summary><span data-lang="zh">查看文字版时间轴</span><span data-lang="en">Read the timeline as text</span></summary><div data-lang="zh"><p>2013.09–2019.06 <a href="https://www.baike.com/wikiid/2820791733395514682" target="_blank" rel="noopener noreferrer">温岭市城东小学</a> · 2019.09–2022.06 <a href="https://www.beishu.xin/" target="_blank" rel="noopener noreferrer">台州椒江北书学校</a> · 2022.09–2025.06 <a href="https://baike.baidu.com/item/%E5%8F%B0%E5%B7%9E%E5%B8%82%E4%B9%A6%E7%94%9F%E4%B8%AD%E5%AD%A6/5269059" target="_blank" rel="noopener noreferrer">台州市书生中学</a> · 2025.09 至今 <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">上海交通大学</a><a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">致远学院</a>。</p><p>2023.09 全国中学生数学奥林匹克三等奖；2024.03 台州市数学、物理、信息学竞赛一等奖及化学竞赛二等奖；2024.09 全国中学生物理竞赛三等奖；2025.11 全国大学生数学竞赛三等奖；2026.10 中国教育技术协会“AI+教育”创新应用技能大赛二等奖；2026.11 中国电信星辰杯高校AI算子开发挑战赛一等奖。</p><p><strong>2026.12 · 开发实践</strong></p><ul><li><a href="https://github.com/serendipitylin0731/Sunson_Online_Judge" target="_blank" rel="noopener noreferrer">开发台州市书生中学在线评测平台（Sunson Online Judge）</a></li><li><a href="https://github.com/serendipitylin0731/Canvas_Yearly_Report_2026" target="_blank" rel="noopener noreferrer">开发上海交通大学 2026 Canvas 年度学习报告</a></li><li><a href="https://github.com/serendipitylin0731/YunXi-Gaming" target="_blank" rel="noopener noreferrer">开发并管理云曦车队主页</a></li></ul></div><div data-lang="en"><p>2013.09–2019.06 <a href="https://www.baike.com/wikiid/2820791733395514682" target="_blank" rel="noopener noreferrer">Wenling Chengdong Primary School</a> · 2019.09–2022.06 <a href="https://www.beishu.xin/" target="_blank" rel="noopener noreferrer">Taizhou Jiaojiang Beishu School</a> · 2022.09–2025.06 <a href="https://baike.baidu.com/item/%E5%8F%B0%E5%B7%9E%E5%B8%82%E4%B9%A6%E7%94%9F%E4%B8%AD%E5%AD%A6/5269059" target="_blank" rel="noopener noreferrer">Taizhou Sunson Middle School</a> · Since 2025.09 <a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Zhiyuan College</a>, <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Shanghai Jiao Tong University</a>.</p><p>2023.09 National High School Mathematics Olympiad, third prize; 2024.03 Taizhou mathematics, physics, and informatics first prizes, chemistry second prize; 2024.09 National High School Physics Competition, third prize; 2025.11 National College Mathematics Competition, third prize; 2026.10 China Association for Educational Technology “AI+Education” Innovative Application Skills Competition, second prize; 2026.11 China Telecom Xingchen Cup College AI Operator Development Challenge, first prize.</p><p><strong>2026.12 · Development projects</strong></p><ul><li><a href="https://github.com/serendipitylin0731/Sunson_Online_Judge" target="_blank" rel="noopener noreferrer">Developed Sunson Online Judge for Taizhou Sunson Middle School</a></li><li><a href="https://github.com/serendipitylin0731/Canvas_Yearly_Report_2026" target="_blank" rel="noopener noreferrer">Developed the 2026 Canvas Yearly Report for Shanghai Jiao Tong University</a></li><li><a href="https://github.com/serendipitylin0731/YunXi-Gaming" target="_blank" rel="noopener noreferrer">Built and manage the YunXi Gaming team website</a></li></ul></div></details>
     </section>
 

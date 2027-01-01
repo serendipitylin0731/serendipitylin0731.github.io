@@ -12,6 +12,8 @@
   display:flex;align-items:center
 }
 .story-page[data-page=projects]{display:flex;flex-direction:column}
+.story-page[data-page=projects].is-browsing{pointer-events:none;will-change:transform,opacity;transform-origin:50% 27%}
+.story-page.is-browsing .story-page-scroll{overflow-anchor:none}
 .catalog-nav:not([hidden])+.story-page-scroll{position:relative;flex:1;min-height:0}
 .catalog-nav{padding-block:clamp(6px,1.4dvh,16px) 6px}
 .catalog-nav:not([hidden])+.story-page-scroll #projects{padding-top:clamp(8px,1.6dvh,20px)}
@@ -75,7 +77,7 @@
 }
 .catalog-tile{
   position:relative;display:flex;flex-direction:column;
-  transition:translate .36s var(--ease),border-color .3s,box-shadow .36s
+  transition:border-color .3s,box-shadow .36s
 }
 .tile-art{aspect-ratio:5/3;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
 .tile-art img,.story-art img{width:100%;height:100%;object-fit:contain;transition:scale .55s var(--ease)}
@@ -93,10 +95,12 @@
   border-radius:50%;background:var(--solid);color:var(--text);border:1px solid var(--line);transition:background .3s,rotate .36s var(--ease),color .3s
 }
 .tile-open svg{width:18px;height:18px}
-.catalog-tile:is(:hover,:focus-visible){color:var(--text);translate:0 -4px;border-color:var(--outline);box-shadow:0 20px 55px -26px var(--shade)}
+.catalog-tile:is(:hover,:focus-visible){color:var(--text);border-color:var(--outline);box-shadow:0 20px 55px -26px var(--shade)}
+/* The artwork and arrow move inside a stationary pointer target. */
 .catalog-tile:is(:hover,:focus-visible) .tile-art img{scale:1.035}
 .catalog-tile:is(:hover,:focus-visible) .tile-open{rotate:-36deg;background:var(--gold);color:var(--base)}
-@media(min-width:981px){
+.catalog-index{container-type:inline-size;min-width:0}
+@container (min-width:981px){
   .tile-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .catalog-tile{grid-column:span 2}
   /* A pair of wide covers followed by a three-column row keeps five items balanced. */
@@ -116,7 +120,7 @@
   .tile-grid:is([data-count="2"],[data-count="4"]) .tile-meta,
   .tile-grid[data-count="5"] .catalog-tile:nth-child(-n+2) .tile-meta{padding-right:26px}
 }
-@media(min-width:681px){
+@container (min-width:681px){
   /* A filtered single result has room for a side-by-side cover and summary. */
   .catalog-group:only-child .tile-grid[data-count="1"] .catalog-tile{
     grid-column:1/-1;display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center
@@ -132,15 +136,15 @@
   .single-project .catalog-tile{grid-column:1/-1}
 }
 
-@media(min-width:360px) and (max-width:980px){
+@container (min-width:360px) and (max-width:980px){
   /* Keep groups of three balanced on a two-column screen. */
-  .tile-grid[data-count="3"] .catalog-tile:first-child{
+  .tile-grid:is([data-count="3"],[data-count="5"]) .catalog-tile:first-child{
     grid-column:1/-1;display:grid;grid-template-columns:43% minmax(0,1fr);align-items:center
   }
-  .tile-grid[data-count="3"] .catalog-tile:first-child .tile-art{margin-left:10px;border:0;border-radius:10px}
-  .tile-grid[data-count="3"] .catalog-tile:first-child .tile-copy{position:static}
-  .tile-grid[data-count="3"] .catalog-tile:first-child .tile-meta{padding-right:28px}
-  .tile-grid[data-count="3"] .catalog-tile:first-child .tile-open{bottom:auto;top:7px;right:7px;border:0;background:none}
+  .tile-grid:is([data-count="3"],[data-count="5"]) .catalog-tile:first-child .tile-art{margin-left:10px;border:0;border-radius:10px}
+  .tile-grid:is([data-count="3"],[data-count="5"]) .catalog-tile:first-child .tile-copy{position:static}
+  .tile-grid:is([data-count="3"],[data-count="5"]) .catalog-tile:first-child .tile-meta{padding-right:28px}
+  .tile-grid:is([data-count="3"],[data-count="5"]) .catalog-tile:first-child .tile-open{bottom:auto;top:7px;right:7px;border:0;background:none}
 }
 
 /* Project pages */
@@ -191,8 +195,13 @@ html[lang=en] .story-copy h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.
 .guide-point h4{font-size:clamp(1.1rem,1.38vw,1.36rem)}
 .guide-point p{color:var(--body);margin-top:10px;font-size:.96rem;line-height:1.76;text-wrap:pretty}
 @media(prefers-reduced-motion:no-preference){
-  .catalog-page:not([hidden])>.catalog-heading,.project-story,.catalog-filters{animation:appear .43s var(--ease) backwards}
-  .catalog-group{animation:appear .34s var(--ease) backwards}
+  html:not(.has-travelled) .is-active .catalog-page:not([hidden]){animation:appear .43s var(--ease) backwards}
+  /* The entire panel already moves on entry. Only animate a fresh search
+     or a sort here so a returning list never fades in twice. */
+  /* Keep the clickable rectangles still. A translated last row makes
+     mobile browsers scroll it a second time during keyboard focus. */
+  #catalog-results.filtered .catalog-group{animation:refine .32s var(--ease) backwards}
+  @keyframes refine{from{opacity:.21}to{opacity:1}}
 }
 @media(max-width:980px){
   .tile-grid,.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -217,7 +226,9 @@ html[lang=en] .story-copy h2{font-size:clamp(2.5rem,4.2vw,4.1rem);line-height:1.
   .catalog-back{font-size:.86rem;min-height:44px;gap:7px}
   .story-category{font-size:.8rem}
   /* Chapter arrows are distinct from the catalog's single parent link. */
-  .story-page.is-active:has(.catalog-nav:not([hidden]))~.deck-rail .deck-controls{display:none}
+  .deck-controls{transition:opacity .24s var(--ease),visibility .24s}
+  .story-page.is-active:has(.catalog-nav:not([hidden]))~.deck-rail .deck-controls{opacity:0;visibility:hidden}
+  .story-page.is-browsing~.deck-rail .deck-controls button{pointer-events:none}
   .catalog-heading{display:block;margin-bottom:15px}
   .catalog-heading h2,html[lang=en] .catalog-heading h2{font-size:1.85rem}
   .catalog-search{margin-top:16px;width:100%}

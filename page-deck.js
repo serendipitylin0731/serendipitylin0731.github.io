@@ -88,6 +88,7 @@
   };
   let current = indexFromHash();
   let moving = false;
+  let resumeTour;
   let pendingPage = null;
   let refreshFrame = 0;
   let refreshReset = false;
@@ -200,6 +201,15 @@
     });
   }
 
+  function finishMotion() {
+    moving=false;
+    const pending=pendingPage;
+    pendingPage=null;
+    if(pending)showPage(pending.index,pending.options);
+    else if(mobileLayout() && pages[current].sections.length>1)updateLabels();
+    if(!moving)resumeTour?.();
+  }
+
   function moveTogether(from, leaving, entering, complete, offset=null, origin) {
     const to = root.dataset.view;
     root.classList.add('has-travelled');
@@ -213,12 +223,8 @@
       from, to, leaving, entering, offset, origin,
       done(){
         main.classList.remove('deck-travelling');
-        moving=false;
         complete?.();
-        const pending=pendingPage;
-        pendingPage=null;
-        if(pending)showPage(pending.index,pending.options);
-        else if(mobileLayout() && pages[current].sections.length>1)updateLabels();
+        finishMotion();
       }
     });
   }
@@ -276,6 +282,58 @@
     else history.replaceState(null, '', url);
   }
 
+  // Catalog levels share the projects scroller. Save the overview before
+  // hiding it, independently of the filtered lists saved by catalog.js.
+  function browseProjects(page, target, options) {
+    const section=page.sections[0];
+    const from=Number(section.dataset.depth)||0;
+    const to=isCatalog(target)?(target.split('?')[0].split('/')[2]?2:1):0;
+    if(!from&&!to)return false;
+    if(!from){
+      const link=options.link||document.activeElement;
+      page.overview={top:page.scroller.scrollTop,link:section.contains(link)?link:null};
+    }
+    function commit(){
+      document.dispatchEvent(new CustomEvent('deck:route',{detail:target}));
+      measurePage(page);
+      if(!to){
+        const saved=page.overview;
+        page.scroller.scrollTo({top:saved?.top||0,behavior:'instant'});
+        if(target==='skills')document.getElementById('project-tab-skills')?.click();
+        else {
+          // A rotation or language change can move a gateway off screen.
+          // Keep the exact previous scroll position if it is still visible.
+          const link=saved?.link;
+          if(link){
+            const row=link.getBoundingClientRect(),view=page.scroller.getBoundingClientRect();
+            if(row.bottom<=view.top||row.top>=view.bottom)
+              link.scrollIntoView({block:'center',behavior:'instant'});
+          }
+          (link||page.scroller).focus({preventScroll:true});
+        }
+        page.overview=null;
+      }
+      updateLabels();
+    }
+    writeHash(target,options.history||'none');
+    if(from===to || motionPreference.matches || document.hidden || !window.sceneTravel?.browse || !page.panel.animate){
+      commit();
+      return true;
+    }
+    moving=true;
+    root.classList.add('has-travelled');
+    page.panel.classList.add('is-browsing');
+    window.sceneTravel.browse({
+      panel:page.panel,from,to,commit,
+      done(){
+        page.panel.classList.remove('is-browsing');
+        resetBoundaryProgress();
+        finishMotion();
+      }
+    });
+    return true;
+  }
+
   function showPage(index, options = {}) {
     if (index < 0 || index >= pages.length) return;
     if (moving) {
@@ -286,6 +344,7 @@
     resetBoundaryProgress();
     // Resolve the nested project page before measuring the destination.
     if (destination.id === 'projects') {
+      if(index===current&&browseProjects(destination,options.target||destination.id,options))return;
       document.dispatchEvent(new CustomEvent('deck:route', { detail: options.target || destination.id }));
     }
     if (options.target === 'skills') document.getElementById('project-tab-skills')?.click();
@@ -323,6 +382,7 @@
       outgoing.panel.classList.remove('is-leaving');
       // Leave the open catalog and scroll position intact until the last frame.
       if (outgoing.id==='projects') {
+        outgoing.overview=null;
         document.dispatchEvent(new CustomEvent('deck:route',{detail:destination.id}));
       }
     },null,origin);
@@ -436,44 +496,25 @@
     }
   }
 
-  function startTouch(event, object = null) {
+  function startTouch(event) {
     if (event.touches.length !== 1) return;
     initialAnchorPending = false;
-    if(moving)return;
-    const point = event.touches[0];
-    const timeline = object && object.closest('.timeline-frame');
-    const source = object || event.target;
+    if (moving) return;
+    const point = event.touches[0], source = event.target;
     const locked = Boolean(source && source.closest && source.closest('.project-carousel, .timeline-frame, .project-tabs, .beyond-tabs, .main-nav'));
-    touch = { x: object ? point.screenX : point.clientX, y: object ? point.screenY : point.clientY, object, timeline, locked,
-      readingStart: atReadingEdge(-1), readingEnd: atReadingEdge(1), pageTop: pages[current].scroller.scrollTop, left: timeline ? timeline.scrollLeft : 0 };
-  }
-
-  function moveEmbeddedTouch(event) {
-    if (!touch || !touch.object || event.touches.length !== 1) return;
-    const dx = event.touches[0].screenX - touch.x;
-    const dy = event.touches[0].screenY - touch.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
-    touch.axis ??= Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
-    if (touch.axis === 'y') {
-      event.preventDefault();
-      if (mobileLayout()) pages[current].scroller.scrollTop = touch.pageTop - dy;
-    } else if (touch.timeline) {
-      event.preventDefault();
-      touch.timeline.scrollLeft = touch.left - dx;
-    }
+    touch = { x:point.clientX, y:point.clientY, locked,
+      readingStart: atReadingEdge(-1), readingEnd: atReadingEdge(1) };
   }
 
   function endTouch(event) {
     if (!touch || !event.changedTouches.length) return;
     const point = event.changedTouches[0];
-    const dx = (touch.object ? point.screenX : point.clientX) - touch.x;
-    const dy = (touch.object ? point.screenY : point.clientY) - touch.y;
-    const timelineSwipe = touch.timeline && touch.axis === 'x';
+    const dx = point.clientX - touch.x;
+    const dy = point.clientY - touch.y;
     const locked = touch.locked;
     const startedAtTop = touch.readingStart;
     const startedAtBottom = touch.readingEnd;
     touch = null;
-    if (timelineSwipe) return;
     if (verticalReader(pages[current]) && Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.35) {
       const direction = dy < 0 ? 1 : -1;
       if (direction < 0 ? startedAtTop : startedAtBottom) pushReadingEdge(direction, Math.abs(dy));
@@ -512,7 +553,7 @@
       frame = requestAnimationFrame(step);
       const elapsed = Math.min(50, Math.max(0, now - lastTime));
       lastTime = now;
-      const interacting = touch?.timeline === timeline || timeline.matches(':focus-within') ||
+      const interacting = timeline.matches(':active, :focus-visible, :has(:focus-visible)') ||
         (mouseHover.matches && timeline.matches(':hover'));
       if (interacting) {
         resumeAt = Math.max(resumeAt, now + 1000);
@@ -526,7 +567,7 @@
       if (left >= limit) direction = -1;
       const remaining = direction > 0 ? limit - left : left;
       const ramp = Math.min(1, (now - resumeAt) / 550, Math.max(.35, remaining / 20));
-      remainder += elapsed * .022 * ramp;
+      remainder += elapsed * (root.classList.contains('tour-playing') ? .078 : .022) * ramp;
       const distance = Math.floor(remainder);
       if (!distance) return;
       remainder -= distance;
@@ -566,48 +607,26 @@
     }, { passive: true });
   }
 
-  let pauseTour;
-  function bindEmbeddedDocument(object) {
-    let embedded;
-    try { embedded = object.contentDocument; } catch (error) { return; }
-    if (!embedded || !embedded.documentElement || embedded.documentElement.dataset.deckBound === 'true') return;
-    embedded.documentElement.dataset.deckBound = 'true';
-    // Events inside the interactive timeline belong to a separate document.
-    for (const type of ['pointerdown','wheel','keydown']) {
-      embedded.addEventListener(type,event=>pauseTour?.(event),{capture:true,passive:true});
-    }
-    const timeline = object.closest('.timeline-frame');
-    if (timeline) {
-      embedded.documentElement.style.touchAction = 'none';
-      let drag;
-      embedded.addEventListener('pointerdown', event => {
-        if (event.pointerType !== 'mouse' || event.button !== 0 || timeline.scrollWidth <= timeline.clientWidth) return;
-        drag = { x: event.screenX, left: timeline.scrollLeft, moved: false };
-      });
-      embedded.addEventListener('pointermove', event => {
-        if (!drag || event.pointerType !== 'mouse') return;
-        if (!event.buttons) { drag = null; return; }
-        const delta = event.screenX - drag.x;
-        if (!drag.moved && Math.abs(delta) < 6) return;
-        if (!drag.moved) embedded.documentElement.setPointerCapture(event.pointerId);
-        drag.moved = true;
-        timeline.scrollLeft = drag.left - delta;
-      });
-      embedded.addEventListener('pointerup', () => { drag = null; });
-      embedded.addEventListener('pointercancel', () => { drag = null; });
-      embedded.addEventListener('dragstart', event => { if (drag) event.preventDefault(); });
-    }
-    embedded.addEventListener('wheel', event => {
-      if (timeline && scrollTimeline(timeline, event)) return;
-      if (verticalReader(pages[current]) && !event.ctrlKey && !event.metaKey && !event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        if (atReadingEdge(Math.sign(event.deltaY))) handleWheel(event);
-        else { event.preventDefault(); pages[current].scroller.scrollBy({ top: event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pages[current].scroller.clientHeight : 1), behavior: 'auto' }); }
-      } else handleWheel(event);
-    }, { passive: false });
-    embedded.addEventListener('touchstart', event => startTouch(event, object), { passive: true });
-    embedded.addEventListener('touchmove', moveEmbeddedTouch, { passive: false });
-    embedded.addEventListener('touchend', endTouch, { passive: true });
-    embedded.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+  function bindTimelineDrag(timeline) {
+    let drag;
+    timeline.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      // The native scrollbar owns its gutter.
+      if (event.clientY >= timeline.getBoundingClientRect().top + timeline.clientHeight) return;
+      drag = { x:event.clientX, left:timeline.scrollLeft };
+    });
+    timeline.addEventListener('pointermove', event => {
+      if (!drag || !event.buttons) { drag = null; return; }
+      const delta = event.clientX - drag.x;
+      if (!timeline.hasPointerCapture(event.pointerId)) {
+        if (Math.abs(delta) < 5) return;
+        timeline.setPointerCapture(event.pointerId);
+      }
+      timeline.scrollLeft = drag.left - delta;
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture'])
+      timeline.addEventListener(event, () => { drag = null; });
+    timeline.addEventListener('dragstart',event=>event.preventDefault());
   }
 
   pages.forEach((page, index) => {
@@ -671,11 +690,8 @@
     if (document.readyState === 'complete') afterLoad();
     else window.addEventListener('load', afterLoad, { once: true });
   }
-  document.querySelectorAll('object[data-asset]').forEach(object => {
-    object.addEventListener('load', () => { bindEmbeddedDocument(object); scheduleRefresh(); });
-    bindEmbeddedDocument(object);
-  });
   document.querySelectorAll('.timeline-frame').forEach(timeline => {
+    bindTimelineDrag(timeline);
     setupTimelineMotion(timeline);
     timeline.addEventListener('wheel', event => scrollTimeline(timeline, event), { passive: false });
     timeline.addEventListener('keydown', event => {
@@ -730,15 +746,24 @@
     const index = id === 'main' ? 0 : indexForTarget(id);
     if (index < 0) return;
     event.preventDefault();
-    showPage(index, { history: 'push', reset: true, focus: id === 'main', target: id === 'main' ? undefined : id });
+    showPage(index, { history: 'push', reset: true, focus: id === 'main', target: id === 'main' ? undefined : id, link });
   });
   previous.addEventListener('click', () => showPage(current - 1, { history: 'push' }));
   next.addEventListener('click', () => showPage(current + 1, { history: 'push' }));
   readerPrevious.addEventListener('click', () => !moving && readPage(pages[current], pages[current].readIndex - 1));
   readerNext.addEventListener('click', () => !moving && readPage(pages[current], pages[current].readIndex + 1));
   const restoreHash = () => showPage(indexFromHash(), { history: 'none', reset: true, target: hashTarget() });
-  window.addEventListener('popstate', restoreHash);
-  window.addEventListener('hashchange', restoreHash);
+  // A single Back can send both events. A second restore would reset the
+  // saved gallery position after the first, even with motion reduced.
+  let restoredURL;
+  window.addEventListener('popstate', () => {
+    restoredURL=location.href;
+    restoreHash();
+  });
+  window.addEventListener('hashchange', event => {
+    if(event.newURL!==restoredURL && event.newURL===location.href)restoreHash();
+    restoredURL=null;
+  });
   window.addEventListener('keydown', event => {
     if (readingProjectList(pages[current])) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -770,7 +795,7 @@
     document.querySelector('.header-actions').prepend(tour);
     const progress = tour.querySelector('circle:last-of-type');
     const stops = sections.map(section => section.id);
-    let playing = !motionPreference.matches, clock;
+    let playing = !motionPreference.matches, clock, turn;
     function label() {
       const text = playing ? ['暂停自动导览','Pause tour'] : ['播放自动导览','Play tour'];
       tour.title = text[english() ? 1 : 0];
@@ -781,9 +806,17 @@
     function schedule() {
       label();
       clock?.cancel();
-      if (!playing || document.hidden) return;
+      clearTimeout(turn);
+      root.classList.toggle('tour-playing',playing);
+      // Give each scene time to demonstrate its own interaction. Travel
+      // time depends on the distance and is separate from reading time.
+      if (!playing || document.hidden || moving) return;
       const here = root.dataset.view;
-      const duration = here === 'top' ? 3300 : here === 'projects' ? 6200 : 5300;
+      const dwell={top:3500,about:3300,journey:5600,projects:5200,beyond:5300,contact:7200};
+      const duration = dwell[here] || 3600;
+      if (here==='beyond')turn=setTimeout(()=>{
+        document.querySelector('.beyond-tab[aria-selected="false"]')?.click();
+      },2220);
       clock = progress.animate([{strokeDashoffset:1},{strokeDashoffset:0}],duration);
       clock.onfinish = () => {
         if (!playing || document.hidden) return;
@@ -793,7 +826,8 @@
         schedule();
       };
     }
-    pauseTour = event => {
+    resumeTour=()=>{if(playing)schedule();};
+    const pauseTour = event => {
       if (!playing) return;
       const toggleKey=event.type==='keydown' && ['Enter',' '].includes(event.key);
       if ((event.type==='pointerdown' || toggleKey) && tour.contains(event.target)) return;

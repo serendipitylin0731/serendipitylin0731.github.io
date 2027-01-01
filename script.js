@@ -17,17 +17,14 @@
   function currentLang() { return root.lang === 'en' ? 'en' : 'zh'; }
   function currentTheme() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
   function assetPath(key) {
-    const english = currentLang() === 'en' ? '-en' : '';
-    if (key === 'timeline') return `assets/timeline-medals-subtle${english}-${currentTheme()}.svg?v=milestones-1`;
     if (key === 'skills') return `assets/skills-${currentTheme()}.svg?v=sky-1`;
     const version = ['canvas-yearly-report', 'apk-preview', 'midnight-trace'].includes(key) ? 'milestones-1' : 'sky-1';
     return `assets/projects/${key}-visual-${currentTheme()}.svg?v=${version}`;
   }
   function updateAssets() {
-    document.querySelectorAll('[data-asset]').forEach(el => {
+    document.querySelectorAll('img[data-asset]').forEach(el => {
       const path = assetPath(el.dataset.asset);
-      const attribute = el.tagName === 'OBJECT' ? 'data' : 'src';
-      if (el.getAttribute(attribute) !== path) el.setAttribute(attribute, path);
+      if (el.getAttribute('src') !== path) el.setAttribute('src', path);
     });
     // Prepare images in hidden sections as well, so a page or card switch is ready to paint.
     document.querySelectorAll('img').forEach(image => {
@@ -53,7 +50,6 @@
     document.querySelector('meta[name="theme-color"]').content = currentTheme() === 'dark' ? '#06132c' : '#edf5ff';
     updateAssets();
     const alts = en ? {
-      timeline: 'Education, awards, and development projects since 2013. School names and project cards are links.',
       rail: 'Trajectory: illustrated Web and Android railway route planner',
       'cp-tester': 'CP Tester: code editor and three passing test results',
       codex: 'Codex Quota Rings: five-hour and seven-day quota rings and status cards',
@@ -80,7 +76,6 @@
       documents: 'Documents: illustrated archive of presentations, posters, and research notes',
       skills: 'Icons for the programming languages and development tools listed below'
     } : {
-      timeline: '2013 年至今的学习经历、竞赛获奖与开发实践。校名和项目卡片均可点击。',
       rail: '轨迹：Web 与 Android 铁路出行规划路线示意',
       'cp-tester': 'CP Tester：代码编辑器与三个通过的测试结果',
       codex: 'Codex Quota Rings：5 小时与 7 天额度圆环和状态卡片',
@@ -107,11 +102,10 @@
       documents: 'Documents：演示文档、海报和研究资料的档案界面',
       skills: '下方所列编程语言和开发工具的图标'
     };
-    document.querySelectorAll('[data-asset]').forEach(el => {
+    document.querySelectorAll('img[data-asset]').forEach(el => {
       const label = alts[el.dataset.asset];
       if (!label) return;
-      if (el.tagName === 'OBJECT') el.setAttribute('aria-label', label);
-      else el.alt = label;
+      el.alt = label;
     });
   }
   function typeNext() {
@@ -153,30 +147,16 @@
       pointer.y = y;
       pointer.active = true;
     }
-    function listenPointer(target, offset = () => ({ left: 0, top: 0 })) {
-      target.addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch') return;
-        const rect = offset();
-        movePointer(event.clientX + rect.left, event.clientY + rect.top);
-      }, { passive: true });
-    }
     function releasePointer() {
       pointer.active = false;
     }
-    listenPointer(document);
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch') movePointer(event.clientX, event.clientY);
+    }, { passive: true });
     document.addEventListener('pointerout', event => {
       if (!event.relatedTarget && (event.clientX <= 0 || event.clientY <= 0 || event.clientX >= width || event.clientY >= height)) releasePointer();
     });
     addEventListener('blur', releasePointer);
-    document.querySelectorAll('object[data-asset]').forEach(object => {
-      const bind = () => {
-        try {
-          if (object.contentDocument) listenPointer(object.contentDocument, () => object.getBoundingClientRect());
-        } catch (error) { /* Cross-origin objects cannot forward pointer events. */ }
-      };
-      object.addEventListener('load', bind);
-      bind();
-    });
 
     function draw() {
       context.clearRect(0, 0, width, height);
@@ -404,21 +384,22 @@
     let turn = null;
     let queuedIndex = null;
     function animateTurn(outgoing, incoming, direction) {
-      // The two inner edges travel together, while the outer edges tilt away.
-      // Animate the real grid cells so resizing never leaves an offset snapshot.
-      const timing = { duration: 680, easing: 'cubic-bezier(.42,0,.22,1)' };
-      const face = (side, away) => ({
-        visibility: 'visible',
-        transformOrigin: side > 0 ? 'left center' : 'right center',
-        transform: away
-          ? `translateX(calc(${side * 100}% + ${side * 12}px)) perspective(1100px) rotateY(${side * 32}deg) scale(.84)`
-          : 'translateX(0%) perspective(1100px) rotateY(0deg) scale(1)',
-        opacity: away ? .25 : 1
+      // The projector blanks between frames. Keep the glass and the copy
+      // on separate tracks, with neither slide ever painted over the other.
+      const timing = { duration: 740, easing: 'linear' };
+      const out = {opacity: 0, offset: .39, visibility: 'visible'};
+      const dark = {visibility: 'hidden', opacity: 0};
+      const held = {visibility: 'visible', opacity: 1};
+      const offset = (side, angle) => ({
+        transform: 'perspective(950px) translateX(' + (side * 6) + '%) rotateY(' + (angle * side) + 'deg) scale(.985)'
       });
       const previewFrames = [{ opacity: 0 }, { opacity: 0, offset: .5 }, {}];
       turn = [
-        outgoing.animate([face(-direction, false), face(-direction, true)], timing),
-        incoming.animate([face(direction, true), face(direction, false)], timing),
+        outgoing.animate([held, out, dark], timing),
+        incoming.animate([dark, {...dark, offset: .4}, {...held, offset: .86}, held], timing),
+        outgoing.querySelector('.project-art').animate([{},offset(-direction,25)], {duration:300,easing:'ease-in'}),
+        incoming.querySelector('.project-art').animate([offset(direction,16),{}], {duration:440,delay:296,easing:'ease-out'}),
+        incoming.querySelector('.project-body').animate([{translate:'0 13px'},{}], {duration:440,delay:296,easing:'ease-out'}),
         left.animate(previewFrames, timing),
         right.animate(previewFrames, timing)
       ];
@@ -693,7 +674,7 @@
       { zh: '联系我', en: 'Get in touch', href: '#contact' }
     ];
     // Reserve the personal landmark, then give the two work cards different
-    // views of the harbour. Only the three visible films need a decoder.
+    // views of the harbour. Only the preview on the chosen light plays.
     const artwork = Array.from({ length: 3 }, () => {
       const clip = document.createElement('video');
       clip.loop = clip.muted = clip.playsInline = true;

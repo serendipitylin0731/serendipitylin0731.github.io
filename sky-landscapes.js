@@ -101,7 +101,7 @@ window.Bay && (window.Bay.coast = ctx=>{
     });
     const ridge=new T.Mesh(geo,material);
     ctx.onQuality(level=>{ridge.geometry=level?compact:geo;});
-    mountains.add(ridge);scene.add(mountains);
+    mountains.add(ctx.stationary(ridge));scene.add(mountains);
   }
   ridges();
   ctx.reseed(1795034400);
@@ -213,9 +213,7 @@ window.Bay && (window.Bay.coast = ctx=>{
     rock(base,x,-1.5,z,9+7*R(),h*1.03,pick(tile));
     base.glow([x,h,z],4,0xffab60,.57);
   }
-  base.finish(scene);
-  edge.finish(scene,true);
-  bld.finish(scene);lights.finish(scene,true);
+  ctx.stationary(base.finish(scene),edge.finish(scene,true),bld.finish(scene),lights.finish(scene,true));
   // Hand-placed trees are also used around the clock and wheel.
   const trees=new Batch();
   function pine(target,x,y,z,h) {
@@ -243,6 +241,7 @@ window.Bay && (window.Bay.coast = ctx=>{
   }
   const forest=trees.finish(scene);
   forest.layers.set(2);
+  ctx.stationary(forest);
   ctx.onQuality(level=>forest.geometry.setDrawRange(0,level?innerGrove:Infinity));
   Object.assign(ctx,{pine,rock,shore,hill});
 });

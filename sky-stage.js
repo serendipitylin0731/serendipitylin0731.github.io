@@ -7,6 +7,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const names=[...sky.querySelectorAll('[data-shot]')].map(el=>el.dataset.shot);
   const clips=[...document.querySelectorAll('video[data-scene]')];
+  const projects=document.getElementById('projects');
   const canvas=document.createElement('canvas');
   canvas.className='live-sky';
   const pointer=[0,0],target=[0,0];
@@ -14,32 +15,31 @@
   const resting=()=>Math.max(0,names.indexOf(view()));
   const distance=()=>trip?trip.start+trip.span*trip.progress():resting();
   const day=()=>Number(root.dataset.theme==='light');
-  let trip,renderer,world,blocked=false,frame,last=0,time=0;
+  let trip,inspection,renderer,world,blocked=false,frame,last=0,time=0;
   let framing={};
   let flight,desired=0,w=0,h=0,crop=0;
-  const anchors=[.74,.733,.65,.722,.579,.296];
-  const portraitAnchors=[.5,.737,.627,.754,.758,.438];
+  const anchors=[.714,.731,.65,.714,.527,.267];
+  const portraitAnchors=[.511,.737,.627,.699,.715,.302];
   const small=(navigator.deviceMemory||8)<=4||Math.min(screen.width,screen.height)<480;
   const fixed=new URLSearchParams(location.search).get('quality')==='high';
   // Keep the output surface at display density. Only a camera travelling
   // between stops may use a smaller viewport inside the render target.
   let quality=0,movingPixels=Infinity,previous=0,scale=1;
-  let sampleNext=false,adjust=false,warmup=2,headroom=0,retryAt=0;
+  let adjust=false,warmup=2,headroom=0,retryAt=0;
   const timings=[];
 
   function measure(ms,now){
-    // Measure the first refresh after a draw, excluding our idle throttle,
-    // the shader warm-up and isolated stalls such as switching tabs.
-    if(!world||fixed||trip||ms<1)return;
+    // Every display refresh is eligible, including 90/120 Hz panels.
+    // Exclude shader warm-up and isolated stalls such as switching tabs.
+    if(!world||fixed||trip||inspection||ms<1)return;
     if(warmup){warmup--;return;}
     timings.push(ms);
-    // Switch early only when three consecutive refreshes exceed 90 ms.
-    const overloaded=!quality&&timings.length===3&&timings.every(t=>t>90);
+    const overloaded=!quality&&timings.length===3&&timings.every(t=>t>45);
     if(!overloaded&&timings.length<12)return;
     timings.sort((a,b)=>a-b);
     const cost=overloaded?timings[1]:(timings[5]+timings[6])*.5;
     timings.length=0;
-    if(!quality&&cost>40){
+    if(!quality&&cost>20){
       quality=1;
       warmup=4;
       adjust=true;
@@ -47,9 +47,9 @@
     if(!quality)return;
     // Reserve the full crop for reading, even after a long series of slow
     // frames. A single busy tab cannot ratchet down the next page forever.
-    movingPixels=cost<=40?Infinity:Math.max(small?575000:786432,
-      canvas.width*canvas.height*30/cost);
-    if(cost>22)headroom=0;
+    movingPixels=cost<=20?Infinity:Math.max(small?575000:786432,
+      canvas.width*canvas.height*18/cost);
+    if(cost>17.5)headroom=0;
     else if(!headroom)headroom=now;
     else if(now-headroom>5000&&now>=retryAt){
       quality=0;movingPixels=Infinity;headroom=0;warmup=6;
@@ -61,8 +61,10 @@
   function redraw(dt){
     time+=dt;
     const damp=1-Math.exp(-dt*2.76);
-    pointer[0]+=(target[0]-pointer[0])*damp;
-    pointer[1]+=(target[1]-pointer[1])*damp;
+    for(let i=0;i<2;i++){
+      const delta=target[i]-pointer[i];
+      pointer[i]=Math.abs(delta)<.003?target[i]:pointer[i]+delta*damp;
+    }
     if(world){
       const at=distance();
       const moving=trip&&dt>0?Math.min(1,Math.abs(at-previous)/dt*2.7):0;
@@ -72,7 +74,11 @@
       if(!trip)scale=1;
       else scale+=(1+moving*(targetScale-1)-scale)*(1-Math.exp(-dt*13));
       framing.rasterScale=scale>.995?1:scale;
+      framing.parked=!trip&&!inspection&&pointer[0]===target[0]&&pointer[1]===target[1];
+      framing.workshop=inspection?inspection():Number(projects.dataset.depth)||0;
+      framing.visit=window.island?.advance(dt,at,!!trip||!!inspection);
       world.draw(time,at,day(),pointer,framing);
+      window.island?.place(world.locate,at,w,h,!!trip,framing.workshop,world.plan);
       previous=at;
     }
     else if(flight)seek(distance());
@@ -81,11 +87,10 @@
   function tick(now){
     frame=requestAnimationFrame(tick);
     const delay=now-last;
-    if(sampleNext){measure(delay,now);sampleNext=false;}
-    if(delay<(trip?11:30))return;
+    if(delay<=0)return;
+    measure(delay,now);
     last=now;
     if(adjust)prepare();
-    sampleNext=true;
     redraw(Math.min(.11,delay*.001));
   }
 
@@ -93,7 +98,9 @@
     adjust=false;
     if(blocked||!window.Bay)return false;
     if(!renderer) {
-      const opts={alpha:false,antialias:false};
+      // Ask the browser for the discrete adapter on hybrid laptops. The
+      // operating system still chooses the device, so keep adapting to it.
+      const opts={alpha:false,antialias:false,powerPreference:'high-performance'};
       const gl=canvas.getContext('webgl2',opts)||canvas.getContext('webgl',opts);
       if(!gl||(!gl.texStorage2D&&!gl.getExtension('OES_standard_derivatives'))){
         blocked=true;return false;
@@ -119,7 +126,7 @@
     if(!world)world=Bay.make(renderer,small,()=>{
       const now=new Date();
       return now.getHours()*3600+now.getMinutes()*60+now.getSeconds()+now.getMilliseconds()*.001;
-    });
+    },window.island?.count);
     world.quality(quality);
     return true;
   }
@@ -186,10 +193,9 @@
     }).catch(()=>{ /* Keep the poster when offline. */ });
   }
   function cards() {
-    const active=!reduced.matches&&!document.hidden&&
-      (view()==='top'||trip?.source==='top'||trip?.destination==='top');
+    const active=!reduced.matches&&!document.hidden&&view()==='top'&&!trip;
     for(const el of clips){
-      if(active){
+      if(active&&el.parentElement?.matches(':hover,:focus-visible')&&getComputedStyle(el).display!=='none'){
         if(!el.src)el.src=skyAsset(el.dataset.scene,'mp4');
         if(el.paused)el.play().catch(()=>{});
       }else el.pause();
@@ -198,7 +204,6 @@
 
   function refresh() {
     cancelAnimationFrame(frame);
-    sampleNext=false;
     timings.length=0;
     headroom=0;
     cards();
@@ -219,17 +224,23 @@
     canvas.dataset.world=trip?trip.source+' '+trip.destination:view();
     if(animated)redraw(0);
     sky.classList.toggle('has-world',live);
+    window.island?.live(live);
     if(live||trip&&animated){
       last=performance.now();
       frame=requestAnimationFrame(tick);
     }
   }
   window.skyStage={
+    inspect(progress){
+      inspection=progress;
+      timings.length=0;
+      headroom=0;
+    },
     travel(move){trip=move;refresh();},
     settle(){trip=null;refresh();},
     offset(index,position,anchor=index){
       if(!world)return null;
-      const a=world.project(index,anchor,w/h,{viewportHeight:h,stacked:framing.stacked});
+      const a=world.project(index,anchor,w/h,{viewportHeight:h,stacked:framing.stacked,workshop:framing.workshop,visit:framing.visit});
       const b=world.project(index,position,w/h,framing);
       return [(b.x-a.x)*w,(b.y-a.y)*h,a.depth/b.depth];
     }
@@ -253,6 +264,11 @@
     resize=setTimeout(refresh,110);
   });
   const links=document.querySelector('.recommendation-links');
-  if(links)new MutationObserver(cards).observe(links,{childList:true});
+  if(links){
+    new MutationObserver(cards).observe(links,{childList:true});
+    for(const event of ['pointerover','pointerout','focusin','focusout']){
+      links.addEventListener(event,cards);
+    }
+  }
   refresh();
 })();
