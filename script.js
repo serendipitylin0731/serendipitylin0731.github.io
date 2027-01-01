@@ -543,7 +543,9 @@
       detailLink.className = 'project-link';
       detailLink.innerHTML = '<span data-lang="zh">查看详情</span><span data-lang="en">View details</span> →';
       actions.append(detailLink);
-      const repository = clone.querySelector('.project-link') || clone.querySelector('p a');
+      const website = clone.querySelector('.project-site');
+      if (website) actions.append(website);
+      const repository = clone.querySelector('.project-link:not(.project-site)') || clone.querySelector('p a');
       if (repository) {
         const github = repository.cloneNode(false);
         github.className = 'project-link';

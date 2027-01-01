@@ -59,7 +59,9 @@
     const titles = ['zh','en'].map(lang => (heading.querySelector('[data-lang="'+lang+'"]') || heading).textContent.trim());
     const body = card.querySelector('.project-body');
     const description = ['zh','en'].map(lang => body.querySelector('p:not(.repository-status) [data-lang="'+lang+'"], p[data-lang="'+lang+'"]').textContent.trim());
-    const links = [...new Set([...body.querySelectorAll('a')].map(link => link.href))];
+    const website = body.querySelector('.project-site')?.cloneNode(true);
+    if (website) website.classList.replace('project-link', 'project-repo');
+    const links = [...new Set([...body.querySelectorAll('a:not(.project-site)')].map(link => link.href))];
     const intro = guide?.intro || description;
     const type = card.dataset.category;
     const group = Object.hasOwn(groups, guide?.group) ? guide.group : type;
@@ -75,7 +77,7 @@
     // Match short abbreviations on their own, so "AI" doesn't also find "rail".
     const shortWords = new Set([...terms, ...source.flatMap(s => s.toLowerCase().match(/[a-z]+/g) || [])]);
     for (const term of terms) shortWords.add(term.slice(0,3));
-    return {id, titles, intro, short: names[id] || titles, date, active, type, links,
+    return {id, titles, intro, short: names[id] || titles, date, active, type, links, website,
       group, caption, guide,
       matchCost(word) {
         if (/^[a-z]{1,3}$/.test(word)) return shortWords.has(word) ? 0 : Infinity;
@@ -403,6 +405,7 @@
           </div>
           ${points ? `<h3 class="guide-heading">${t('功能与设计亮点','Features & design')}</h3><div class="guide-grid">${points}</div>` : ''}
         </article>`;
+      if (p.website) panel.querySelector('.story-actions').prepend(p.website);
     }
     function show(target, relabel = false) {
       const [path, query] = target.split('?');

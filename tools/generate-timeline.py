@@ -21,18 +21,18 @@ AWARDS = [
     (1570, '2026.11', (1,), ['中国电信星辰杯', '高校 AI 算子开发', '挑战赛', '一等奖'], ['China Telecom', 'Xingchen Cup College', 'AI Operator Development', 'Challenge: First Prize']),
 ]
 PROJECTS = [
-    ('Sunson_Online_Judge', ['台州市书生中学', 'Online Judge'],
+    ('https://github.com/serendipitylin0731/Sunson_Online_Judge', ['台州市书生中学', 'Online Judge'],
      ['Taizhou Sunson', 'Middle School', 'Online Judge'],
      '''<rect x="-26" y="-21" width="52" height="41" rx="6"/>
         <path d="M-26-10H26M-19-15H-17M-11-15H-9M-16-2L-9 4L-16 10M-3 10H12"/>
         <path d="M8 10H14" stroke-width="4" class="beacon"/>'''),
-    ('Canvas_Yearly_Report_2026', ['上海交通大学', '2026 Canvas', '年度学习报告'],
+    ('https://github.com/serendipitylin0731/Canvas_Yearly_Report_2026', ['上海交通大学', '2026 Canvas', '年度学习报告'],
      ['SJTU Canvas', '2026 Yearly Report'],
      '''<path d="M-21-23H8L21-10V23H-21ZM8-23V-10H21M-12-10H-4"/>
         <path d="M-11 14V6M0 14V-2M11 14V2" stroke-width="5">
           <animate attributeName="stroke-dasharray" values="18 0;18 0;2 16;18 0" dur="4s" repeatCount="indefinite"/>
         </path>'''),
-    ('YunXi-Gaming', ['云曦车队', '主页开发与管理'],
+    ('https://www.serendipity-lin.cn/weeks', ['云曦车队', '主页开发与管理'],
      ['YunXi Gaming', 'Team Management', 'Website'],
      '''<path d="M-22 24V-20Q-10-27 2-20T26-20V6Q14 13 2 6T-22 6"/>
         <path d="M-22-20Q-16-24-10-23V-10Q-16-11-22-7ZM-10-10Q-4-11 2-7V6Q-4 2-10 3Z
@@ -204,7 +204,7 @@ def development(en, accent, ink, profile):
           <text y="157" font-size="{20 if en else 23}" font-weight="700">{heading}</text>
           <text class="date" y="207">{PROJECT_MONTH}</text>
         </g>''')
-    for i, (repo, zh, english, icon) in enumerate(PROJECTS):
+    for i, (url, zh, english, icon) in enumerate(PROJECTS):
         lines = english if en else zh
         title = escape(' '.join(lines))
         if profile:
@@ -228,7 +228,7 @@ def development(en, accent, ink, profile):
             <animate attributeName="cy" values="246;312;312" keyTimes="0;.08;1" dur="{TRAVEL_TIME}s" begin="{delay:.2f}s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.01;.065;.08;1" dur="{TRAVEL_TIME}s" begin="{delay:.2f}s" repeatCount="indefinite"/>
           </circle>
-          <a href="https://github.com/serendipitylin0731/{repo}" target="_blank" rel="noopener noreferrer" aria-label="{title}">
+          <a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{title}">
             <rect class="project" x="-97" y="312" width="194" height="228" rx="15" fill="url(#card)" fill-opacity=".93" stroke="currentColor" stroke-opacity=".64"/>
             <g transform="translate(0 353) scale(.82)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{icon}</g>
             <g font-size="{17 if en else 19}" font-weight="600" fill="{ink}">''')

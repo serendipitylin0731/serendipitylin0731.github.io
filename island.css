@@ -236,6 +236,7 @@ html.island-live:not(.has-travelled) .is-active #top .hero-recommendations{anima
 #projects .project-body h4{font-size:calc(clamp(1.65rem,min(2.8vw,4.5dvh),3.2rem) * var(--heading-scale));letter-spacing:-.03em}
 #projects .project-body h4 a{color:var(--paper)}
 #projects .project-link-group{gap:1.375rem}
+#projects .project-link-group:has(.project-site){gap:0 min(1.375rem,4.5vw)}
 #projects .project-link{color:var(--gold);border-bottom:1px solid var(--rule);padding-bottom:3px;font-weight:550}
 #projects .project-body p{max-width:56ch;margin-top:1em;line-height:1.85;font-size:calc(clamp(.97rem,min(1.19vw,1.98dvh),1.21rem) * var(--copy-scale))}
 #projects .carousel-navigation{width:fit-content;border-top:1px solid var(--hair);padding-top:14px;margin-top:clamp(1.25rem,4.5dvh,3.5rem)}
