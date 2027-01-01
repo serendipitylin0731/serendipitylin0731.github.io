@@ -166,6 +166,12 @@
       });
     }
 
+    function inReader(tile, reader) {
+      const view = reader.getBoundingClientRect();
+      const row = tile.getBoundingClientRect();
+      return row.top < view.bottom - 32 && row.bottom > view.top + 32;
+    }
+
     function filterUrl(type) {
       const {group, query, ascending} = filters[type] || {};
       const params = new URLSearchParams();
@@ -242,9 +248,9 @@
       results.addEventListener('focusin',choose);
       updateExhibit=()=>{
         if(!current||!screen.offsetWidth)return;
-        const area=scroller().getBoundingClientRect();
-        const lit=current.getBoundingClientRect();
-        if(lit.top<area.bottom-32&&lit.bottom>area.top+32)return;
+        const reader=scroller();
+        if(inReader(current,reader))return;
+        const area=reader.getBoundingClientRect();
         const centre=(area.top+area.bottom)/2;
         let closest,least=Infinity;
         for(const slide of slides){
@@ -433,6 +439,13 @@
         const previous = saved && [...panel.querySelectorAll('[data-project]')].find(e=>e.dataset.project === saved.focus);
         (previous || title).focus({preventScroll:true});
         scroll.scrollTop = saved?.top || 0;
+        // A different zoom level can change the number of columns while
+        // a detail is open. Restore the selected tile if its old offset
+        // would put it outside the reader.
+        if (previous && !inReader(previous, scroll)) {
+          const anchor = previous.clientHeight > scroll.clientHeight ? previous.querySelector('h4') : previous;
+          anchor.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+        }
       }
     }
     panel.addEventListener('click', event => {

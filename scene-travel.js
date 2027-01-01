@@ -4,13 +4,14 @@
   const sky=document.querySelector('.firmament');
   const shots=[...sky.querySelectorAll('[data-shot]')];
   const order=shots.map(shot=>shot.dataset.shot);
-  const lengths=[2820,2860,2560,2670,2640,3010];
+  const lengths=[2820,2860,2560,2670,2170,2380,3010];
   const beats={
     top:['.hero-copy','.hero-recommendations','.scroll-cue'],
     about:['.section-heading','.intro-copy','.about-aside'],
     journey:['.section-heading','.timeline-frame','.figure-hint, .timeline-details'],
     projects:['.section-heading','.project-overview, .catalog-page'],
-    beyond:['.section-heading, .beyond-tabs','.beyond-grid'],
+    beyond:['.section-heading','.beyond-games','.strongest','.favorites'],
+    pastimes:['.section-heading','.arts','.sports'],
     contact:['.contact-copy','.contact-methods','.contact-repos']
   };
   const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t));

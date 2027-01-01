@@ -107,8 +107,26 @@ window.Bay && (window.Bay.harbour = ctx=>{
       carousel.ball(...polar(a+.137,3.81,2.18),.306,.521,.371,cream,5,3,.58);
     }
     carousel.finish(stage);
+    // A passing wave of lights follows the rim without changing the
+    // rotation of the cars or moving their click target.
+    const sweep=group(place,0,15.64,1.56),bulbs=new Batch();
+    for(let j=0;j<3;j++)for(let k=0;k<18;k++){
+      const a=j*tau/3-k*.051;
+      const c=[0xffda86,0x7cfff2,0xff8f65][j];
+      const size=.14-k*.005;
+      const p=at(a,radius-.44,0);
+      bulbs.ball(...p,size,size,size,c,4,3,.98);
+      bulbs.glow(p,3.45-.156*k,c,.89-.048*k);
+    }
+    bulbs.finish(sweep);
+    let lit=0,start=-8;
     move(t=>{
-      const phi=t*.098+(ctx.visit?.fair||0)*PI*.5;
+      const phi=t*.098;
+      const turn=ctx.visit?.fair||0;
+      if(lit!==turn){lit=turn;start=t;}
+      const phase=ctx.clamp((t-start)/3.7);
+      sweep.rotation.z=phi+t*.19+tau*(phase-sin(tau*phase)/tau);
+      sweep.visible=phase<1;
       rotor.rotation.z=phi;
       cabs.forEach((cab,k)=>cab.rotation.z=-phi+.043*sin(1.11*t+k*2.17));
       stage.rotation.y=t*.268;
@@ -233,7 +251,7 @@ window.Bay && (window.Bay.harbour = ctx=>{
     move((t,at)=>{
       optics.rotation.set(0,1.07-.321*t,0);
       const signal=ctx.visit?.signal;
-      const q=signal?Math.max(0,1-Math.abs(((at+6)%6)-5)*2):0;
+      const q=signal?Math.max(0,1-Math.abs(((at+7)%7)-6)*2):0;
       const k=aimed.value=q*q*(3-2*q);
       trail.visible=k>.001;
       optics.scale.set(1,1,1);

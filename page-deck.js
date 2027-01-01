@@ -6,7 +6,8 @@
   const labels = {
     top: ['首页', 'Home'], about: ['关于与足迹', 'About & milestones'],
     journey: ['成长足迹', 'Milestones'], projects: ['项目', 'Projects'],
-    skills: ['技术与工具', 'Tools'], beyond: ['代码之外', 'Beyond code'], contact: ['联系我', 'Contact']
+    skills: ['技术与工具', 'Tools'], beyond: ['游戏与赛道', 'Games & tracks'],
+    pastimes: ['文艺与运动', 'Arts & sports'], contact: ['联系我', 'Contact']
   };
   if (sections.length < 2 || sections.some(section => !labels[section.id])) return;
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,6 +69,21 @@
   announcement.setAttribute('aria-atomic', 'true');
   main.append(rail, reader, announcement);
 
+  // At high browser zoom the same chapter links open below the masthead.
+  const menuButton = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('chapters');
+  function closeMenu() {
+    if (menuButton.ariaExpanded === 'true') menuButton.ariaExpanded = 'false';
+  }
+  menuButton.addEventListener('click', () => {
+    menuButton.ariaExpanded = String(menuButton.ariaExpanded !== 'true');
+  });
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, event => {
+      if (!menuButton.contains(event.target) && (type === 'click' || !menu.contains(event.target))) closeMenu();
+    });
+  }
+
   const english = () => root.lang === 'en';
   const mobileLayout = () => matchMedia('(max-width: 680px), (max-height: 500px)').matches;
   const nameOf = page => labels[page.id][english() ? 1 : 0];
@@ -101,7 +117,7 @@
   const initialAnchor = hashTarget();
   let initialAnchorPending = indexForTarget(initialAnchor) >= 0;
 
-  function columnForSection(page, target) {
+  function sectionIndex(page, target) {
     return Math.max(0, page.sections.findIndex(item => item.id === target));
   }
 
@@ -125,7 +141,7 @@
       else link.removeAttribute('aria-current');
     });
     const journey = page.sections.find(section => section.id === 'journey');
-    const journeyStart = journey ? columnForSection(page, 'journey') : 0;
+    const journeyStart = journey ? sectionIndex(page, 'journey') : 0;
     const viewport = page.scroller.getBoundingClientRect();
     const journeyTop = journey ? journey.getBoundingClientRect().top : Infinity;
     const atEnd = page.scroller.scrollTop + page.scroller.clientHeight >= page.scroller.scrollHeight - 2;
@@ -140,7 +156,7 @@
       const progress=page.scroller.scrollTop<1 ? 0 : atEnd && journeyActive ? 1 : (travel-.07)/.86;
       window.sceneTravel?.scrub(progress);
     }
-    page.sectionOffset = activeId === 'journey' ? page.readIndex - journeyStart : page.readIndex;
+    page.sectionOffset = journeyActive && !mobileLayout() ? page.readIndex - journeyStart : page.readIndex;
     document.querySelectorAll('.main-nav a[href^="#"]').forEach(link => {
       if (link.getAttribute('href') === `#${activeId}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -164,19 +180,29 @@
     page.panel.setAttribute('aria-hidden', available ? 'false' : 'true');
   }
 
+  // About and Milestones share a single viewport. Keep the off-screen
+  // article out of the tab order without creating a second canvas width.
+  function syncReader(page) {
+    if (page.sections.length < 2) return;
+    page.sections.forEach((section, index) => {
+      section.inert = page.readCount > 1 && index !== page.readIndex;
+    });
+  }
+
   function measurePage(page, reset = false) {
     page.panel.style.setProperty('--reading-height', `${page.scroller.clientHeight}px`);
-    const width = page.scroller.clientWidth;
-    if (!width) return;
+    if (!page.scroller.clientWidth) return;
     if (verticalReader(page)) {
       page.readCount = 1;
       page.readIndex = 0;
+      syncReader(page);
       if (reset) page.scroller.scrollTo({ left: 0, top: 0, behavior: 'auto' });
       return;
     }
     page.readCount = page.sections.length;
     page.readIndex = reset ? 0 : Math.min(page.readIndex, page.readCount - 1);
-    page.scroller.scrollTo({ left: page.readIndex * width, top: 0, behavior: 'auto' });
+    syncReader(page);
+    page.scroller.scrollTop = 0;
   }
 
   function refreshPages(resetCurrent = false) {
@@ -196,7 +222,7 @@
       refreshAnchor = null;
       refreshPages(reset);
       if (!mobileLayout() && !reset && saved && saved.page === pages[current]) {
-        readPage(saved.page, columnForSection(saved.page, saved.section) + saved.offset, false, false);
+        readPage(saved.page, sectionIndex(saved.page, saved.section) + saved.offset, false, false);
       }
     });
   }
@@ -238,17 +264,19 @@
     }
     const old=page.readIndex;
     page.readIndex = Math.max(0, Math.min(index, page.readCount - 1));
-    // Use the same travel clock for both columns and the camera. Native
-    // smooth scrolling would otherwise use a separate easing and end early.
-    page.scroller.scrollTo({ left: page.readIndex * page.scroller.clientWidth, top: 0, behavior:'instant' });
+    const article = page.sections[old];
+    const animate = smooth && old !== page.readIndex && page === pages[current] && !moving;
+    if (animate) article.classList.add('reader-departing');
+    if (old !== page.readIndex && article.contains(document.activeElement))
+      page.scroller.focus({ preventScroll: true });
+    syncReader(page);
+    page.scroller.scrollTop = 0;
     if (page === pages[current]) {
       updateLabels(announce);
-      if(smooth && old!==page.readIndex && !moving){
-        const article=page.sections[old];
-        moveTogether(article.id,article,page.sections[page.readIndex],null,{
-          x:(page.readIndex-old)*page.scroller.clientWidth,y:0
-        });
-      }
+      if (old !== page.readIndex && announce) writeHash(page.activeSection, 'replace');
+      if (animate) moveTogether(article.id, article, page.sections[page.readIndex], () => {
+        article.classList.remove('reader-departing');
+      });
     }
   }
 
@@ -351,7 +379,7 @@
     if (index === current) {
       measurePage(destination);
       if (options.target && !isCatalog(options.target)) {
-        if (!scrollToMobileSection(destination, options.target, true)) readPage(destination, columnForSection(destination, options.target), true, false);
+        if (!scrollToMobileSection(destination, options.target, true)) readPage(destination, sectionIndex(destination, options.target), true, false);
       } else if (options.reset && !isCatalog(options.target)) readPage(destination, 0, false, false);
       writeHash(options.target || destination.id, options.history || 'none');
       if (options.focus) destination.scroller.focus({ preventScroll: true });
@@ -370,7 +398,7 @@
     destination.panel.classList.add('is-active');
     setAvailable(destination, true);
     current = index;
-    const readingIndex = options.target ? columnForSection(destination, options.target)
+    const readingIndex = options.target ? sectionIndex(destination, options.target)
       : options.fromEnd && direction < 0 ? destination.readCount - 1 : 0;
     readPage(destination, readingIndex, false, false);
     if (options.target) scrollToMobileSection(destination, options.target);
@@ -407,7 +435,7 @@
   let edgeSince = 0;
   let edgeDirection = 0;
   const verticalReader = page => mobileLayout() || page.id === 'projects' ||
-    (page.id === 'beyond' && page.scroller.scrollHeight > page.scroller.clientHeight + 3);
+    ((page.id === 'beyond' || page.id === 'pastimes') && page.scroller.scrollHeight > page.scroller.clientHeight + 3);
   const readingProjectList = page => page.id === 'projects' && page.panel.querySelector('.project-overview[hidden]');
   function atReadingEdge(direction) {
     const page = pages[current];
@@ -455,6 +483,7 @@
       : element.scrollTop + element.clientHeight < element.scrollHeight - 1;
   }
   function handleWheel(event) {
+    if (menuButton.ariaExpanded === 'true') return;
     if(moving && !event.ctrlKey && !event.metaKey){event.preventDefault();return;}
     const active = pages[current];
     if (!verticalReader(active)) {
@@ -501,7 +530,7 @@
     initialAnchorPending = false;
     if (moving) return;
     const point = event.touches[0], source = event.target;
-    const locked = Boolean(source && source.closest && source.closest('.project-carousel, .timeline-frame, .project-tabs, .beyond-tabs, .main-nav'));
+    const locked = Boolean(source && source.closest && source.closest('.project-carousel, .timeline-frame, .project-tabs, .main-nav'));
     touch = { x:point.clientX, y:point.clientY, locked,
       readingStart: atReadingEdge(-1), readingEnd: atReadingEdge(1) };
   }
@@ -517,7 +546,13 @@
     touch = null;
     if (verticalReader(pages[current]) && Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.35) {
       const direction = dy < 0 ? 1 : -1;
-      if (direction < 0 ? startedAtTop : startedAtBottom) pushReadingEdge(direction, Math.abs(dy));
+      // A fresh swipe at the seam between these two pages continues
+      // reading. An ongoing gesture which only just reached it never skips.
+      const seam = direction > 0 ? 'beyond' : 'pastimes';
+      const atEdge = direction < 0 ? startedAtTop : startedAtBottom;
+      if (atEdge && !moving && pages[current].id === seam && Math.abs(dy)>70)
+        showPage(current + direction, { history: 'replace', fromEnd: direction < 0 });
+      else if (atEdge) pushReadingEdge(direction, Math.abs(dy));
       else resetBoundaryProgress();
       return;
     }
@@ -540,8 +575,10 @@
 
   function setupTimelineMotion(timeline) {
     const panel = timeline.closest('.story-page');
+    const article = timeline.closest('.wrap');
     const mouseHover = matchMedia('(hover: hover)');
     let visible = false;
+    let observing = false;
     let frame = 0;
     let lastTime = 0;
     let resumeAt = 0;
@@ -560,27 +597,42 @@
         return;
       }
       if (now < resumeAt) return;
-      const limit = timeline.scrollWidth - timeline.clientWidth;
+      const width = timeline.clientWidth;
+      const limit = timeline.scrollWidth - width;
       if (limit <= 1) return;
       const left = timeline.scrollLeft;
-      if (left <= 0) direction = 1;
-      if (left >= limit) direction = -1;
+      const pixel = 1 / (window.devicePixelRatio || 1);
+      if (left <= pixel / 2) direction = 1;
+      if (left >= limit - pixel / 2) direction = -1;
       const remaining = direction > 0 ? limit - left : left;
       const ramp = Math.min(1, (now - resumeAt) / 550, Math.max(.35, remaining / 20));
-      remainder += elapsed * (root.classList.contains('tour-playing') ? .078 : .022) * ramp;
-      const distance = Math.floor(remainder);
+      // Below 50% zoom a CSS pixel can be rounded all the way to zero.
+      // Accumulate until the browser can paint a whole device pixel.
+      const speed = root.classList.contains('tour-playing') ? .078 : .022;
+      remainder += elapsed * speed * Math.max(1, width / 1440) * ramp;
+      const distance = Math.floor(remainder / pixel) * pixel;
       if (!distance) return;
-      remainder -= distance;
       timeline.scrollLeft = left + direction * distance;
       lastLeft = timeline.scrollLeft;
-      if (distance >= remaining) {
+      remainder = Math.max(0, remainder - Math.abs(lastLeft - left));
+      if (distance >= remaining || (lastLeft === left && remaining < pixel + 1)) {
+        direction *= -1;
         resumeAt = now + 2400;
         remainder = 0;
       }
     }
 
     function sync() {
-      if (visible && !panel.inert && !document.hidden && !motionPreference.matches) {
+      const available = !panel.inert && !article.inert && !document.hidden && !motionPreference.matches;
+      // Re-entering the reader requires a fresh intersection after any
+      // resizing that happened while the article was hidden.
+      if (observing !== available) {
+        observing = available;
+        visible = false;
+        if (available) observer.observe(timeline);
+        else observer.disconnect();
+      }
+      if (observing && visible) {
         if (frame) return;
         lastTime = performance.now();
         resumeAt = Math.max(resumeAt, lastTime + 1600);
@@ -591,14 +643,23 @@
       }
     }
 
-    const threshold = .55;
-    new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= threshold;
+    const reader = timeline.closest('.story-page-scroll');
+    // In very short windows the rail is taller than the reader. Judge
+    // visibility against the amount that can actually fit on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      const availableHeight = Math.min(reader.clientHeight, entry.boundingClientRect.height);
+      visible = availableHeight > 0 && entry.intersectionRect.height >= availableHeight * .55;
       sync();
-    }, { root: timeline.closest('.story-page-scroll'), threshold }).observe(timeline);
-    new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['inert'] });
+    }, { threshold:Array.from({ length:12 }, (_,i) => i/20) });
+    // The two articles share the same desktop grid cell, so geometry alone
+    // can't tell us whether the timeline is the one being read.
+    const availability = new MutationObserver(sync);
+    for (const target of [panel, article]) {
+      availability.observe(target, { attributes: true, attributeFilter: ['inert'] });
+    }
     document.addEventListener('visibilitychange', sync);
     motionPreference.addEventListener('change', sync);
+    sync();
     timeline.addEventListener('scroll', () => {
       if (timeline.scrollLeft === lastLeft) return;
       lastLeft = timeline.scrollLeft;
@@ -633,43 +694,14 @@
     page.panel.classList.toggle('is-active', index === current);
     setAvailable(page, index === current);
     page.scroller.addEventListener('scroll', () => {
-      if (verticalReader(page)) {
-        if (index === current) syncReadingEdge();
-        if (index === current && page.sections.length > 1) updateLabels();
-        return;
-      }
-      const width = page.scroller.clientWidth;
-      if (!width || moving) return;
-      page.readIndex = Math.max(0, Math.min(page.readCount - 1, Math.round(page.scroller.scrollLeft / width)));
-      if (index === current) updateLabels();
+      if (index !== current || !verticalReader(page)) return;
+      syncReadingEdge();
+      if (page.sections.length > 1) updateLabels();
     }, { passive: true });
-    page.scroller.addEventListener('focusin', event => {
-      if (verticalReader(page) || event.target === page.scroller) return;
-      const target = event.target.closest('.timeline-frame') || event.target;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (index !== current || !page.scroller.contains(document.activeElement)) return;
-        const rect = target.getClientRects()[0];
-        const viewport = page.scroller.getBoundingClientRect();
-        const width = page.scroller.clientWidth;
-        if (!rect || !width) return;
-        const scale = viewport.width / width || 1;
-        const left = page.scroller.scrollLeft + (rect.left - viewport.left) / scale;
-        const screen = Math.floor((left + 2) / width);
-        if (Math.abs(page.scroller.scrollLeft - screen * width) > 1) readPage(page, screen, false, false);
-      }));
-    });
   });
   root.classList.add('deck-ready');
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
-  const keepStageStill = () => {
-    if (main.scrollTop || main.scrollLeft) {
-      main.scrollTop = 0;
-      main.scrollLeft = 0;
-    }
-  };
-  main.addEventListener('scroll', keepStageStill, { passive: true });
-  keepStageStill();
   refreshPages();
   const settleInitialAnchor = () => {
     if (!initialAnchorPending || indexForTarget(initialAnchor) !== current) return;
@@ -679,7 +711,7 @@
       document.getElementById('skills').scrollIntoView({ block: 'start', behavior: 'instant' });
       return;
     }
-    if (!scrollToMobileSection(page, initialAnchor)) readPage(page, columnForSection(page, initialAnchor), false, false);
+    if (!scrollToMobileSection(page, initialAnchor)) readPage(page, sectionIndex(page, initialAnchor), false, false);
   };
   if (initialAnchorPending) {
     requestAnimationFrame(settleInitialAnchor);
@@ -706,14 +738,21 @@
   });
   document.addEventListener('toggle', () => scheduleRefresh(), true);
   let wasMobile = mobileLayout();
+  let previousWidth = innerWidth;
   window.addEventListener('resize', () => {
     const page=pages[current], anchor=page.activeSection;
-    if (wasMobile!==mobileLayout()) {
+    const narrow = mobileLayout();
+    const reflow = innerWidth !== previousWidth;
+    previousWidth = innerWidth;
+    if (reflow) closeMenu();
+    // Re-anchoring is also needed *within* the stacked layout. Zooming in
+    // adds lines above Milestones without adjusting the old scrollTop.
+    if (wasMobile!==narrow || (reflow && narrow && anchor==='journey')) {
       window.sceneTravel?.finish();
-      wasMobile=mobileLayout();
+      wasMobile=narrow;
       if (page.sections.length>1 && anchor) {
         measurePage(page);
-        if (!scrollToMobileSection(page,anchor)) readPage(page,columnForSection(page,anchor),false,false);
+        if (!scrollToMobileSection(page,anchor)) readPage(page,sectionIndex(page,anchor),false,false);
       }
     }
     scheduleRefresh();
@@ -765,6 +804,13 @@
     restoredURL=null;
   });
   window.addEventListener('keydown', event => {
+    if (menuButton.ariaExpanded === 'true') {
+      if (event.key === 'Escape') {
+        closeMenu();
+        menuButton.focus({ preventScroll: true });
+      }
+      return;
+    }
     if (readingProjectList(pages[current])) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     initialAnchorPending = false;
@@ -812,11 +858,12 @@
       // time depends on the distance and is separate from reading time.
       if (!playing || document.hidden || moving) return;
       const here = root.dataset.view;
-      const dwell={top:3500,about:3300,journey:5600,projects:5200,beyond:5300,contact:7200};
+      const dwell={top:3500,about:3300,journey:5600,projects:5200,beyond:6000,pastimes:5300,contact:7200};
       const duration = dwell[here] || 3600;
-      if (here==='beyond')turn=setTimeout(()=>{
-        document.querySelector('.beyond-tab[aria-selected="false"]')?.click();
-      },2220);
+      const attraction = {beyond:'wheel', pastimes:'drum'}[here];
+      if (attraction) turn=setTimeout(()=>{
+        document.querySelector('[data-landmark="' + attraction + '"]:not([hidden])')?.click();
+      },1100);
       clock = progress.animate([{strokeDashoffset:1},{strokeDashoffset:0}],duration);
       clock.onfinish = () => {
         if (!playing || document.hidden) return;

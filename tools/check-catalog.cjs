@@ -85,6 +85,21 @@ async function check(browser,mobile,reduced){
     await activate(back);
     await settle(0);
   }
+  if(!mobile && reduced){
+    await page.locator('#project-tab-software').click();
+    await settle(1);
+    // Leave a multi-column list for a detail, then come back at high zoom.
+    const last=page.locator('.catalog-tile').last();
+    await last.click();
+    await settle(2);
+    await page.setViewportSize({width:320,height:180});
+    await page.locator('.catalog-back').click();
+    await settle(1);
+    assert.ok(await last.evaluate(tile=>{
+      const row=tile.getBoundingClientRect(),view=tile.closest('.story-page-scroll').getBoundingClientRect();
+      return row.bottom>view.top+32 && row.top<view.bottom-32;
+    }),'Selected tile disappeared after zoom');
+  }
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(mobile?'Mobile':'Desktop',reduced?'reduced motion':'motion','PASS');

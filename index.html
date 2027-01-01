@@ -19,13 +19,13 @@
     } catch (error) { /* Browser storage is optional. */ }
     root.dataset.theme = theme;
     const anchor = location.hash.slice(1).split('/')[0];
-    const stop = ['about', 'journey', 'projects', 'beyond', 'contact'].includes(anchor)
+    const stop = ['about', 'journey', 'projects', 'beyond', 'pastimes', 'contact'].includes(anchor)
       ? anchor : anchor === 'skills' ? 'projects' : 'top';
     root.dataset.view = stop;
     const portrait = matchMedia('(max-aspect-ratio: 3/4)');
     const portraitCover = matchMedia('(max-aspect-ratio: 3/5)');
     function skyAsset(name, format) {
-      return 'assets/sky/frames/' + name + '.' + format + '?v=coast-1';
+      return 'assets/sky/frames/' + name + '.' + format + '?v=midway-1';
     }
     function poster(section, light) {
       const tall = (section === 'top' ? portraitCover : portrait).matches;
@@ -49,26 +49,28 @@
       document.head.append(typeface);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=coast-1">
-  <link rel="stylesheet" href="catalog.css?v=coast-1">
-  <link rel="stylesheet" href="island.css?v=coast-1" media="not all and (scripting: none)">
+  <link rel="stylesheet" href="style.css?v=midway-1">
+  <link rel="stylesheet" href="catalog.css?v=midway-1">
+  <link rel="stylesheet" href="island.css?v=midway-1" media="not all and (scripting: none)">
+  <link rel="stylesheet" href="fairground.css?v=midway-1">
   <script src="catalog-data.js?v=gallery-4" defer></script>
-  <script src="catalog.js?v=coast-1" defer></script>
-  <script src="script.js?v=coast-1" defer></script>
-  <script src="scene-travel.js?v=coast-1" defer></script>
-  <script src="page-deck.js?v=coast-1" defer></script>
+  <script src="catalog.js?v=midway-1" defer></script>
+  <script src="script.js?v=midway-1" defer></script>
+  <script src="scene-travel.js?v=midway-1" defer></script>
+  <script src="page-deck.js?v=midway-1" defer></script>
   <script src="assets/sky/three.min.js?v=world-2" defer></script>
-  <script src="sky-world.js?v=coast-1" defer></script>
+  <script src="sky-world.js?v=midway-1" defer></script>
   <script src="sky-atmosphere.js?v=coast-1" defer></script>
   <script src="sky-landscapes.js?v=coast-1" defer></script>
-  <script src="sky-camera.js?v=coast-1" defer></script>
+  <script src="sky-camera.js?v=midway-1" defer></script>
   <script src="sky-town.js?v=coast-1" defer></script>
   <script src="sky-rail.js?v=coast-1" defer></script>
-  <script src="sky-harbour.js?v=coast-1" defer></script>
+  <script src="sky-harbour.js?v=midway-1" defer></script>
+  <script src="sky-bandstand.js?v=midway-1" defer></script>
   <script src="sky-airship.js?v=coast-1" defer></script>
-  <script src="sky-waterfront.js?v=coast-1" defer></script>
-  <script src="island.js?v=coast-1" defer></script>
-  <script src="sky-stage.js?v=coast-1" defer></script>
+  <script src="sky-waterfront.js?v=midway-1" defer></script>
+  <script src="island.js?v=midway-1" defer></script>
+  <script src="sky-stage.js?v=midway-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main"><span data-lang="zh">跳到正文</span><span data-lang="en">Skip to content</span></a>
@@ -88,6 +90,7 @@
     <div class="sky-shot" data-shot="journey"><div class="shot-shade"></div></div>
     <div class="sky-shot" data-shot="projects"><div class="shot-shade"></div></div>
     <div class="sky-shot" data-shot="beyond"><div class="shot-shade"></div></div>
+    <div class="sky-shot" data-shot="pastimes"><div class="shot-shade"></div></div>
     <div class="sky-shot" data-shot="contact"><div class="shot-shade"></div></div>
   </div>
   <canvas id="ambient-background" class="ambient-background" aria-hidden="true"></canvas>
@@ -97,12 +100,17 @@
         <img class="brand-logo" src="assets/logo-motion.svg?v=sky-1" alt="" width="38" height="38">
         <span class="brand-name">_serendipity</span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <button type="button" class="nav-toggle" aria-controls="chapters" aria-expanded="false">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="sr-only" data-lang="zh">页面导航</span><span class="sr-only" data-lang="en">Navigation</span>
+      </button>
+      <nav id="chapters" class="main-nav" aria-label="Main navigation">
         <a href="#top"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
         <a href="#about"><span data-lang="zh">关于</span><span data-lang="en">About</span></a>
         <a href="#journey"><span data-lang="zh">足迹</span><span data-lang="en">Milestones</span></a>
         <a href="#projects"><span data-lang="zh">项目</span><span data-lang="en">Projects</span></a>
-        <a href="#beyond"><span data-lang="zh">生活</span><span data-lang="en">Beyond</span></a>
+        <a href="#beyond"><span data-lang="zh">游戏</span><span data-lang="en">Games</span></a>
+        <a href="#pastimes"><span data-lang="zh">文<span class="nav-full">艺与运动</span><span class="nav-short">体</span></span><span data-lang="en">Arts<span class="nav-full"> &amp; sports</span></span></a>
         <a href="#contact"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
       </nav>
       <div class="header-actions">
@@ -144,7 +152,13 @@
           <div data-lang="zh"><p class="lead">你好，我是<strong>林函锋</strong>。<br>我热爱软件开发，也参与编程教学。</p><p>我出生于 2007 年 7 月 31 日，现就读于<strong><a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">上海交通大学</a> <a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">致远学院</a></strong> 计算机科学与技术专业 <strong><a href="https://jhc.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">JOHN 班</a></strong>。</p><p class="hometown-copy">我来自浙江台州温岭，现居上海。温岭是一座以美食见长的海滨小城，也是古茗的发源地。这里有古茗的“宇宙总店”，也有源自台州临海的新荣记分店。</p><p>我开发的工具大多源于日常需求。「轨迹」帮助我规划铁路行程，CP Tester 则让我能直接在 VS Code 中运行本地测试，验证算法题解。我也参与教务软件开发，并整理、分享课程资料。</p><p>我喜欢独立钻研逻辑谜题、数学题和编程题，也乐于交流不同的解题思路。</p></div>
           <div data-lang="en"><p class="lead">I’m <strong>Hanfeng Lin</strong>.<br>I build software and teach programming.</p><p>I was born on July 31, 2007. I study Computer Science and Technology in the <strong><a href="https://jhc.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">JOHN Class</a></strong> at <strong><a href="https://zhiyuan.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Zhiyuan College</a>, <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Shanghai Jiao Tong University</a></strong>.</p><p class="hometown-copy">I now live in Shanghai. My hometown, Wenling, is a coastal city in Taizhou, Zhejiang, known for its food. Guming (古茗) started in Wenling, where its “Universe Flagship Store” stands today. Xin Rong Ji, founded in Linhai, also has a branch there.</p><p>Everyday needs often inspire my projects. I built Trajectory to plan rail journeys and CP Tester to run local tests on my code in VS Code. I also teach, share course materials, and develop software for school administration.</p><p>I enjoy working through logic puzzles, math problems, and programming challenges on my own, then comparing approaches with others.</p></div>
         </div>
-        <aside class="about-aside" aria-label="Profile details"><div class="aside-top"><span class="status-dot"></span><span data-lang="zh">学习与开发方向</span><span data-lang="en">Studies and interests</span></div><div class="aside-row"><span data-lang="zh">学校</span><span data-lang="en">University</span><strong>Shanghai Jiao Tong University</strong></div><div class="aside-row"><span data-lang="zh">关注方向</span><span data-lang="en">Focus</span><strong>CS · Tools · Education</strong></div><div class="code-foot">const curiosity = true;</div></aside>
+        <aside class="about-aside" aria-label="Profile details">
+          <div class="aside-top"><span class="status-dot"></span><span data-lang="zh">学习与开发方向</span><span data-lang="en">Studies and interests</span></div>
+          <div class="aside-row"><span data-lang="zh">地点</span><span data-lang="en">Location</span><strong data-lang="zh">中国-上海-闵行</strong><strong data-lang="en">Minhang, Shanghai, China</strong></div>
+          <div class="aside-row"><span data-lang="zh">学校</span><span data-lang="en">University</span><strong>Shanghai Jiao Tong University</strong></div>
+          <div class="aside-row"><span data-lang="zh">关注方向</span><span data-lang="en">Focus</span><strong>CS · Tools · Education</strong></div>
+          <div class="code-foot">const curiosity = true;</div>
+        </aside>
       </div>
     </section>
 
@@ -211,179 +225,240 @@
     <section id="skills" class="project-skills" aria-labelledby="skills-title"><div class="section-heading"><div><p class="eyebrow">TOOLBOX</p><h3 id="skills-title"><span data-lang="zh">技术与工具</span><span data-lang="en">Languages & tools</span></h3></div><span class="section-symbol" aria-hidden="true">&lt;/&gt;</span></div><div class="skills-icons"><img data-asset="skills" src="assets/skills-dark.svg" alt="C、C++、Python、JavaScript、Bash、HTML、CSS、Markdown、LaTeX、VS Code、PyCharm、Git、CMake、Linux、Node.js 和 SQLite 的图标" width="720" height="150"><div class="skills-extra"><span class="skill-logo skill-logo-wsl" title="WSL"><img src="assets/skills-extra/windows11.svg" alt="WSL" width="52" height="52"></span><span class="skill-logo skill-logo-gcc" title="GCC"><img src="assets/skills-extra/gcc.svg" alt="GCC" width="52" height="52"></span><span class="skill-logo skill-logo-jupyter" title="Jupyter"><img src="assets/skills-extra/jupyter.svg" alt="Jupyter" width="52" height="52"></span><span class="skill-logo skill-logo-origin" title="Origin"><img src="assets/skills-extra/origin.ico" alt="Origin" width="52" height="52"></span><span class="skill-logo skill-logo-labview" title="LabVIEW"><img src="assets/skills-extra/labview.svg" alt="LabVIEW" width="52" height="52"></span><span class="skill-logo skill-logo-geogebra" title="GeoGebra"><img src="assets/skills-extra/geogebra.svg" alt="GeoGebra" width="52" height="52"></span><span class="skill-logo skill-logo-mermaid" title="Mermaid"><img src="assets/skills-extra/mermaid.svg" alt="Mermaid" width="52" height="52"></span></div></div><div class="skills-grid"><div class="skill-category"><h4><span data-lang="zh">编程语言与网页</span><span data-lang="en">Programming & web</span></h4><p>C <span>·</span> C++ <span>·</span> Python <span>·</span> JavaScript <span>·</span> Bash/Shell <span>·</span> HTML/CSS</p></div><div class="skill-category"><h4><span data-lang="zh">开发环境</span><span data-lang="en">Development</span></h4><p>VS Code <span>·</span> PyCharm <span>·</span> Node.js <span>·</span> WSL <span>·</span> Git <span>·</span> CMake <span>·</span> GCC</p></div><div class="skill-category"><h4><span data-lang="zh">数据与图示</span><span data-lang="en">Data & diagrams</span></h4><p>Jupyter <span>·</span> SQLite <span>·</span> Origin <span>·</span> LabVIEW <span>·</span> GeoGebra <span>·</span> Mermaid</p></div><div class="skill-category"><h4><span data-lang="zh">文档</span><span data-lang="en">Documentation</span></h4><p>Markdown <span>·</span> LaTeX</p></div></div></section>
     </section>
 
-
-
-    <section id="beyond" class="section wrap" aria-labelledby="beyond-title">
+    <section id="beyond" class="section wrap after-hours" aria-labelledby="beyond-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">04 / OFF THE CLOCK</p>
-          <h2 id="beyond-title"><span data-lang="zh">代码之外</span><span data-lang="en">Beyond code</span></h2>
-          <p class="beyond-intro"><span data-lang="zh">课余时间，我喜欢竞速游戏、棋类、音乐和运动。</span><span data-lang="en">Outside of programming, I enjoy racing games, board games, music, and sports.</span></p>
+          <p class="eyebrow">04 / ARCADE</p>
+          <h2 id="beyond-title"><span data-lang="zh">游戏与赛道</span><span data-lang="en">Games &amp; tracks</span></h2>
         </div>
       </div>
       <div class="beyond-grid">
-        <div class="beyond-games">
-          <article class="beyond-card racing">
-            <header class="beyond-visual">
-              <img src="assets/beyond-games.svg?v=sky-1" alt="" width="640" height="360">
-              <div>
-                <span class="beyond-visual-label" aria-hidden="true">01 / Play</span>
-                <h3><span data-lang="zh">QQ 飞车</span><span data-lang="en">QQ Speed</span></h3>
-                <div class="racing-meta">
-                  <code>UID 44758614</code>
-                  <span>iOS / QQ</span>
-                  <a href="https://www.douyin.com/user/MS4wLjABAAAA5cQxzhgNTyrF6Nzu1o-rQjxXcQnFDkVfGVZofKXqukvKc4JqRauw4z-jXmtkR6JV"><span data-lang="zh">车队 · 云曦</span><span data-lang="en">Yunxi team</span> <svg class="icon" aria-hidden="true"><use href="#ic-link"/></svg></a>
-                </div>
-              </div>
-              <img class="track-preview" src="assets/tracks/165.webp" fetchpriority="low" alt="" width="528" height="260" hidden>
-            </header>
-            <div class="racing-profile">
-              <p data-lang="zh">多个赛季保持千分车神及以上段位，已集齐 T 系列和联赛系列赛车。参与车队入队考核和赛事组织，熟悉 S-联赛。</p>
-              <p data-lang="en">I’ve held Racing God rank with over 1,000 points across multiple seasons. I help run team tryouts and races, and follow the S-League. My collection includes every T-series and league car.</p>
-              <div class="track-group strongest">
-                <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5 4 4-7 4 7 5-4-2 10H5zM6 20h12"/></svg><span data-lang="zh">个人王图</span><span data-lang="en">My strongest tracks</span></h4>
-                <ul class="track-list">
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/165.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/165.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">流觞曲水</span><span data-lang="en">Utopia</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/190.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/190.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">心渊</span><span data-lang="en">Soulrift</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/158.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/158.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">特洛伊环城</span><span data-lang="en">The Circular City of Troy</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/173.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/173.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">泰坦之巅</span><span data-lang="en">Titan’s Peak</span>
-                  </a></li>
-                </ul>
-              </div>
-              <div class="track-group favorites">
-                <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4c5-4 11 4 16 0v10c-6 4-11-4-16 0"/></svg><span data-lang="zh">偏好地图</span><span data-lang="en">Favorite tracks</span></h4>
-                <ul class="track-list">
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/185.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/185.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">火星基地</span><span data-lang="en">Mars Base</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/180.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/180.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">八闽山海</span><span data-lang="en">Mountains and Seas of Fujian</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/163.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/163.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">雪境裂渊</span><span data-lang="en">Snow Chasm</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/153.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/153.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">赤城红叶</span><span data-lang="en">Crimson Leaves Town</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/118.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/118.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">一路向黔</span><span data-lang="en">All the way to Qian</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/205.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/205.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">踏雪寻春</span><span data-lang="en">Spring’s Footsteps</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/37.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/37.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">秋名山</span><span data-lang="en">Scenic Hills</span>
-                  </a></li>
-                  <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/135.html" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/tracks/135.webp" alt="" width="528" height="260" fetchpriority="low">
-                    <span data-lang="zh">决战！雪山之巅</span><span data-lang="en">Decisive Battle! Top of Snow Mountain</span>
-                  </a></li>
-                </ul>
+        <article id="games" class="pavilion beyond-games">
+          <header class="pavilion-head">
+            <div>
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l2-1 3-5h8l3 5 2 1v3M3 16v3h3v-3h12v3h3v-3M5 11h14m-13 2 2 1m10-1-2 1"/></svg><span data-lang="zh">QQ 飞车</span><span data-lang="en">QQ Speed</span></h3>
+              <div class="racing-meta">
+                <code>UID 44758614</code>
+                <span>iOS / QQ</span>
+                <a href="https://www.douyin.com/user/MS4wLjABAAAA5cQxzhgNTyrF6Nzu1o-rQjxXcQnFDkVfGVZofKXqukvKc4JqRauw4z-jXmtkR6JV"><span data-lang="zh">车队 · 云曦</span><span data-lang="en">Yunxi team</span> <svg class="icon" aria-hidden="true"><use href="#ic-link"/></svg></a>
               </div>
             </div>
-          </article>
-          <ul class="beyond-list other-games">
+            <svg class="engraving roadster" viewBox="0 0 212 72" aria-hidden="true">
+              <defs>
+                <g id="speed-rim">
+                  <circle r="12.1" class="cut"/><circle r="8.7"/><circle r="6" class="fine"/>
+                  <g class="spokes"><path d="M0-9V9M-9 0H9M-6.4-6.4 6.4 6.4M6.4-6.4-6.4 6.4" class="fine"/><circle r="2" class="lamp"/></g>
+                </g>
+              </defs>
+              <path class="faint" d="M9 61h191M1 65h48m68 0h62M50 35l25-16 12 7L108 9l26 21 18-9 16 12 12-8 28 20"/>
+              <path class="fine" d="m93 21 15-12 13 12-11-6-4 4-3-2-10 6m60 7 8-7 8 8m10 2 4-2 9 5"/>
+              <g class="streaks"><path d="M0 41h58M9 46h48M27 51h46m-61 5h28"/></g>
+              <path class="cut" d="M51 37l15-4 27-9q14-6 38-2l26 12 22 3 17 8 4 9-9 2H53l-5-7z"/>
+              <path class="ink" d="M73 34q20-10 34-10l16 1 23 9-35 2-23-3z"/>
+              <path d="m112 24 2 11m10-10 15 10m8-2-2-4 8 1-1 4M56 38l15 4 13-3 44 3 27-6M92 43l-4 9h50l13-8M99 46l28-1-10 4h-16zM154 38l24 2m-3 9 20-1-4 5-14-1M63 34l-8-4m0-3 12 1 3 2-23-1v-2z"/>
+              <path class="lamp" d="m49 39 17 2-6 3-10-2zm125 2 16 3 4 3-14-2z"/>
+              <g class="car-lamps"><path d="M193 44h17m-14 3h10" class="accent-line"/></g>
+              <use href="#speed-rim" x="75" y="49"/><use href="#speed-rim" x="162" y="49"/>
+              <path class="fine" d="M37 20v12m-6-6h12m136-16v12m-6-6h12"/>
+              <path class="lamp glimmer" d="m140 4 1.4 5 5 1.5-5 1.4-1.4 5-1.4-5-5-1.4 5-1.5z"/>
+            </svg>
+          </header>
+          <p data-lang="zh">多个赛季保持<strong>千分车神</strong>及以上段位，已集齐 T 系列和联赛系列赛车。参与车队入队考核和赛事组织，熟悉 S-联赛。</p>
+          <p data-lang="en">I’ve held <strong>Racing God</strong> rank with over 1,000 points across multiple seasons. I help run team tryouts and races, and follow the S-League. My collection includes every T-series and league car.</p>
+          <ul class="beyond-list game-list">
             <li>
-              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span data-lang="zh">和平精英</span><span data-lang="en">Peacekeeper Elite</span></h3>
-              <p data-lang="zh">连续多赛季达到高星王牌，多次随队跻身线上赛前三。主要负责指挥，兼任驾驶员或狙击手。偏爱经典模式的海岛和山谷。超体对抗中常用幻影猎手和闪电尖兵，也可根据阵容选用次元极客或战地医师。</p>
-              <p data-lang="en">I’ve reached high-star Ace in consecutive seasons and placed in the top three in several online squad tournaments. I usually lead the squad and can also drive or snipe. My favorite classic maps are Island and Valley. In Superpower Showdown, I play Phantom Hunter (幻影猎手) or Lightning Vanguard (闪电尖兵), switching to Dimensional Geek (次元极客) or Combat Medic (战地医师) as needed.</p>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span data-lang="zh">和平精英</span><span data-lang="en">Peacekeeper Elite</span></h4>
+              <p data-lang="zh">连续多赛季达到<strong>高星王牌</strong>，多次随队跻身线上赛前三。主要负责指挥，兼任驾驶员或狙击手。偏爱经典模式的海岛和山谷。超体对抗中常用幻影猎手和闪电尖兵，也可根据阵容选用次元极客或战地医师。</p>
+              <p data-lang="en">I’ve reached <strong>high-star Ace</strong> in consecutive seasons and placed in the top three in several online squad tournaments. I usually lead the squad and can also drive or snipe. My favorite classic maps are Island and Valley. In Superpower Showdown, I play Phantom Hunter (幻影猎手) or Lightning Vanguard (闪电尖兵), switching to Dimensional Geek (次元极客) or Combat Medic (战地医师) as needed.</p>
             </li>
             <li>
-              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/></svg><span data-lang="zh">我的世界</span><span data-lang="en">Minecraft</span></h3>
-              <p data-lang="zh">喜欢研究红石电路和生存模式下的自动化装置。设计机器时，我注重结构简洁、功能实用，也讲究与基地建筑风格的协调。</p>
-              <p data-lang="en">I enjoy building redstone circuits and automating tasks in survival mode. I design simple, practical machines that fit the architecture of my base.</p>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/></svg><span data-lang="zh">我的世界</span><span data-lang="en">Minecraft</span></h4>
+              <p data-lang="zh">喜欢研究<strong>红石电路</strong>和生存模式下的自动化装置。设计机器时，我注重结构简洁、功能实用，也讲究与基地建筑风格的协调。</p>
+              <p data-lang="en">I enjoy building <strong>redstone circuits</strong> and automating tasks in survival mode. I design simple, practical machines that fit the architecture of my base.</p>
             </li>
             <li>
-              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6c0 4-2 6-5 6s-5-2-5-6zM7 5H3c0 5 1.5 7 4.5 7M17 5h4c0 5-1.5 7-4.5 7M12 15v3m-5 3 1-3h8l1 3z"/></svg><span data-lang="zh">其他游戏与赛事</span><span data-lang="en">Other games and esports</span></h3>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6c0 4-2 6-5 6s-5-2-5-6zM7 5H3c0 5 1.5 7 4.5 7M17 5h4c0 5-1.5 7-4.5 7M12 15v3m-5 3 1-3h8l1 3z"/></svg><span data-lang="zh">其他游戏与赛事</span><span data-lang="en">Other games and esports</span></h4>
               <p data-lang="zh">还喜欢《皇室战争》《王者荣耀》《明日方舟》和 CS:GO，关注 QQ 飞车、王者荣耀、PUBG 和 CS:GO 的联赛。</p>
               <p data-lang="en">I also play Clash Royale, Honor of Kings, Arknights, and CS:GO. I follow the competitive leagues for QQ Speed, Honor of Kings, PUBG, and CS:GO.</p>
             </li>
           </ul>
+        </article>
+      </div>
+      <div class="track-album" id="tracks">
+        <div class="track-group strongest">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5 4 4-7 4 7 5-4-2 10H5zM6 20h12"/></svg><span data-lang="zh">QQ 飞车 · 个人王图</span><span data-lang="en">QQ Speed · My strongest tracks</span></h3>
+          <ul class="track-list">
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/165.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/165.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">流觞曲水</span><span data-lang="en">Utopia</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/190.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/190.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">心渊</span><span data-lang="en">Soulrift</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/158.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/158.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">特洛伊环城</span><span data-lang="en">The Circular City of Troy</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/173.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/173.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">泰坦之巅</span><span data-lang="en">Titan’s Peak</span>
+            </a></li>
+          </ul>
         </div>
-        <div class="beyond-pair">
-          <article class="beyond-card">
-            <header class="beyond-visual">
-              <img src="assets/beyond-arts.svg?v=sky-1" alt="" width="640" height="360">
-              <div>
-                <span class="beyond-visual-label" aria-hidden="true">02 / Create</span>
-                <h3><span data-lang="zh">文艺</span><span data-lang="en">Arts &amp; hobbies</span></h3>
-              </div>
-            </header>
-            <ul class="beyond-list">
-              <li>
-                <h4><span data-lang="zh">棋类</span><span data-lang="en">Board games</span></h4>
-                <p data-lang="zh">最擅长中国象棋，也喜欢国际象棋、五子棋、斗兽棋和黑白棋。</p>
-                <p data-lang="en">Chinese chess is my strongest game. I also play chess, Gomoku, Jungle, and Reversi.</p>
-              </li>
-              <li>
-                <h4><span data-lang="zh">乐器</span><span data-lang="en">Instruments</span></h4>
-                <p data-lang="zh">以架子鼓为主，已取得六级证书，也会演奏陶笛、口琴、非洲鼓和尤克里里。</p>
-                <p data-lang="en">I hold a Level 6 certificate in drum kit performance. I also play the ocarina, harmonica, African drums, and ukulele.</p>
-              </li>
-              <li>
-                <h4><span data-lang="zh">其他爱好</span><span data-lang="en">Other interests</span></h4>
-                <p data-lang="zh">喜欢书法、拼豆、魔方和美食。</p>
-                <p data-lang="en">I enjoy calligraphy, fuse bead art, Rubik’s Cubes, and exploring local cuisines.</p>
-              </li>
-            </ul>
-          </article>
-          <article class="beyond-card">
-            <header class="beyond-visual">
-              <img src="assets/beyond-sports.svg?v=sky-1" alt="" width="640" height="360">
-              <div>
-                <span class="beyond-visual-label" aria-hidden="true">03 / Move</span>
-                <h3><span data-lang="zh">运动</span><span data-lang="en">Sports</span></h3>
-              </div>
-            </header>
-            <ul class="beyond-list">
-              <li>
-                <h4><span data-lang="zh">足球</span><span data-lang="en">Football</span></h4>
-                <p data-lang="zh">司职守门员，擅长门线扑救，脚下技术仍有提升空间。</p>
-                <p data-lang="en">I’m a goalkeeper with strong goal-line reflexes and room to improve my footwork.</p>
-              </li>
-              <li>
-                <h4><span data-lang="zh">羽毛球</span><span data-lang="en">Badminton</span></h4>
-                <p data-lang="zh">擅长网前小球与劈吊。</p>
-                <p data-lang="en">I specialize in net shots and sliced drops.</p>
-              </li>
-              <li>
-                <h4><span data-lang="zh">匹克球</span><span data-lang="en">Pickleball</span></h4>
-                <p data-lang="zh">获得匹克球课双败淘汰赛季军。</p>
-                <p data-lang="en">I placed third in my class’s double-elimination tournament.</p>
-              </li>
-              <li>
-                <h4><span data-lang="zh">乒乓球</span><span data-lang="en">Table tennis</span></h4>
-                <p data-lang="zh">接受过多年训练，曾在温岭市小学乒乓球联赛中随队进入团体八强，个人赛打入四强。</p>
-                <p data-lang="en">I trained for several years. In Wenling’s primary school league, I reached the individual semifinals and the team quarterfinals.</p>
-              </li>
-            </ul>
-          </article>
+        <div class="track-group favorites">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4c5-4 11 4 16 0v10c-6 4-11-4-16 0"/></svg><span data-lang="zh">偏好地图</span><span data-lang="en">Favorite tracks</span></h3>
+          <ul class="track-list">
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/185.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/185.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">火星基地</span><span data-lang="en">Mars Base</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/180.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/180.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">八闽山海</span><span data-lang="en">Mountains and Seas of Fujian</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/163.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/163.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">雪境裂渊</span><span data-lang="en">Snow Chasm</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/153.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/153.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">赤城红叶</span><span data-lang="en">Crimson Leaves Town</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/118.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/118.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">一路向黔</span><span data-lang="en">All the way to Qian</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/205.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/205.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">踏雪寻春</span><span data-lang="en">Spring’s Footsteps</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/37.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/37.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">秋名山</span><span data-lang="en">Scenic Hills</span>
+            </a></li>
+            <li><a class="track" href="https://speedm.qq.com/zlkdatasys/data/maps/135.html" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tracks/135.webp" alt="" width="528" height="260" fetchpriority="low">
+              <span data-lang="zh">决战！雪山之巅</span><span data-lang="en">Decisive Battle! Top of Snow Mountain</span>
+            </a></li>
+          </ul>
         </div>
+      </div>
+      <a class="next-pastime" href="#pastimes"><span data-lang="zh">下一页 · 文艺与运动</span><span data-lang="en">Next · Arts &amp; sports</span> <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section id="pastimes" class="section wrap after-hours" aria-labelledby="pastimes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">05 / PASTIMES</p>
+          <h2 id="pastimes-title"><span data-lang="zh">文艺与运动</span><span data-lang="en">Arts &amp; sports</span></h2>
+        </div>
+      </div>
+      <div class="beyond-grid">
+        <article id="arts" class="pavilion arts">
+          <header class="pavilion-head">
+            <div>
+              <span class="pavilion-mark" aria-hidden="true">Create</span>
+              <h3><span data-lang="zh">文艺</span><span data-lang="en">Arts</span></h3>
+            </div>
+            <svg class="engraving studio" viewBox="0 0 212 72" aria-hidden="true">
+              <path class="faint" d="M6 56q72 13 124-20t81-8M6 52q72 13 124-20t81-8M6 48q72 13 124-20t81-8M6 44q72 13 124-20t81-8M6 40q72 13 124-20t81-8"/>
+              <g class="notes">
+                <path d="M31 37V23l11-4v14m-11-6 11-4m81 4V8l7 6m57 20V20l10-3v14m-10-7 10-3"/>
+                <g class="lamp"><ellipse cx="28" cy="37" rx="3" ry="2"/><ellipse cx="39" cy="33" rx="3" ry="2"/><ellipse cx="120" cy="27" rx="3" ry="2"/><ellipse cx="184" cy="34" rx="3" ry="2"/><ellipse cx="194" cy="31" rx="3" ry="2"/></g>
+              </g>
+              <path class="faint" d="M21 66h181M45 62h142"/>
+              <g transform="rotate(-8 88 44)">
+                <path class="cut" d="M61 33v22c0 11 52 11 52 0V33Z"/>
+                <ellipse class="ink" cx="87" cy="33" rx="26" ry="7"/>
+                <ellipse cx="87" cy="32" rx="22.8" ry="5.2" class="fine"/>
+                <path d="M61 52c0 11 52 11 52 0M61 37c0 11 52 11 52 0M62 39l5 16 7-12 7 17 7-16 7 16 7-18 6 13 5-17"/>
+                <g class="accent-line"><path d="M69 39v8m18-5v9m19-12v8"/></g>
+                <g class="stick-a"><path d="m54 4 32 28-30-30z"/><circle cx="86" cy="32" r="1.4" class="lamp"/></g>
+                <g class="stick-b"><path d="m91 33 22-26-1-2z"/><circle cx="91" cy="33" r="1.5" class="lamp"/></g>
+              </g>
+              <path class="cut" d="M135 55c2-11 17-12 18-24l-8 1-8 6-5-2-1-5 9-13 8-5 1-8 6 6 4-6 2 9q18 6 16 27l-4-4q0 10-4 16z"/>
+              <path d="M137 54h34l2 4h-39zm0 4-6 4v3h46v-3l-6-4m-5-7c5-13 0-27-6-31m3-2q6 3 10 14M150 17l-6 6m-7 6-3 4m9 0 9-5 5 1m2 9q-2 6-8 10"/>
+              <circle class="lamp" cx="147" cy="22" r="1.25"/>
+              <path class="lamp glimmer" d="m46 5 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/>
+            </svg>
+          </header>
+          <ul class="beyond-list">
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 3-4 5-3-6 1-2-3 5-5 4-1V1l3 3c5 4 3 11 1 14zm0 0-2 4h18l-3-4m-7-11h.2"/></svg><span data-lang="zh">棋类</span><span data-lang="en">Board games</span></h4>
+              <p data-lang="zh">最擅长中国象棋，也喜欢国际象棋、五子棋、斗兽棋和黑白棋。</p>
+              <p data-lang="en">Chinese chess is my strongest game. I also play chess, Gomoku, Jungle, and Reversi.</p>
+            </li>
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17V5l11-2v12M10 9l11-2"/><ellipse cx="6.6" cy="17.8" rx="3.4" ry="2.8"/><ellipse cx="17.6" cy="15.7" rx="3.4" ry="2.8"/></svg><span data-lang="zh">乐器</span><span data-lang="en">Instruments</span></h4>
+              <p data-lang="zh">以<strong>架子鼓</strong>为主，已取得六级证书，也会演奏陶笛、口琴、非洲鼓和尤克里里。</p>
+              <p data-lang="en">I hold a Level 6 certificate in <strong>drum kit</strong> performance. I also play the ocarina, harmonica, African drums, and ukulele.</p>
+            </li>
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Zm9-3v6m-3-3h6m-2 12v4m-2-2h4"/></svg><span data-lang="zh">其他爱好</span><span data-lang="en">Other interests</span></h4>
+              <p data-lang="zh">喜欢书法、拼豆、魔方和美食。</p>
+              <p data-lang="en">I enjoy calligraphy, fuse bead art, Rubik’s Cubes, and exploring local cuisines.</p>
+            </li>
+          </ul>
+        </article>
+        <article id="sports" class="pavilion sports">
+          <header class="pavilion-head">
+            <div>
+              <span class="pavilion-mark" aria-hidden="true">Move</span>
+              <h3><span data-lang="zh">运动</span><span data-lang="en">Sports</span></h3>
+            </div>
+            <svg class="engraving court" viewBox="0 0 212 72" aria-hidden="true">
+              <path class="faint" d="m13 63 30-12h130l29 12zM6 68h200M46 61h114m25-2h-26M32 55h35m-11-3-6 11m98-12 9 12"/>
+              <path class="return-shot" d="M15 50q56-65 113-25m21 19q-26-39-63-32"/>
+              <path class="fine" d="M10 39q28-27 51-28m73-4h20M33 33h14m130 5h18m-25 5h35m-6 6h8"/>
+              <g transform="translate(73 42)">
+                <g class="match-ball">
+                  <circle r="23" class="cut"/>
+                  <g class="ink"><path d="m0-10 10 7-4 11H-6l-4-11zM-8-21-5-17H5l3-4m10 7-4 4 5 10 4-1m-4 14-6-1-6 7 1 3m-16 0 1-3-6-7-6 1m-4-14 4 1 5-10-4-4"/>
+                  </g>
+                  <path d="M0-10v-7m10 14 9 3m-13 8 7 4M-6 8l-7 4m3-15-9 3M5-17l9 7m-28 0 9-7m-2 36H7m-26-19v13m38-13v13"/>
+                  <path class="fine" d="M-14 6q1 6 7 9m9-35q5 0 9 4"/>
+                </g>
+              </g>
+              <g class="shuttle">
+                <path class="cut" d="m130 43 31-34 6 1 7-2 4 5 6 1 2 6 6 5-1 6 3 5-50 17z"/>
+                <path d="m133 45 34-35m-32 37 43-34m-40 36 47-29m-44 31 51-26m-49 27 48-21m-48-1 18 17m-15-20 19 18m-31-7 14 13"/>
+                <path class="ink" d="m131 41 14 12-6 6c-9 9-25-4-15-12z"/>
+                <path d="m128 44 13 12m-14-10 12 12"/>
+              </g>
+              <path class="lamp glimmer" d="m111 22 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/>
+            </svg>
+          </header>
+          <ul class="beyond-list">
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 8 4 3-1.5 4h-5L8 11Zm0 0V4m4 7 4-1m-5.5 5 2 4m-7-4-2 4M8 11l-4-1M9 3l3 1 3-1m6 4-1 3 2 3m-20 0 2-3-1-3m2 11 2.5 1L9 21m6 0 1.5-2 2.5-1"/></svg><span data-lang="zh">足球</span><span data-lang="en">Football</span></h4>
+              <p data-lang="zh">司职<strong>守门员</strong>，擅长门线扑救，脚下技术仍有提升空间。</p>
+              <p data-lang="en">I’m a <strong>goalkeeper</strong> with strong goal-line reflexes and room to improve my footwork.</p>
+            </li>
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 5 5m-4-6L15 2l3 1 3 3 1 3-12 10-2 2c-3 3-8-2-5-5zm3 1L18 3m-9 14 12-11M9 10l5 5"/></svg><span data-lang="zh">羽毛球</span><span data-lang="en">Badminton</span></h4>
+              <p data-lang="zh">擅长网前小球与劈吊。</p>
+              <p data-lang="en">I specialize in net shots and sliced drops.</p>
+            </li>
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 3 19l5-5V9l6-6c2-1 8 5 7 7l-6 6h-5zm3-7 2 2m2-10 6 6"/><circle cx="18" cy="20" r="2.3"/></svg><span data-lang="zh">匹克球</span><span data-lang="en">Pickleball</span></h4>
+              <p data-lang="zh">获得匹克球课双败淘汰赛<strong>季军</strong>。</p>
+              <p data-lang="en">I placed third in my class’s double-elimination tournament.</p>
+            </li>
+            <li>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 21-3-3 5-5V9c0-5 6-10 11-4s0 11-4 11h-4zm2-8 3 3M9 7l8 8"/><circle cx="18.5" cy="20" r="2.5"/></svg><span data-lang="zh">乒乓球</span><span data-lang="en">Table tennis</span></h4>
+              <p data-lang="zh">接受过多年训练，曾在温岭市小学乒乓球联赛中随队进入团体八强，<strong>个人赛打入四强</strong>。</p>
+              <p data-lang="en">I trained for several years. In Wenling’s primary school league, I reached the <strong>individual semifinals</strong> and the team quarterfinals.</p>
+            </li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section id="contact" class="contact-section wrap" aria-labelledby="contact-title">
       <div class="contact-panel">
         <div class="contact-copy">
-          <p class="eyebrow">05 / SAY HELLO</p>
+          <p class="eyebrow">06 / SAY HELLO</p>
           <h2 id="contact-title"><span data-lang="zh">联系我</span><span data-lang="en">Get in touch</span></h2>
           <p class="contact-intro" data-lang="zh">欢迎与我交流项目开发、课程学习或合作事宜。</p>
           <p class="contact-intro" data-lang="en">I welcome questions about my projects and courses, as well as ideas for collaboration.</p>

@@ -60,6 +60,7 @@ async function render(page) {
       [87,121,13,2.18, 101,74,11],
       [148,151,19,1.87, 162,68,19],
       [206,158,14,1.93, 221,74,17],
+      [238,143,9,1.63, 238,91,10],
       [275,179,14,1.85, 256,94,19]
     ];
     window.sample=({size,at,t,day,card,jpg})=>{
@@ -96,7 +97,7 @@ async function render(page) {
         await save(key+'-tall',[720,1536],i,0,day);
       }
     }
-    const t=[0,2.1,11.9,4.7,2,1.3][i];
+    const t=[0,2.1,11.9,4.7,2,1,1.3][i];
     const card=[600,200];
     if(enabled('stills')||enabled('cards'))await save(name+'-small',card,i,t+.625,0,true);
     if(enabled('cards'))await movie(name,16,96,j=>draw(card,i,t+j/16,0,true,true),true);

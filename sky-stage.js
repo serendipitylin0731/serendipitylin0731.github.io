@@ -18,8 +18,8 @@
   let trip,inspection,renderer,world,blocked=false,frame,last=0,time=0;
   let framing={};
   let flight,desired=0,w=0,h=0,crop=0;
-  const anchors=[.714,.731,.65,.714,.527,.267];
-  const portraitAnchors=[.511,.737,.627,.699,.715,.302];
+  const anchors=[.714,.731,.65,.714,.228,.5,.267];
+  const portraitAnchors=[.511,.737,.627,.699,.715,.713,.302];
   const small=(navigator.deviceMemory||8)<=4||Math.min(screen.width,screen.height)<480;
   const fixed=new URLSearchParams(location.search).get('quality')==='high';
   // Keep the output surface at display density. Only a camera travelling
@@ -123,10 +123,7 @@
     const density=Math.min(Math.max(1,devicePixelRatio),3,limit/Math.max(w,h),Math.sqrt(pixels/(w*h)));
     const x=Math.max(1,Math.round(w*density)),y=Math.max(1,Math.round(h*density));
     if(canvas.width!==x||canvas.height!==y)renderer.setSize(x,y,false);
-    if(!world)world=Bay.make(renderer,small,()=>{
-      const now=new Date();
-      return now.getHours()*3600+now.getMinutes()*60+now.getSeconds()+now.getMilliseconds()*.001;
-    },window.island?.count);
+    if(!world)world=Bay.make(renderer,small,window.island?.clock,window.island?.count);
     world.quality(quality);
     return true;
   }
@@ -138,7 +135,7 @@
     const phase=(at%names.length+names.length)%names.length;
     const a=Math.floor(phase),b=(a+1)%names.length,f=phase-a;
     const aim=i=>{
-      const destination=i===5&&h<=715?.76:portraitAnchors[i];
+      const destination=i===6&&h<=715?.76:portraitAnchors[i];
       if(!crop&&i===0&&w/h<=4/3)return .70;
       return Math.min(1,Math.max(0,crop>0?
         (anchors[i]-crop*destination)/(1-crop):anchors[i]));

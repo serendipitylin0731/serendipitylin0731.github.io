@@ -583,78 +583,6 @@
     shortcut('current', current); shortcut('resources', resources); shortcut('skills', skills);
     resources.id = 'project-resources';
   }
-  function setupBeyondViews() {
-    const section = document.getElementById('beyond');
-    const cards = [...section.querySelectorAll('.beyond-grid > div')];
-    // Reuse the banner for a larger view without covering nearby track names.
-    const preview = section.querySelector('.track-preview');
-    const racing = section.querySelector('.racing');
-    function previewTrack(event) {
-      const track = event.target.closest('.track');
-      if (!track || event.pointerType === 'touch') return;
-      const src = track.querySelector('img').src;
-      if (preview.src !== src) preview.src = src;
-      preview.hidden = false;
-    }
-    racing.addEventListener('pointerover', previewTrack);
-    racing.addEventListener('focusin', previewTrack);
-    racing.addEventListener('pointerout', event => {
-      if (!event.relatedTarget?.closest?.('.track-list')) preview.hidden = true;
-    });
-    racing.addEventListener('focusout', () => { preview.hidden = true; });
-    const labels = [['游戏', 'Games'], ['文艺与运动', 'Arts & sports']];
-    if (cards.length !== labels.length) return;
-    const icons = [
-      '<path d="M7 5h10c3 0 4 3 5 10 .5 4-2 5-4 3l-3-3H9l-3 3c-2 2-4.5 1-4-3C3 8 4 5 7 5Z"/><path d="M6 10h4M8 8v4m7-1h.1m2.8-2h.1"/>',
-      '<path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.7" cy="17.8" rx="3.3" ry="2.7"/><ellipse cx="17.7" cy="15.8" rx="3.3" ry="2.7"/>'
-    ];
-    const tabs = document.createElement('div');
-    tabs.className = 'beyond-tabs';
-    tabs.setAttribute('role', 'tablist');
-    section.querySelector('.beyond-grid').before(tabs);
-    let selected = 0;
-    const buttons = cards.map((card, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'beyond-tab';
-      button.id = `beyond-tab-${index}`;
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-controls', `beyond-view-${index}`);
-      button.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[index]}</svg><span data-lang="zh">${labels[index][0]}</span><span data-lang="en">${labels[index][1]}</span>`;
-      card.id = `beyond-view-${index}`;
-      card.setAttribute('role', 'tabpanel');
-      card.setAttribute('aria-labelledby', button.id);
-      card.tabIndex = 0;
-      tabs.append(button);
-      return button;
-    });
-    function activate(index, focus = false) {
-      const changed = selected !== index;
-      selected = index;
-      cards.forEach((card, i) => {
-        card.hidden = i !== selected;
-        buttons[i].setAttribute('aria-selected', String(i === selected));
-        buttons[i].tabIndex = i === selected ? 0 : -1;
-      });
-      if (changed) document.dispatchEvent(new CustomEvent('deck:layoutchange', { detail: { reset: true } }));
-      if (focus) buttons[selected].focus({ preventScroll: true });
-    }
-    buttons.forEach((button, index) => button.addEventListener('click', () => activate(index)));
-    tabs.addEventListener('keydown', event => {
-      let index = selected;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') index = (selected + 1) % cards.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') index = (selected + cards.length - 1) % cards.length;
-      else if (event.key === 'Home') index = 0;
-      else if (event.key === 'End') index = cards.length - 1;
-      else return;
-      event.preventDefault();
-      activate(index, true);
-    });
-    const labelTabs = () => tabs.setAttribute('aria-label', currentLang() === 'en' ? 'Interests' : '兴趣分类');
-    new MutationObserver(labelTabs).observe(root, { attributes: true, attributeFilter: ['lang'] });
-    labelTabs();
-    activate(0);
-  }
   function setupRecommendations() {
     const section = document.getElementById('hero-recommendations');
     const container = section.querySelector('.recommendation-links');
@@ -669,8 +597,8 @@
       { zh: '软件项目', en: 'Software projects', href: '#projects/software' },
       { zh: '资料分享', en: 'Shared resources', href: '#projects', tab: 'project-tab-resources' },
       { zh: '技术与工具', en: 'Languages & tools', href: '#skills' },
-      { zh: '游戏', en: 'Games', href: '#beyond', tab: 'beyond-tab-0' },
-      { zh: '文艺与运动', en: 'Arts & sports', href: '#beyond', tab: 'beyond-tab-1' },
+      { zh: '游戏与赛道', en: 'Games & tracks', href: '#beyond' },
+      { zh: '文艺与运动', en: 'Arts & sports', href: '#pastimes' },
       { zh: '联系我', en: 'Get in touch', href: '#contact' }
     ];
     // Reserve the personal landmark, then give the two work cards different
@@ -714,7 +642,7 @@
         const isProject = projectChoices.includes(choice);
         link.className = 'recommendation-card';
         link.dataset.group = isProject ? 'work' : 'life';
-        const caption = isProject ? (choice.tab === 'project-tab-resources' ? 'Resources' : choice.href === '#skills' ? 'Toolkit' : 'Projects') : (choice.href === '#beyond' ? 'Life' : 'Profile');
+        const caption = isProject ? (choice.tab === 'project-tab-resources' ? 'Resources' : choice.href === '#skills' ? 'Toolkit' : 'Projects') : (['#beyond', '#pastimes'].includes(choice.href) ? 'Life' : 'Profile');
         link.innerHTML = `<span class="recommendation-kind" aria-hidden="true">${caption}</span><span class="recommendation-name"><span data-lang="zh">${choice.zh}</span><span data-lang="en">${choice.en}</span><svg class="icon" aria-hidden="true"><use href="#ic-link"/></svg></span>`;
         const clip = artwork[index];
         if (clip.dataset.scene !== scenes[index]) {
@@ -800,7 +728,6 @@
   }
   mobileTheme.addEventListener('change', syncAutomaticTheme);
   systemLight.addEventListener('change', () => { if (mobileTheme.matches) syncAutomaticTheme(); });
-  document.getElementById('year').textContent = new Date().getFullYear();
   const redrawAmbient = setupAmbientBackground();
-  setupProjectViews(); updateMeta(); restartTyping(); document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel); setupBeyondViews(); setupRecommendations();
+  setupProjectViews(); updateMeta(); restartTyping(); document.querySelectorAll('.project-carousel').forEach(setupProjectCarousel); setupRecommendations();
 })();

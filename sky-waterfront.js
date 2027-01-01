@@ -200,9 +200,13 @@ window.Bay && (window.Bay.waterfront=ctx=>{
     }
     const spray=wake.finish(root,true).geometry.attributes.position;
     spray.setUsage(T.DynamicDrawUsage);
-    const at=a=>polar(a,91+4.25*k+5*cos(4*a)+25*Math.exp(-((Math.atan2(sin(a-4.49),cos(a-4.49))/.68)**2)));
+    // The channel bends out to sea around the end of the concert pier.
+    const at=a=>{
+      const offset=(centre,width)=>Math.exp(-((Math.atan2(sin(a-centre),cos(a-centre))/width)**2));
+      return polar(a,91+4.25*k+5*cos(4*a)+25*offset(4.49,.68)+13*offset(238*rad,.285));
+    };
     move(t=>{
-      const a=[1.57,.29,4.25][k]-[.017,.026,.012][k]*t;
+      const a=[1.57,.29,4.04][k]-[.017,.026,.012][k]*t;
       const point=at(a),v=sub(at(a+.003),point);
       root.position.set(...point);
       root.rotation.y=Math.atan2(-v[2],v[0]);

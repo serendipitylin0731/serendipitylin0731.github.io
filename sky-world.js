@@ -1,5 +1,5 @@
 // A single island in metres. North is -Z. Angles around the waterfront
-// increase towards +X from the south breakwater. All six views share the
+// increase towards +X from the south breakwater. All seven views share the
 // same geometry, tide, lighting, star field, traffic and simulation time.
 (() => {
   const T = window.THREE;
@@ -358,6 +358,7 @@
     window.Bay.town(ctx);
     seed=462500833;
     window.Bay.harbour(ctx);
+    window.Bay.bandstand(ctx);
     window.Bay.airship(ctx);
     seed=3001603711;
     window.Bay.waterfront(ctx);

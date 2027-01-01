@@ -69,12 +69,12 @@
     trains[lang(0,1)].setAttribute('transform',move);
   }
 
-  const wheel=find('.beyond-tabs');
   const dots=all('.featured-carousel .carousel-dot');
-  const tabs=all('.beyond-tab');
   const methods=all('.contact-methods li');
+  const homeReader=find('#top').closest('.story-page-scroll');
   const aboutReader=find('#about').closest('.story-page-scroll');
   const fairReader=find('#beyond').closest('.story-page-scroll');
+  const stageReader=find('#pastimes').closest('.story-page-scroll');
   const contactReader=find('#contact').closest('.story-page-scroll');
   const departure=document.createElement('a');
   departure.className='departure';
@@ -82,15 +82,28 @@
   departure.innerHTML='<time></time><span data-lang="zh">成长足迹</span><span data-lang="en">Milestones</span><span aria-hidden="true">↗</span>';
   find('.about-aside').prepend(departure);
   const dial=find('time',departure);
+  // The Minhang display and the hands on the tower use one clock. China
+  // Standard Time is UTC+08:00, independent of the viewer's time zone.
+  const chinaMillis=()=>Date.now()+8*3600000;
+  const clock=()=>chinaMillis()%86400000/1000;
+  const year=find('#year');
   function readClock(){
-    const time=new Date().toTimeString().slice(0,8);
-    if(dial.textContent!==time)dial.textContent=dial.dateTime=time;
+    const stamp=new Date(chinaMillis()).toISOString().slice(0,19);
+    dial.dateTime=stamp+'+08:00';
+    dial.textContent=stamp.slice(11);
+    if(year.textContent!==stamp.slice(0,4))year.textContent=stamp.slice(0,4);
   }
-  readClock();
-  setInterval(()=>{
-    if(!document.hidden&&root.dataset.view==='about')readClock();
-  },1000);
-  const visit={feature:0,fair:0,line:0,bearing:0,shelf:0,mooring:-1};
+  let clockTimer;
+  function syncClock(){
+    clearTimeout(clockTimer);
+    const running=!document.hidden&&['about','contact'].includes(root.dataset.view);
+    if(running||!dial.dateTime)readClock();
+    if(!running)return;
+    clockTimer=setTimeout(syncClock,1000-Date.now()%1000);
+  }
+  syncClock();
+  document.addEventListener('visibilitychange',syncClock);
+  const visit={feature:0,fair:0,encore:0,line:0,bearing:0,shelf:0,mooring:-1};
   let active=false,focus=0,drawLayout=true,scroll=reader.scrollTop,cover=false;
   const tween={};
   const ms=(key,to,length)=>{
@@ -105,7 +118,8 @@
   chart.className='island-chart';
   chart.hidden=true;
   document.body.append(chart);
-  const groups=Array.from({length:6},()=>[]);
+  const groups=all('.sky-shot').map(()=>[]);
+  const stops=groups.length;
   function hit(stop,name,r,label,choose){
     const el=document.createElement('button');
     el.type='button';
@@ -126,9 +140,9 @@
   hit(1,'clock',3.56,()=>lang('成长足迹','Milestones'),()=>find('.main-nav [href="#journey"]').click());
   hit(3,'workshop',3,()=>lang('下一个精选项目','Next featured project'),()=>find('.carousel-arrow-next').click());
   const sockets=dots.map((dot,i)=>hit(3,'orbit'+i,1.38,()=>dot.getAttribute('aria-label'),()=>dot.click()));
-  hit(4,'wheel',2.7,()=>tabs[0].getAttribute('aria-selected')==='true'?lang('文艺与运动','Arts & sports'):lang('游戏','Games'),
-    ()=>tabs[tabs[0].getAttribute('aria-selected')==='true'?1:0].click());
-  hit(5,'lantern',3.4,()=>lang('切换联系方式','Next contact method'),()=>selectSignal((focus+1)%methods.length));
+  hit(4,'wheel',2.55,()=>lang('点亮摩天轮','Light up the wheel'),()=>visit.fair++);
+  hit(5,'drum',1.7,()=>lang('点亮舞台','Light up the stage'),()=>visit.encore++);
+  hit(6,'lantern',3.4,()=>lang('切换联系方式','Next contact method'),()=>selectSignal((focus+1)%methods.length));
   const labels=()=>{
     for(const {el,label,hint} of groups.flat()){
       const text=label();
@@ -152,12 +166,30 @@
   find('.carousel-bar').append(count);
   new MutationObserver(featured).observe(find('.carousel-dots'),{subtree:true,attributes:true,attributeFilter:['aria-current','aria-label']});
   featured();
-  function fair(){
-    ms('fair',tabs[1].getAttribute('aria-selected')==='true'?1:0,1.12);
-    labels();
+
+  // The full photo opens over the wheel, away from the links. Reuse the
+  // decoded thumbnail and let the projected hub carry it as the eye moves.
+  const album=find('#tracks');
+  const preview=document.createElement('figure');
+  preview.className='track-preview';
+  preview.setAttribute('aria-hidden','true');
+  find('#beyond').append(preview);
+  const dismiss=()=>preview.classList.remove('shown');
+  function showTrack(event){
+    if(event.pointerType==='touch')return;
+    const item=event.target.closest('.track');
+    if(!item)return;
+    const caption=document.createElement('figcaption');
+    for(const name of all('span',item))caption.append(name.cloneNode(true));
+    preview.replaceChildren(find('img',item).cloneNode(),caption);
+    preview.classList.add('shown');
   }
-  new MutationObserver(fair).observe(wheel,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
-  fair();
+  album.addEventListener('pointerover',showTrack);
+  album.addEventListener('focusin',showTrack);
+  album.addEventListener('pointerleave',dismiss);
+  album.addEventListener('focusout',dismiss);
+  album.addEventListener('keydown',event=>{if(event.key==='Escape')dismiss();});
+  fairReader.addEventListener('scroll',dismiss,{passive:true});
 
   let cards=[],turns=0,berths='';
   function setMooring(i){
@@ -228,8 +260,13 @@
   new MutationObserver(invalidate).observe(find('#main'),{attributes:true,attributeFilter:['class']});
   find('.project-overview').addEventListener('animationend',invalidate);
   window.addEventListener('resize',invalidate);
-  new MutationObserver(()=>{labels();invalidate();}).observe(root,{attributes:true,attributeFilter:['lang','data-view']});
-  for(const scroller of [contactReader,aboutReader,fairReader])scroller.addEventListener('scroll',invalidate,{passive:true});
+  new MutationObserver(()=>{
+    labels();
+    invalidate();
+    syncClock();
+    dismiss();
+  }).observe(root,{attributes:true,attributeFilter:['lang','data-view']});
+  for(const scroller of [homeReader,contactReader,aboutReader,fairReader,stageReader])scroller.addEventListener('scroll',invalidate,{passive:true});
   function readShelf(){
     if(!Number(projects.dataset.depth)){
       scroll=reader.scrollTop;
@@ -289,17 +326,18 @@
     visit.line=approach(visit.line,visit.lineTarget,dt,6);
     visit.shelf=approach(visit.shelf,clamp(scroll/innerHeight),dt,8);
     visit.pulse=tween.feature?Math.sin(Math.PI*tween.feature.elapsed/tween.feature.length):0;
-    const stop=(at+6)%6;
+    const stop=(at+stops)%stops;
     // Read the landing rectangles during the short visible part of a
     // camera move. Once parked there are no per-frame DOM measurements.
     if(drawLayout||travelling){
       if(Math.abs(stop-3)<.14)frameScreen();
-      if(Math.abs(stop-5)<.48)aim();
-      cover=(stop===1&&aboutReader.scrollTop>40)||
-        (stop===4&&fairReader.scrollTop>40)||(stop===5&&contactReader.scrollTop>30);
+      if(Math.abs(stop-6)<.48)aim();
+      cover=(stop===0&&homeReader.scrollTop>10)||(stop===1&&aboutReader.scrollTop>40)||
+        (stop===4&&fairReader.scrollTop>40)||(stop===5&&stageReader.scrollTop>40)||
+        (stop===6&&contactReader.scrollTop>30);
       drawLayout=travelling;
     }
-    if(Math.abs(stop-5)<.48){
+    if(Math.abs(stop-6)<.48){
       if(!hold&&!travelling&&(cycle+=dt)>5.7)selectSignal((focus+1)%methods.length);
       const goal=signalPoints[focus];
       if(goal){
@@ -326,13 +364,13 @@
   }
   function place(locate,at,w,h,travelling,depth,plan){
     if(at===2&&visit.line<.35)surveyTrain(plan);
-    const index=Math.round(at+6)%6;
+    const index=Math.round(at+stops)%stops;
     const next=travelling||cover||index===3&&(depth>0||scroll>h*.08)||!active?-1:index;
     if(next!==showing){
       for(const {el} of groups[showing]||[])el.hidden=true;
       showing=next;
     }
-    if(index===0&&Math.abs(at-Math.round(at/6)*6)<.24){
+    if(index===0&&Math.abs(at-Math.round(at/stops)*stops)<.24){
       const lights=cards.map((_,i)=>locate('pier'+i));
       // Size each label against the two neighbouring lamps once per
       // composition. The idle camera sway must never reflow its lines.
@@ -345,7 +383,7 @@
       }
       lights.forEach((p,i)=>{
         if(!p||p.x<-.25||p.x>1.25)return;
-        pin(cards[i],p,w,h,clamp(6*p.unit*h,19,33));
+        pin(cards[i],p,w,h,6*p.unit*h);
       });
     }
     if(showing<0)return;
@@ -355,7 +393,8 @@
         (index===3&&visit.plate&&p.y+.028>=visit.plate.y);
       if(el.hidden!==hidden)el.hidden=hidden;
       if(hidden)continue;
-      pin(el,p,w,h,clamp(2*r*p.unit*h,name.startsWith('orbit')?26:39,120));
+      if(name==='wheel'&&preview.classList.contains('shown'))pin(preview,p,w,h,0);
+      pin(el,p,w,h,2*r*p.unit*h);
     }
   }
   function live(value){
@@ -365,5 +404,5 @@
     chart.hidden=!value;
     root.classList.toggle('island-live',value);
   }
-  window.island={advance,place,live,count:dots.length};
+  window.island={advance,place,live,clock,count:dots.length};
 })();

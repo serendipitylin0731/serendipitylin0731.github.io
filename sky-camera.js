@@ -12,8 +12,10 @@ window.Bay && (window.Bay.camera = ({camera,rad,polar,clamp,mix,T}) => {
     [123,137,9.8,1.26, 128, 67,13],
     [147,162,18,1.27, 162, 68,25.8],    // the instrument workshop
     [178,158,15,1.28, 181, 58,12],
-    [207,163,10,1.26, 221, 74,18],     // wheel above the funfair
-    [237,176,11,1.24, 241, 76,12],
+    [207,169,10,1.26, 221, 74,18],     // wheel above the funfair
+    [228,163,13,1.26, 230, 79,13],
+    [238,151,18,1.31, 238, 91,10],     // open-air bandstand
+    [256,166,17,1.25, 250, 86,11],
     [271,182,16,1.27, 256, 94,19],    // the outer light
     [313,193,36,1.26, 314, 68,19]
   ];
@@ -22,20 +24,19 @@ window.Bay && (window.Bay.camera = ({camera,rad,polar,clamp,mix,T}) => {
   // further offshore and face the next landmark earlier.
   const desktop=[
     [.714,.373],null,[.731,.376],null,[.65,.287],null,
-    [.714,.338],null,[.527,.417],null,[.267,.473]
+    [.714,.338],null,[.242,.505],null,[.5,.55],null,[.267,.473]
   ];
   const mobile=[
     [.511,.254],null,[.737,.267],null,[.627,.269],null,
-    [.694,.285],null,[.713,.284],null,[.302,.346]
+    [.694,.285],null,[.713,.284],null,[.713,.284],null,[.302,.346]
   ];
-  const horizontals=[.54,.52,.532,.459,.438,.482,.54,.523,.49,.49,.539,.501];
-  const horizons=[.38,.39,.44,.455,.32,.314,.332,.352,.304,.427,.42,.41];
-  const extra=[15,11,27,14,15,5,14,5,30,10,24,12];
+  const horizontals=[.54,.52,.532,.459,.438,.482,.54,.523,.49,.312,.50,.427,.539,.501];
+  const horizons=[.38,.39,.44,.455,.32,.314,.332,.352,.304,.468,.483,.476,.42,.41];
+  const extra=[15,11,27,14,15,5,14,5,30,14,26,13,24,12];
   const N=marks.length;
   const cyc=i=>(i%N+N)%N;
   const point=new T.Vector3();
   const workshop=new T.Vector3(...polar(marks[6][4]*rad,marks[6][5],marks[6][6]));
-  const hub=new T.Vector3(...polar(221*rad,73,17.74));
   function cubic(a,b,c,d,t) {
     // Monotone tangent averages suppress nods when the crane changes direction.
     const tangent=(x,y)=>x*y<=0?0:2*x*y/(x+y);
@@ -60,12 +61,12 @@ window.Bay && (window.Bay.camera = ({camera,rad,polar,clamp,mix,T}) => {
       const lens=f*clamp(.418+.46*aspect,.573,1);
       const eye=r+extra[i]*tall+(i===0?tablet*17+tall*short*15+side*34:0);
       const middle=i%2===1;
-      const pitch=(i===0?.054:i===11?.156:i===1?.141:.046);
+      const pitch=(i===0?.054:i===13?.156:i===1?.141:.046);
       let u=mix(horizontals[i],.5,tall);
       let horizon=mix(horizons[i],.312,tall);
       let a=bearing;
       if(middle){
-        a=mix(bearing,[0,23,0,74,0,126,0,181,0,236,0,309][i],tall);
+        a=mix(bearing,[0,23,0,74,0,126,0,181,0,217,0,240,0,309][i],tall);
       }else{
         let x=mix(.5,mix(desktop[i][0],mobile[i][0],tall),Math.min(1,1.91/aspect));
         let screenY=mix(desktop[i][1],mobile[i][1],tall);
@@ -80,11 +81,17 @@ window.Bay && (window.Bay.camera = ({camera,rad,polar,clamp,mix,T}) => {
           x=.699;
           screenY=.279+.053*short;
         }
-        if(i===8&&(width<=960||stacked||phoneSide)){
+        if(i===8&&width>960&&!stacked&&!phoneSide){
+          // The wheel sits under the heading, in the middle of the left
+          // column even as browser zoom changes the CSS viewport.
+          x=.5-.324*.846;
+          u=x-.037*Math.min(1,1.91/aspect);
+          screenY=.433;
+        }else if(i===8||i===10&&(width<=960||stacked||phoneSide)){
           x=.715;
           screenY=.281+.056*short;
         }
-        if(phoneSide&&i===10)screenY=.423;
+        if(phoneSide&&i===12)screenY=.423;
         // Solve for the bearing from the desired image coordinate. Changing
         // the field of view now keeps the town still instead of panning it.
         const slope=(x-u)*aspect/lens;
@@ -133,8 +140,6 @@ window.Bay && (window.Bay.camera = ({camera,rad,polar,clamp,mix,T}) => {
       const push=.056*(options.workshop||0)+.095*(options.visit?.shelf||0);
       camera.position.lerp(workshop,push*q*q*(3-2*q));
     }
-    const fair=(options.visit?.fair||0)*clamp(1-Math.abs(stop-4))**2;
-    if(fair)camera.position.lerp(hub,fair*.137);
     camera.rotation.set(-value(4),bearing,0,'YXZ');
     camera.aspect=aspect;
     camera.fov=2*Math.atan(.5/lens)/rad;
